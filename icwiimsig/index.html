@@ -232,7 +232,13 @@
     .choice-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .choice-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .choice { position: relative; display: block; min-width: 0; }
-    .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .choice input {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      margin: 0; appearance: none; -webkit-appearance: none;
+      background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+    }
+    .choice input:checked { background: transparent; }
+    .choice input:focus { outline: none; }
     .choice span {
       display: flex; align-items: center; justify-content: center;
       min-height: 3rem; padding: .625rem .25rem; text-align: center;
@@ -244,6 +250,12 @@
     .choice input:checked + span { background: var(--purple); border-color: var(--purple); color: #fff; }
     .choice input:focus-visible + span { outline: 3px solid var(--mint); outline-offset: 2px; }
     .direct-amount { margin-top: .875rem; }
+    .class-fee-amount {
+      margin-top: .875rem; border-radius: 1.25rem;
+      background: var(--mint-soft); border: 1.5px solid var(--mint);
+      padding: 1rem;
+    }
+    .class-fee-amount .direct-amount-note { color: var(--ink); }
     .direct-amount-note {
       margin-top: .5rem; color: var(--muted);
       font-size: clamp(13px, 4vw, 14px); line-height: 1.6; font-weight: 500;
@@ -816,11 +828,17 @@
               <label class="choice"><input type="radio" name="entry.57179276" value="물품 찬조" /><span>물품 찬조</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="직접 입력" /><span>직접 입력</span></label>
             </div>
+            <div class="class-fee-amount" id="class-fee-amount" hidden>
+              <label class="field-label" for="class-fee-amount-input">기수 회비 금액 <span class="req">*</span></label>
+              <input class="text-input" id="class-fee-amount-input" type="text" inputmode="numeric"
+                     placeholder="예: 300,000" autocomplete="off" aria-describedby="class-fee-amount-note" />
+              <p class="direct-amount-note" id="class-fee-amount-note">기수 회비 금액을 적어 주세요. 제출하시면 신청 명단과 실시간 현황의 기수 회비 합계에 반영되고, 아래 송금 금액칸에도 같은 금액이 들어갑니다.</p>
+            </div>
             <div class="direct-amount" id="direct-amount" hidden>
-              <label class="field-label" for="direct-amount-input"><span id="direct-amount-label">보낼 금액</span> <span class="req">*</span></label>
+              <label class="field-label" for="direct-amount-input">보낼 금액 <span class="req">*</span></label>
               <input class="text-input" id="direct-amount-input" type="text" inputmode="numeric"
                      placeholder="예: 150,000" autocomplete="off" />
-              <p class="direct-amount-note" id="direct-amount-note">원하시는 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다.</p>
+              <p class="direct-amount-note">원하시는 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다.</p>
             </div>
           </fieldset>
 
@@ -975,8 +993,8 @@
         var amountField = document.getElementById("amount-field");
         var directAmountBox = document.getElementById("direct-amount");
         var directAmountInput = document.getElementById("direct-amount-input");
-        var directAmountLabel = document.getElementById("direct-amount-label");
-        var directAmountNote = document.getElementById("direct-amount-note");
+        var classFeeAmountBox = document.getElementById("class-fee-amount");
+        var classFeeAmountInput = document.getElementById("class-fee-amount-input");
         var applyError = document.getElementById("apply-error");
         var applySubmit = document.getElementById("apply-submit");
         var applySuccess = document.getElementById("apply-success");
@@ -999,16 +1017,22 @@
             radio.checked = false;
           });
         }
-        /* '직접 입력'과 '기수 회비'는 금액을 직접 적는 칸이 열립니다. */
+        /* '기수 회비'를 고르면 바로 아래에 '기수 회비 금액' 입력란이 열리고,
+           '직접 입력'을 고르면 '보낼 금액' 입력란이 열립니다. 두 칸은 따로 둡니다. */
         function needsDirectAmount(value) {
           return value === "직접 입력" || value === "기수 회비";
         }
-        function updateDirectAmountLabel(value) {
-          var isClassFee = value === "기수 회비";
-          directAmountLabel.textContent = isClassFee ? "기수 회비 금액" : "보낼 금액";
-          directAmountNote.textContent = isClassFee
-            ? "기수 회비 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다."
-            : "원하시는 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다.";
+        function amountInputFor(value) {
+          if (value === "기수 회비") return classFeeAmountInput;
+          if (value === "직접 입력") return directAmountInput;
+          return null;
+        }
+        function updateAmountBoxes(showAmount, selectedAmount) {
+          var value = selectedAmount ? selectedAmount.value : "";
+          classFeeAmountBox.hidden = !(showAmount && value === "기수 회비");
+          directAmountBox.hidden = !(showAmount && value === "직접 입력");
+          classFeeAmountInput.required = !classFeeAmountBox.hidden;
+          directAmountInput.required = !directAmountBox.hidden;
         }
         function updateApplyFields() {
           var type = applyType();
@@ -1021,9 +1045,7 @@
             applyForm.querySelector('input[name="entry.151253600"][value="0명"]').checked = true;
           }
           if (!showAmount) clearGroup("entry.57179276");
-          var selectedAmount = checkedRadio("entry.57179276");
-          directAmountBox.hidden = !(showAmount && selectedAmount && needsDirectAmount(selectedAmount.value));
-          if (selectedAmount) updateDirectAmountLabel(selectedAmount.value);
+          updateAmountBoxes(showAmount, checkedRadio("entry.57179276"));
           applySubmit.textContent = SUBMIT_LABELS[type] || "접수하기";
           applyError.textContent = "";
         }
@@ -1036,7 +1058,7 @@
         });
 
         /* 후원 금액을 고르면 아래 송금 금액칸에도 같은 금액을 넣어 드립니다.
-           '직접 입력'·'기수 회비'를 고르면 바로 아래 금액 입력칸이 열리고 포커스가 갑니다. */
+           '기수 회비'를 고르면 바로 아래 '기수 회비 금액' 입력란이 열리고 포커스가 갑니다. */
         function syncPayAmount(value) {
           var payAmount = document.getElementById("payAmount");
           if (!payAmount) return;
@@ -1045,22 +1067,37 @@
         }
         applyForm.querySelectorAll('input[name="entry.57179276"]').forEach(function (radio) {
           radio.addEventListener("change", function () {
-            if (needsDirectAmount(radio.value)) {
-              directAmountBox.hidden = false;
-              updateDirectAmountLabel(radio.value);
-              syncPayAmount(directAmountInput.value.replace(/[^0-9]/g, ""));
-              directAmountInput.focus();
+            updateAmountBoxes(true, radio);
+            applyError.textContent = "";
+            var input = amountInputFor(radio.value);
+            if (input) {
+              syncPayAmount(input.value.replace(/[^0-9]/g, ""));
+              input.focus();
               return;
             }
-            directAmountBox.hidden = true;
             syncPayAmount(radio.getAttribute("data-amount") || "");
           });
         });
-        directAmountInput.addEventListener("input", function () {
-          var digits = directAmountInput.value.replace(/[^0-9]/g, "");
-          directAmountInput.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
-          syncPayAmount(digits);
+        [classFeeAmountInput, directAmountInput].forEach(function (input) {
+          input.addEventListener("input", function () {
+            var digits = input.value.replace(/[^0-9]/g, "");
+            input.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
+            if (digits) applyError.textContent = "";
+            syncPayAmount(digits);
+          });
         });
+        /* 아래 송금 금액칸을 직접 고치셔도, 기수 회비·직접 입력 금액란에 거꾸로 반영됩니다. */
+        var payAmountInput = document.getElementById("payAmount");
+        if (payAmountInput) {
+          payAmountInput.addEventListener("input", function () {
+            var selected = checkedRadio("entry.57179276");
+            var input = selected ? amountInputFor(selected.value) : null;
+            if (!input) return;
+            var digits = payAmountInput.value.replace(/[^0-9]/g, "");
+            var formatted = digits ? Number(digits).toLocaleString("ko-KR") : "";
+            if (input.value !== formatted) input.value = formatted;
+          });
+        }
 
         /* 참석 신청하기·후원·찬조하기 버튼: 구분을 골라 둔 입력창으로 이동합니다. */
         document.querySelectorAll("[data-apply-type]").forEach(function (link) {
@@ -1079,6 +1116,7 @@
 
         document.getElementById("apply-again").addEventListener("click", function () {
           applyForm.reset();
+          syncPayAmount("");
           applySuccess.hidden = true;
           applyForm.hidden = false;
           applySubmit.disabled = false;
@@ -1106,11 +1144,14 @@
             fail("후원·찬조 금액을 선택해 주세요.", amountField.querySelector("input"));
             return;
           }
-          var directDigits = directAmountInput.value.replace(/[^0-9]/g, "");
-          if (amount && needsDirectAmount(amount.value) && !directDigits) {
+          var activeAmountInput = amount ? amountInputFor(amount.value) : null;
+          var directDigits = activeAmountInput
+            ? activeAmountInput.value.replace(/[^0-9]/g, "") : "";
+          if (amount && needsDirectAmount(amount.value) &&
+              (!directDigits || Number(directDigits) <= 0)) {
             fail(amount.value === "기수 회비"
               ? "기수 회비 금액을 입력해 주세요."
-              : "보낼 금액을 직접 입력해 주세요.", directAmountInput);
+              : "보낼 금액을 직접 입력해 주세요.", activeAmountInput);
             return;
           }
           var consent = document.getElementById("apply-consent");
@@ -1121,8 +1162,9 @@
 
           var message = document.getElementById("apply-message").value.trim();
           if (amount && needsDirectAmount(amount.value) && directDigits) {
-            /* 금액 항목에는 '기수 회비'·'직접 입력'으로 보내고,
-               실제 금액은 남기실 말씀에 붙여 구글 폼·현황에 함께 남깁니다. */
+            /* 구글 폼 금액 항목에는 '기수 회비'·'직접 입력'으로 보내고,
+               실제 금액은 '[기수 회비 금액: 300,000원]'처럼 남기실 말씀에 붙여
+               구글 신청 명단에 남기고, 실시간 현황이 이 금액을 읽어 합계에 반영합니다. */
             var directLabel = "[" + amount.value + " 금액: " +
               Number(directDigits).toLocaleString("ko-KR") + "원]";
             message = message ? message + " " + directLabel : directLabel;
@@ -1216,6 +1258,8 @@
             var amount = button.getAttribute("data-amount");
             amountInput.value = amountInput.value.replace(/[^0-9]/g, "") === amount ? "" : formatAmount(amount);
             syncPresets();
+            /* 기수 회비·직접 입력 금액란에도 같은 금액이 반영되게 알립니다. */
+            amountInput.dispatchEvent(new Event("input", { bubbles: true }));
           });
         });
         amountInput.addEventListener("input", function () {
@@ -1321,12 +1365,25 @@
 
         function text(value) { return value == null ? "" : String(value).trim(); }
         function isAttend(item) { return text(item.type).indexOf("참석") !== -1; }
+        /* 구글 명단에 기수 회비 금액이 별도 항목으로 넘어와도 읽습니다. */
+        function classFeeRaw(item) {
+          var keys = ["classFee", "class_fee", "classFeeAmount", "feeAmount",
+            "기수 회비", "기수회비", "기수 회비 금액", "기수회비 금액"];
+          for (var i = 0; i < keys.length; i++) {
+            if (item[keys[i]] != null && text(item[keys[i]])) return text(item[keys[i]]);
+          }
+          return "";
+        }
         /* '기수 회비'(예전 '기타'로 접수된 건 포함)도 참여로 봅니다.
            구분에 '후원'이 없어도 기수별 목록과 참여 기수 수에 반영됩니다. */
         function isClassFee(item) {
           var amount = text(item.amount);
           return amount.indexOf("기수 회비") !== -1 ||
-            amount.indexOf("기수회비") !== -1 || amount === "기타";
+            amount.indexOf("기수회비") !== -1 || amount === "기타" ||
+            text(item.type).indexOf("기수 회비") !== -1 ||
+            text(item.type).indexOf("기수회비") !== -1 ||
+            !!classFeeRaw(item) ||
+            /기수 ?회비 금액\s*[:：]/.test(text(item.message));
         }
         /* 기수 회비는 후원·찬조와 따로 셉니다. 합계도 따로 보여 드립니다. */
         function isDonate(item) {
@@ -1355,10 +1412,10 @@
         }
         function classFeeValue(item) {
           if (!isClassFee(item)) return 0;
-          var value = parseWon(item.amount);
+          var value = parseWon(classFeeRaw(item)) || parseWon(item.amount);
           if (value) return value;
-          /* 기수 회비 금액은 남기실 말씀에 붙어 옵니다. */
-          var fee = text(item.message).match(/\[기수 회비 금액:\s*([^\]]+)\]/);
+          /* 기수 회비 금액은 남기실 말씀에 '[기수 회비 금액: 300,000원]'으로 붙어 옵니다. */
+          var fee = text(item.message).match(/\[?기수 ?회비 금액\s*[:：]\s*([\d,.]+\s*(?:만원|원)?)\]?/);
           return fee ? parseWon(fee[1]) : 0;
         }
         function amountLabel(item) {
@@ -1377,7 +1434,8 @@
         /* 남기실 말씀에 연락처가 섞여 있어도 보이지 않게 가립니다. */
         function safeMessage(value) {
           return text(value)
-            .replace(/\[(?:직접 입력|기수 회비) 금액:[^\]]*\]/g, "")
+            .replace(/\[(?:직접 입력|기수 ?회비) 금액:[^\]]*\]/g, "")
+            .replace(/기수 ?회비 금액\s*[:：]\s*[\d,.]+\s*(?:만원|원)?/g, "")
             .replace(/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/g, "")
             .replace(/\d{2,3}[-\s.]\d{3,4}[-\s.]\d{4}/g, "")
             .replace(/\s{2,}/g, " ")
