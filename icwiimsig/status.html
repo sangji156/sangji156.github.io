@@ -49,30 +49,30 @@
   <div class="totals" aria-label="전체 현황">
     <div class="total t-all"><div class="label">전체 합계</div><div class="value" id="total-all">-</div><div class="sub" id="total-all-sub"></div></div>
     <div class="total t-fund"><div class="label">발전기금</div><div class="value" id="total-fund">-</div><div class="sub" id="total-fund-sub"></div></div>
-    <div class="total t-person"><div class="label">개인별 후원·찬조</div><div class="value" id="total-person">-</div><div class="sub" id="total-person-sub"></div></div>
+    <div class="total t-person"><div class="label">개인 후원</div><div class="value" id="total-person">-</div><div class="sub" id="total-person-sub"></div></div>
     <div class="total t-fee"><div class="label">기수 회비</div><div class="value" id="total-fee">-</div><div class="sub" id="total-fee-sub"></div></div>
     <div class="total t-class"><div class="label">참여 기수</div><div class="value" id="total-class">-</div><div class="sub" id="total-class-sub"></div></div>
   </div>
 
-  <section class="sec-class"><h2>🟣 기수별 현황</h2>
+  <section class="sec-class"><h2>🟣 기수 후원</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>기수</th><th class="r">인원</th><th class="r">금액 총액</th></tr></thead>
     <tbody id="g"></tbody>
   </table></div></section>
 
-  <section class="sec-fund"><h2>🟢 발전기금 현황 <span class="sum" id="f-sum"></span></h2>
+  <section class="sec-fund"><h2>🟢 발전기금 <span class="sum" id="f-sum"></span></h2>
   <div class="table-wrap"><table>
     <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
     <tbody id="f"></tbody>
   </table></div></section>
 
-  <section class="sec-person"><h2>🔴 개인별 후원·찬조 현황 <span class="sum" id="p-sum"></span></h2>
+  <section class="sec-person"><h2>🔴 개인 후원 현황 <span class="sum" id="p-sum"></span></h2>
   <div class="table-wrap"><table>
     <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
     <tbody id="p"></tbody>
   </table></div></section>
 
-  <section class="sec-fee"><h2>🟡 기수 회비 현황 <span class="sum" id="b-sum"></span></h2>
+  <section class="sec-fee"><h2>🟡 기수 회비 <span class="sum" id="b-sum"></span></h2>
   <div class="table-wrap"><table>
     <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
     <tbody id="b"></tbody>
@@ -133,7 +133,7 @@ fetch("status.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.
   document.getElementById("f").innerHTML=funds.map(function(i){return row(i,"발전기금")}).join("")
     || '<tr class="empty"><td colspan="4">아직 입력된 발전기금이 없습니다.</td></tr>';
   document.getElementById("p").innerHTML=personal.map(function(i){return row(i,/후원|찬조/.test(text(i.message))?text(i.message):(text(i.type)||"후원·찬조"))}).join("")
-    || '<tr class="empty"><td colspan="4">아직 입력된 개인별 후원·찬조가 없습니다.</td></tr>';
+    || '<tr class="empty"><td colspan="4">아직 입력된 개인 후원가 없습니다.</td></tr>';
   document.getElementById("b").innerHTML=fees.map(function(i){return row(i,"기수 회비")}).join("")
     || '<tr class="empty"><td colspan="4">아직 입력된 기수 회비가 없습니다.</td></tr>';
   var fSum=funds.reduce(function(s,i){return s+amountValue(i)},0);
