@@ -355,6 +355,11 @@
     }
     .paybox-amount:focus { outline: 3px solid var(--mint); outline-offset: 1px; border-color: var(--purple); }
     .paybox-amount::placeholder { color: var(--muted); font-weight: 500; }
+    .paybox-name-note {
+      margin: 0 0 .625rem; border-radius: 999px; background: var(--mint-soft);
+      padding: .5rem .75rem; color: var(--mint-dark); text-align: center;
+      font-size: clamp(13px, 4vw, 14.5px); line-height: 1.45; font-weight: 900;
+    }
     .paybox-presets {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: .5rem; margin-bottom: .75rem;
@@ -366,6 +371,22 @@
     }
     .paybox-preset[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: #fff; }
     .paybox-preset:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+    /* 기수 회비는 금액 버튼 아랫줄에 민트색으로 구분해 한 줄로 둡니다. */
+    .paybox-preset.paybox-class-fee {
+      grid-column: 1 / -1; background: var(--mint); border-color: var(--mint-dark);
+      color: var(--on-mint); font-size: clamp(15px, 4.5vw, 17px); font-weight: 900;
+      box-shadow: 0 8px 20px rgba(10, 168, 119, .28);
+    }
+    .paybox-preset.paybox-class-fee[aria-pressed="true"] {
+      background: var(--mint-dark); border-color: var(--mint-dark); color: #fff;
+    }
+    /* 위 입력창의 기수 회비 항목도 같은 민트색으로 맞춰 알아보기 쉽게 합니다. */
+    .choice.class-fee-choice span {
+      background: var(--mint); border-color: var(--mint-dark); color: var(--on-mint);
+    }
+    .choice.class-fee-choice input:checked + span {
+      background: var(--mint-dark); border-color: var(--mint-dark); color: #fff;
+    }
     .paybox-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
     .pay-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -824,7 +845,7 @@
               <label class="choice"><input type="radio" name="entry.57179276" value="30만원" data-amount="300000" /><span>30만원</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="50만원" data-amount="500000" /><span>50만원</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="100만원" data-amount="1000000" /><span>100만원</span></label>
-              <label class="choice"><input type="radio" name="entry.57179276" value="기수 회비" /><span>기수 회비</span></label>
+              <label class="choice class-fee-choice"><input type="radio" name="entry.57179276" value="기수 회비" /><span>기수 회비</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="물품 찬조" /><span>물품 찬조</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="직접 입력" /><span>직접 입력</span></label>
             </div>
@@ -901,6 +922,7 @@
 
                 <label class="paybox-label" for="payAmount">보낼 금액 (선택)</label>
                 <input class="paybox-amount" id="payAmount" inputmode="numeric" placeholder="예: 100,000" autocomplete="off">
+                <p class="paybox-name-note">입금 시 이름·기수를 기재해 주시기 바랍니다.</p>
 
                 <div class="paybox-presets" role="group" aria-label="금액 선택">
                   <button type="button" class="paybox-preset" data-amount="50000" aria-pressed="false">5만원</button>
@@ -909,6 +931,7 @@
                   <button type="button" class="paybox-preset" data-amount="300000" aria-pressed="false">30만원</button>
                   <button type="button" class="paybox-preset" data-amount="500000" aria-pressed="false">50만원</button>
                   <button type="button" class="paybox-preset" data-amount="1000000" aria-pressed="false">100만원</button>
+                  <button type="button" class="paybox-preset paybox-class-fee" id="paybox-class-fee" aria-pressed="false" aria-label="기수 회비 선택하고 기수 회비 금액 입력란으로 이동하기">기수 회비</button>
                 </div>
 
                 <div class="paybox-btns">
@@ -1034,6 +1057,14 @@
           classFeeAmountInput.required = !classFeeAmountBox.hidden;
           directAmountInput.required = !directAmountBox.hidden;
         }
+        /* 아래 민트색 기수 회비 버튼도 위 입력창 선택 상태와 맞춰 표시합니다. */
+        function syncClassFeeButton() {
+          var button = document.getElementById("paybox-class-fee");
+          if (!button) return;
+          var selected = checkedRadio("entry.57179276");
+          button.setAttribute("aria-pressed",
+            selected && selected.value === "기수 회비" ? "true" : "false");
+        }
         function updateApplyFields() {
           var type = applyType();
           var showCompanion = type === "참석 신청" || type === "참석+후원·찬조";
@@ -1046,6 +1077,7 @@
           }
           if (!showAmount) clearGroup("entry.57179276");
           updateAmountBoxes(showAmount, checkedRadio("entry.57179276"));
+          syncClassFeeButton();
           applySubmit.textContent = SUBMIT_LABELS[type] || "접수하기";
           applyError.textContent = "";
         }
@@ -1068,6 +1100,7 @@
         applyForm.querySelectorAll('input[name="entry.57179276"]').forEach(function (radio) {
           radio.addEventListener("change", function () {
             updateAmountBoxes(true, radio);
+            syncClassFeeButton();
             applyError.textContent = "";
             var input = amountInputFor(radio.value);
             if (input) {
@@ -1113,6 +1146,44 @@
             updateApplyFields();
           });
         });
+
+        /* 아래 민트색 기수 회비 버튼: 위 입력창에서 기수 회비를 골라 두고
+           기수 회비 금액 입력란으로 이동합니다. 이미 적어 두신 송금 금액이
+           있으면 기수 회비 금액란에도 그대로 넣어 드립니다. */
+        var payboxClassFeeButton = document.getElementById("paybox-class-fee");
+        if (payboxClassFeeButton) {
+          payboxClassFeeButton.addEventListener("click", function () {
+            var payAmount = document.getElementById("payAmount");
+            var payDigits = payAmount ? payAmount.value.replace(/[^0-9]/g, "") : "";
+            if (payDigits && !classFeeAmountInput.value.replace(/[^0-9]/g, "")) {
+              classFeeAmountInput.value = Number(payDigits).toLocaleString("ko-KR");
+            }
+            if (applySuccess.hidden === false) {
+              applySuccess.hidden = true;
+              applyForm.hidden = false;
+            }
+            if (applyType() !== "후원·찬조" && applyType() !== "참석+후원·찬조") {
+              var donateRadio = applyForm.querySelector(
+                'input[name="entry.725663147"][value="후원·찬조"]');
+              if (donateRadio) donateRadio.checked = true;
+              updateApplyFields();
+            }
+            var feeRadio = applyForm.querySelector(
+              'input[name="entry.57179276"][value="기수 회비"]');
+            if (feeRadio) feeRadio.checked = true;
+            updateAmountBoxes(true, feeRadio);
+            syncClassFeeButton();
+            applyError.textContent = "";
+            syncPayAmount(classFeeAmountInput.value.replace(/[^0-9]/g, ""));
+            var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            classFeeAmountBox.scrollIntoView({
+              behavior: reduceMotion ? "auto" : "smooth", block: "center"
+            });
+            window.setTimeout(function () {
+              classFeeAmountInput.focus({ preventScroll: true });
+            }, reduceMotion ? 50 : 500);
+          });
+        }
 
         document.getElementById("apply-again").addEventListener("click", function () {
           applyForm.reset();
@@ -1227,7 +1298,7 @@
         var kakaoPayLink = box.getAttribute("data-kakaopay-link") || "";
         var amountInput = document.getElementById("payAmount");
         var toast = document.getElementById("payToast");
-        var presets = box.querySelectorAll(".paybox-preset");
+        var presets = box.querySelectorAll(".paybox-preset[data-amount]");
         var toastTimer = null;
 
         function showToast(message) {
