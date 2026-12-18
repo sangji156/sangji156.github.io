@@ -362,11 +362,43 @@
     #donate[data-category="찬조"] { --cat: #d95d1e; --cat-tint: #fff0e6; --cat-border: #ffc49b; --cat-text: #b34a12; }
     #donate[data-category="기수회비"] { --cat: #07875f; --cat-tint: var(--mint-soft); --cat-border: var(--mint); --cat-text: #065f46; }
     #donate[data-category="연회비"] { --cat: #1d6fe0; --cat-tint: #e3efff; --cat-border: #9cc4f5; --cat-text: #1557b8; }
+    /* 후원·찬조 절차를 어르신도 한눈에 따라 하실 수 있게
+       번호와 큰 글자로 세 단계만 짧게 보여 드립니다. */
     .donate-steps {
-      margin-top: 1rem; border-radius: 999px; background: var(--lavender);
-      padding: .625rem .75rem; color: var(--ink-deep); text-align: center;
-      font-size: clamp(12.5px, 3.9vw, 14.5px); line-height: 1.5; font-weight: 800;
+      margin-top: 1.25rem; border-radius: 1.5rem; background: var(--lavender);
+      border: 1.5px solid var(--border);
+      padding: 1.375rem 1.25rem 1.25rem; color: var(--ink-deep); text-align: left;
     }
+    .donate-steps-title {
+      text-align: center; color: var(--ink-deep);
+      font-size: clamp(16px, 4.8vw, 18px); line-height: 1.4; font-weight: 900;
+    }
+    .donate-steps-list { margin: 1.125rem 0 0; padding: 0; list-style: none; }
+    .donate-steps-list li {
+      display: flex; align-items: flex-start; gap: .875rem;
+      padding-block: .875rem;
+    }
+    .donate-steps-list li:first-child { padding-top: 0; }
+    .donate-steps-list li:last-child { padding-bottom: 0; }
+    .donate-steps-list li + li { border-top: 1px solid var(--border); }
+    .step-number {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; margin-top: .0625rem; border-radius: 50%;
+      background: var(--purple); color: #fff;
+      font-size: 1rem; line-height: 1; font-weight: 900;
+    }
+    .donate-steps-list li:nth-child(2) .step-number { background: var(--mint-dark); }
+    .donate-steps-list li:nth-child(3) .step-number { background: #d95d1e; }
+    .step-text { min-width: 0; }
+    .step-text strong {
+      display: block; color: var(--ink-deep);
+      font-size: clamp(15.5px, 4.6vw, 17px); line-height: 1.4; font-weight: 900;
+    }
+    .step-text span {
+      display: block; margin-top: .25rem; color: var(--ink);
+      font-size: clamp(13.5px, 4.1vw, 15px); line-height: 1.65; font-weight: 600;
+    }
+    .step-text b { color: var(--purple); font-weight: 900; }
     /* 구분·금액 제목 위아래로 넉넉히 띄워 답답하지 않게 합니다.
        금액 제목과 그 아래 금액 박스 사이에도 같은 여백을 둡니다. */
     #category-field { margin-top: 2rem; }
@@ -893,11 +925,36 @@
     <section class="content-section" id="donate" data-category="후원" aria-labelledby="donate-title">
       <div class="section-title">
         <h2 id="donate-title">후원 · 찬조 · 회비 안내</h2>
-        <p>후원·찬조와 2027년 기수회비(20만원)·2027년 연회비(5만원)를 구분해 안내합니다. 구분과 금액을 고르신 뒤 아래 카카오뱅크 계좌로 보내 주세요.</p>
+        <p>어렵지 않습니다. 아래 세 단계만 순서대로 따라 하시면 됩니다.</p>
       </div>
       <div class="card form-card">
         <p class="form-guide" id="donate-guide">총동문회 발전을 위한 후원입니다.</p>
-        <p class="donate-steps">① 구분·금액 고르기 → ② 아래 계좌로 보내기</p>
+        <div class="donate-steps">
+          <p class="donate-steps-title">후원·찬조는 이렇게 하시면 됩니다</p>
+          <ol class="donate-steps-list">
+            <li>
+              <span class="step-number" aria-hidden="true">1</span>
+              <p class="step-text">
+                <strong>구분을 골라 주세요</strong>
+                <span>돈으로 돕기는 <b>후원</b>, 행사·물품으로 돕기는 <b>찬조</b>입니다. 회비는 기수회비·연회비를 눌러 주세요.</span>
+              </p>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">2</span>
+              <p class="step-text">
+                <strong>금액을 골라 주세요</strong>
+                <span>후원·찬조는 원하시는 금액을 고르시고, 물품 찬조는 품목을 적어 주세요. 기수회비 20만원·연회비 5만원은 정해져 있습니다.</span>
+              </p>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">3</span>
+              <p class="step-text">
+                <strong>아래 계좌로 보내 주세요</strong>
+                <span>앱 버튼을 누르거나 계좌번호를 복사해 보내시고, 입금 메모에 이름·기수·구분을 적어 주세요. 따로 신청서는 쓰지 않으셔도 됩니다.</span>
+              </p>
+            </li>
+          </ol>
+        </div>
         <div class="apply-form" id="donate-form">
           <fieldset class="field" id="category-field">
             <legend class="field-label">구분 <span class="req">*</span></legend>
