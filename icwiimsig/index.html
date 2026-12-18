@@ -341,11 +341,14 @@
       margin: 0 0 .75rem; color: var(--ink-deep); text-align: center;
       font-size: clamp(15px, 4.6vw, 17px); line-height: 1.35; font-weight: 900;
     }
+    /* 입금 안내 문구 박스 안에 복사 버튼을 제일 우측에 함께 둡니다. */
     .paybox-name-note {
-      margin: 0 0 .75rem; border-radius: 999px; background: var(--lavender);
-      padding: .5rem .75rem; color: var(--ink-deep); text-align: center;
+      display: flex; align-items: center; gap: .625rem;
+      margin: 0 0 .75rem; border-radius: 1.75rem; background: var(--lavender);
+      padding: .375rem .375rem .375rem 1rem; color: var(--ink-deep); text-align: left;
       font-size: clamp(13px, 4vw, 14.5px); line-height: 1.45; font-weight: 900;
     }
+    .paybox-name-note-text { flex: 1 1 auto; min-width: 0; }
     /* ===== 후원 안내 구분 선택 (후원·찬조·기수회비·연회비) =====
        구분마다 색을 달리해 어르신도 한눈에 구분하실 수 있게 합니다. */
     .donate-steps {
@@ -389,9 +392,13 @@
       line-height: 1.4; font-weight: 900; text-align: center;
     }
     .memo-copy {
-      display: block; min-height: 2.75rem; margin: .625rem auto 0;
+      flex: 0 0 auto; min-height: 2.75rem; margin: 0; white-space: nowrap;
       border: 1.5px solid var(--border); border-radius: 999px; background: #fff; color: var(--purple);
-      padding: .5rem 1.125rem; font-size: clamp(13.5px, 4.2vw, 15px); line-height: 1.35; font-weight: 900;
+      padding: .5rem .875rem; font-size: clamp(13.5px, 4.2vw, 15px); line-height: 1.35; font-weight: 900;
+    }
+    @media (max-width: 380px) {
+      .paybox-name-note { gap: .5rem; padding-left: .875rem; }
+      .memo-copy { padding-inline: .625rem; font-size: 13px; }
     }
     .memo-copy:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
     .paybox-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
@@ -913,8 +920,10 @@
 
                 <p class="paybox-title">앱으로 간편하게 보내기</p>
 
-                <p class="paybox-name-note" id="paybox-name-note">입금 시 이름·기수·구분(후원)을 기재해 주시기 바랍니다.</p>
-                <button type="button" class="memo-copy" id="copy-memo">입금 메모 복사하기</button>
+                <div class="paybox-name-note">
+                  <span class="paybox-name-note-text" id="paybox-name-note">입금 시 이름·기수·구분(후원)을 기재해 주시기 바랍니다.</span>
+                  <button type="button" class="memo-copy" id="copy-memo">입금 메모 복사하기</button>
+                </div>
 
                 <div class="paybox-btns">
                   <button type="button" class="pay-btn pay-toss" data-app="toss" aria-label="토스로 카카오뱅크 7979-74-616640 계좌에 보내기"><b>toss</b><span>토스로 보내기</span></button>
