@@ -14,7 +14,7 @@
   .hero{text-align:center}
   .hero img{width:min(190px,52vw);height:auto;display:block;margin:0 auto 4px}
   .totals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 4px}
-  @media(min-width:640px){.totals{grid-template-columns:repeat(5,1fr)}}
+  @media(min-width:640px){.totals{grid-template-columns:repeat(3,1fr)}}
   .total{border-radius:18px;padding:14px 12px;text-align:center}
   .total .label{font-size:13px;font-weight:800;opacity:.85}
   .total .value{font-size:clamp(20px,5vw,27px);font-weight:900;margin-top:4px;letter-spacing:-.02em}
@@ -24,13 +24,15 @@
   .t-person{background:#ffe4f1;color:#9d174d}
   .t-fee{background:#fff1cf;color:#8a5a00}
   .t-class{background:#e9e2ff;color:#3b0a8c}
+  .t-annual{background:#dbeafe;color:#1e40af}
   section{border-radius:32px;padding:4px 14px 16px;margin-top:22px}
   section h2{margin-top:16px}
   .sec-class{background:#f1ebff}.sec-class th{background:#4b12c9}
   .sec-fund{background:#e6fff6}.sec-fund th{background:#0a8f6a}.sec-fund h2{color:#065f46}
   .sec-person{background:#fff0f7}.sec-person th{background:#db2777}.sec-person h2{color:#9d174d}.sec-person h2 .sum{color:#db2777}
   .sec-fee{background:#fff7e0}.sec-fee th{background:#d97706}.sec-fee h2{color:#92400e}.sec-fee h2 .sum{color:#d97706}
-  .sec-class .table-wrap,.sec-fund .table-wrap,.sec-person .table-wrap,.sec-fee .table-wrap{background:#fff}
+  .sec-annual{background:#eff6ff}.sec-annual th{background:#2563eb}.sec-annual h2{color:#1e40af}.sec-annual h2 .sum{color:#2563eb}
+  .sec-class .table-wrap,.sec-fund .table-wrap,.sec-person .table-wrap,.sec-fee .table-wrap,.sec-annual .table-wrap{background:#fff}
   p{margin:0;color:#5b5470}
   .table-wrap{width:100%;overflow-x:auto;border:1px solid #e8e2f5;border-radius:16px}
   table{width:100%;border-collapse:collapse;font-size:15px;min-width:0}
@@ -51,6 +53,7 @@
     <div class="total t-fund"><div class="label">발전기금</div><div class="value" id="total-fund">-</div><div class="sub" id="total-fund-sub"></div></div>
     <div class="total t-person"><div class="label">개인 후원</div><div class="value" id="total-person">-</div><div class="sub" id="total-person-sub"></div></div>
     <div class="total t-fee"><div class="label">기수 회비</div><div class="value" id="total-fee">-</div><div class="sub" id="total-fee-sub"></div></div>
+    <div class="total t-annual"><div class="label">연회비</div><div class="value" id="total-annual">-</div><div class="sub" id="total-annual-sub"></div></div>
     <div class="total t-class"><div class="label">참여 기수</div><div class="value" id="total-class">-</div><div class="sub" id="total-class-sub"></div></div>
   </div>
 
@@ -66,7 +69,7 @@
     <tbody id="f"></tbody>
   </table></div></section>
 
-  <section class="sec-person"><h2>🔴 개인 후원 현황 <span class="sum" id="p-sum"></span></h2>
+  <section class="sec-person"><h2>🔴 개인 후원 <span class="sum" id="p-sum"></span></h2>
   <div class="table-wrap"><table>
     <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
     <tbody id="p"></tbody>
@@ -78,6 +81,12 @@
     <tbody id="b"></tbody>
   </table></div></section>
 
+  <section class="sec-annual"><h2>🔵 연회비 <span class="sum" id="a-sum"></span></h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
+    <tbody id="a"></tbody>
+  </table></div></section>
+
   <p><a href="./">← 안내 페이지로 돌아가기</a></p>
 </div>
 <script>
@@ -86,6 +95,10 @@ function esc(v){return text(v).replace(/[&<>"']/g,function(c){return{"&":"&amp;"
 /* status.json의 기수 회비는 구분이 아니라 금액란에 "기수 회비 200000"처럼 들어옵니다. */
 function isFund(i){
   return /발전 ?기금/.test(text(i.type)) || /발전 ?기금/.test(text(i.message)) || /발전 ?기금/.test(text(i.amount));
+}
+function isAnnual(i){
+  return /연회비/.test(text(i.type)) || /연회비/.test(text(i.amount)) ||
+    /연회비 금액\s*[:：]/.test(text(i.message));
 }
 function isClassFee(i){
   return /기수 ?회비/.test(text(i.amount)) || /기수 ?회비/.test(text(i.type)) ||
@@ -100,7 +113,7 @@ function parseWon(raw){
 }
 function amountValue(i){
   var v=parseWon(i.amount); if(v) return v;
-  var m=text(i.message).match(/\[(?:직접 입력|기수 ?회비) 금액:\s*([^\]]+)\]/);
+  var m=text(i.message).match(/\[(?:직접 입력|기수 ?회비|연회비) 금액:\s*([^\]]+)\]/);
   return m?parseWon(m[1]):0;
 }
 function formatWon(v){
@@ -127,23 +140,28 @@ fetch("status.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.
     .map(function(k){return "<tr><td>"+esc(k)+'</td><td class="r">'+Object.keys(by[k].names).length+'명</td><td class="r">'+formatWon(by[k].s)+"</td></tr>"}).join("")
     || '<tr class="empty"><td colspan="3">아직 입력된 현황이 없습니다.</td></tr>';
 
-  var funds=items.filter(function(i){return !isClassFee(i)&&isFund(i)});
-  var personal=items.filter(function(i){return !isClassFee(i)&&!isFund(i)});
-  var fees=items.filter(isClassFee);
+  var annual=items.filter(isAnnual);
+  var funds=items.filter(function(i){return !isAnnual(i)&&!isClassFee(i)&&isFund(i)});
+  var personal=items.filter(function(i){return !isAnnual(i)&&!isClassFee(i)&&!isFund(i)&&!/참석/.test(text(i.type))});
+  var fees=items.filter(function(i){return !isAnnual(i)&&isClassFee(i)});
   document.getElementById("f").innerHTML=funds.map(function(i){return row(i,"발전기금")}).join("")
     || '<tr class="empty"><td colspan="4">아직 입력된 발전기금이 없습니다.</td></tr>';
   document.getElementById("p").innerHTML=personal.map(function(i){return row(i,/후원|찬조/.test(text(i.message))?text(i.message):(text(i.type)||"후원·찬조"))}).join("")
-    || '<tr class="empty"><td colspan="4">아직 입력된 개인 후원가 없습니다.</td></tr>';
+    || '<tr class="empty"><td colspan="4">아직 입력된 개인 후원이 없습니다.</td></tr>';
   document.getElementById("b").innerHTML=fees.map(function(i){return row(i,"기수 회비")}).join("")
     || '<tr class="empty"><td colspan="4">아직 입력된 기수 회비가 없습니다.</td></tr>';
+  document.getElementById("a").innerHTML=annual.map(function(i){return row(i,"연회비")}).join("")
+    || '<tr class="empty"><td colspan="4">아직 입력된 연회비가 없습니다.</td></tr>';
   var fSum=funds.reduce(function(s,i){return s+amountValue(i)},0);
   var pSum=personal.reduce(function(s,i){return s+amountValue(i)},0);
   var bSum=fees.reduce(function(s,i){return s+amountValue(i)},0);
+  var aSum=annual.reduce(function(s,i){return s+amountValue(i)},0);
   document.getElementById("f-sum").textContent=funds.length?funds.length+"건 · "+formatWon(fSum):"";
   document.getElementById("p-sum").textContent=personal.length?personal.length+"건 · "+formatWon(pSum):"";
   document.getElementById("b-sum").textContent=fees.length?fees.length+"건 · "+formatWon(bSum):"";
+  document.getElementById("a-sum").textContent=annual.length?annual.length+"건 · "+formatWon(aSum):"";
   var people={}; items.forEach(function(i){people[text(i.class)+"|"+text(i.name)]=1});
-  document.getElementById("total-all").textContent=formatWon(fSum+pSum+bSum);
+  document.getElementById("total-all").textContent=formatWon(fSum+pSum+bSum+aSum);
   document.getElementById("total-all-sub").textContent=Object.keys(people).length+"명 참여";
   document.getElementById("total-fund").textContent=formatWon(fSum);
   document.getElementById("total-fund-sub").textContent=funds.length+"건";
@@ -151,6 +169,8 @@ fetch("status.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.
   document.getElementById("total-person-sub").textContent=personal.length+"건";
   document.getElementById("total-fee").textContent=formatWon(bSum);
   document.getElementById("total-fee-sub").textContent=fees.length+"건";
+  document.getElementById("total-annual").textContent=formatWon(aSum);
+  document.getElementById("total-annual-sub").textContent=annual.length+"건";
   document.getElementById("total-class").textContent=Object.keys(by).length+"개 기수";
   document.getElementById("total-class-sub").textContent=Object.keys(by).sort(function(a,b){return (parseInt(a,10)||999)-(parseInt(b,10)||999)}).join(" · ");
 }).catch(function(){
