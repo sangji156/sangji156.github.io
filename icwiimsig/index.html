@@ -250,12 +250,6 @@
     .choice input:checked + span { background: var(--purple); border-color: var(--purple); color: #fff; }
     .choice input:focus-visible + span { outline: 3px solid var(--mint); outline-offset: 2px; }
     .direct-amount { margin-top: .875rem; }
-    .class-fee-amount {
-      margin-top: .875rem; border-radius: 1.25rem;
-      background: var(--mint-soft); border: 1.5px solid var(--mint);
-      padding: 1rem;
-    }
-    .class-fee-amount .direct-amount-note { color: var(--ink); }
     .direct-amount-note {
       margin-top: .5rem; color: var(--muted);
       font-size: clamp(13px, 4vw, 14px); line-height: 1.6; font-weight: 500;
@@ -352,13 +346,54 @@
       padding: .5rem .75rem; color: var(--ink-deep); text-align: center;
       font-size: clamp(13px, 4vw, 14.5px); line-height: 1.45; font-weight: 900;
     }
-    /* 후원 안내의 기수 회비 항목은 민트색으로 구분해 알아보기 쉽게 합니다. */
-    .choice.class-fee-choice span {
-      background: var(--mint); border-color: var(--mint-dark); color: var(--on-mint);
+    /* ===== 후원 안내 구분 선택 (후원·찬조·기수회비·연회비) =====
+       구분마다 색을 달리해 어르신도 한눈에 구분하실 수 있게 합니다. */
+    .donate-steps {
+      margin-top: .875rem; border-radius: 999px; background: var(--lavender);
+      padding: .625rem .75rem; color: var(--ink-deep); text-align: center;
+      font-size: clamp(12.5px, 3.9vw, 14.5px); line-height: 1.5; font-weight: 800;
     }
-    .choice.class-fee-choice input:checked + span {
-      background: var(--mint-dark); border-color: var(--mint-dark); color: #fff;
+    .choice.category span {
+      flex-direction: column; gap: .125rem; min-height: 3.75rem; padding-block: .625rem;
+      font-size: clamp(16px, 5vw, 19px); font-weight: 900;
     }
+    .choice.category span small {
+      color: var(--muted); font-size: clamp(12px, 3.7vw, 13.5px); line-height: 1.3; font-weight: 800;
+    }
+    .choice.category input:checked + span small { color: rgba(255,255,255,.85); }
+    .choice.cat-donate input:checked + span { background: var(--purple); border-color: var(--purple); }
+    .choice.cat-sponsor input:checked + span { background: #e86a2c; border-color: #e86a2c; }
+    .choice.cat-classfee input:checked + span { background: var(--mint-dark); border-color: var(--mint-dark); }
+    .choice.cat-annual input:checked + span { background: #1d6fe0; border-color: #1d6fe0; }
+    .choice-grid.only-direct { grid-template-columns: minmax(0, 1fr); }
+    .fixed-amount {
+      border-radius: 1.25rem; background: var(--mint-soft); border: 1.5px solid var(--mint);
+      padding: 1.125rem 1rem; text-align: center;
+    }
+    .fixed-amount.annual { background: #e3efff; border-color: #9cc4f5; }
+    .fixed-amount-label {
+      color: var(--muted); font-size: clamp(13px, 4vw, 14.5px); line-height: 1.4; font-weight: 800;
+    }
+    .fixed-amount-value {
+      margin-top: .25rem; color: var(--ink-deep);
+      font-size: clamp(26px, 8vw, 34px); line-height: 1.2; font-weight: 900; letter-spacing: -.04em;
+    }
+    .fixed-amount-note {
+      margin-top: .375rem; color: var(--muted);
+      font-size: clamp(13px, 4vw, 14px); line-height: 1.55; font-weight: 600;
+    }
+    .donate-summary {
+      display: inline-block; max-width: 100%; margin-bottom: .875rem;
+      border-radius: 999px; background: var(--purple); color: #fff;
+      padding: .5rem 1rem; font-size: clamp(14px, 4.3vw, 16px);
+      line-height: 1.4; font-weight: 900; text-align: center;
+    }
+    .memo-copy {
+      display: block; min-height: 2.75rem; margin: .625rem auto 0;
+      border: 1.5px solid var(--border); border-radius: 999px; background: #fff; color: var(--purple);
+      padding: .5rem 1.125rem; font-size: clamp(13.5px, 4.2vw, 15px); line-height: 1.35; font-weight: 900;
+    }
+    .memo-copy:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
     .paybox-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
     .pay-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -408,11 +443,24 @@
       box-shadow: 0 12px 26px rgba(75, 18, 184, .35);
     }
     .fee-stat .status-stat-label { color: var(--mint); font-size: clamp(14px, 4.3vw, 16px); }
-    .fee-stat .status-stat-value { color: #fff; font-size: clamp(34px, 10vw, 44px); }
+    .fee-stat .status-stat-value { color: #fff; font-size: clamp(25px, 7.6vw, 36px); }
     .fee-stat .status-stat-sub {
       width: fit-content; max-width: 100%; margin-top: .5rem;
       border-radius: 1rem; background: var(--mint); color: var(--on-mint);
-      padding: .45rem .9rem; font-size: clamp(13px, 4vw, 14.5px);
+      padding: .45rem .75rem; font-size: clamp(12.5px, 3.9vw, 14px);
+      line-height: 1.4; font-weight: 900; text-align: center;
+    }
+    /* 연회비는 기수회비와 나란히 파란색 카드로 따로 보여 드립니다. */
+    .status-stat.annual-stat {
+      background: linear-gradient(135deg, #1d6fe0 0%, #1557b8 100%);
+      box-shadow: 0 12px 26px rgba(29, 111, 224, .35);
+    }
+    .annual-stat .status-stat-label { color: #bcd8ff; font-size: clamp(14px, 4.3vw, 16px); }
+    .annual-stat .status-stat-value { color: #fff; font-size: clamp(25px, 7.6vw, 36px); }
+    .annual-stat .status-stat-sub {
+      width: fit-content; max-width: 100%; margin-top: .5rem;
+      border-radius: 1rem; background: #fff; color: #1557b8;
+      padding: .45rem .75rem; font-size: clamp(12.5px, 3.9vw, 14px);
       line-height: 1.4; font-weight: 900; text-align: center;
     }
     .status-stat-label {
@@ -474,13 +522,13 @@
     .status-stat.wide { grid-column: span 2; }
     @media (min-width: 640px) {
       .status-card { padding-inline: 2rem; }
-      .status-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .status-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .status-stat.wide { grid-column: span 1; }
       .status-stat { padding-inline: .375rem; }
       .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
-      .fee-stat .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
-      .fee-stat .status-stat-label { font-size: 14px; }
-      .fee-stat .status-stat-sub { padding-inline: .5rem; font-size: 12.5px; }
+      .fee-stat .status-stat-value, .annual-stat .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
+      .fee-stat .status-stat-label, .annual-stat .status-stat-label { font-size: 14px; }
+      .fee-stat .status-stat-sub, .annual-stat .status-stat-sub { padding-inline: .5rem; font-size: 12.5px; }
     }
 
     /* 기수별·개인별 상세 현황은 별도 창(status.html)으로 연결합니다. */
@@ -628,7 +676,7 @@
     <section class="content-section" id="status" aria-labelledby="status-title">
       <div class="section-title">
         <h2 id="status-title">실시간 참여 현황</h2>
-        <p>동문 여러분의 참석과 후원·찬조, 기수 회비가 모이고 있습니다.<br />우리 기수도 함께해 주세요!</p>
+        <p>동문 여러분의 참석과 후원·찬조, 기수회비·연회비가 모이고 있습니다.<br />우리 기수도 함께해 주세요!</p>
       </div>
       <div class="card status-card">
         <p class="status-updated" id="status-updated" role="status">현황을 불러오는 중입니다…</p>
@@ -654,10 +702,15 @@
             <p class="status-stat-value"><span id="stat-classes">0</span><span class="unit">개 기수</span></p>
             <p class="status-stat-sub">함께하는 동문들</p>
           </div>
-          <div class="status-stat fee-stat wide">
-            <p class="status-stat-label">기수 회비</p>
+          <div class="status-stat fee-stat">
+            <p class="status-stat-label">기수회비</p>
             <p class="status-stat-value" id="stat-class-fee-sum">0원</p>
             <p class="status-stat-sub" id="stat-class-fee-sub">0개 기수<br />참여 · 0건</p>
+          </div>
+          <div class="status-stat annual-stat">
+            <p class="status-stat-label">연회비</p>
+            <p class="status-stat-value" id="stat-annual-fee-sum">0원</p>
+            <p class="status-stat-sub" id="stat-annual-fee-sub">0명<br />참여 · 0건</p>
           </div>
         </div>
 
@@ -772,29 +825,41 @@
 
     <section class="content-section" id="donate" aria-labelledby="donate-title">
       <div class="section-title">
-        <h2 id="donate-title">후원 · 찬조 안내</h2>
-        <p>총동문회 발전을 위한 후원과 찬조를 안내합니다. 후원·찬조금은 아래 카카오뱅크 계좌로 토스·카카오뱅크·카카오페이 앱에서 바로 보내실 수 있습니다.</p>
+        <h2 id="donate-title">후원 · 찬조 · 회비 안내</h2>
+        <p>후원·찬조와 기수회비(20만원)·연회비(5만원)를 구분해 안내합니다. 구분을 골라 신청하신 뒤 아래 카카오뱅크 계좌로 보내 주세요.</p>
       </div>
       <div class="card form-card">
-        <p class="form-guide">후원·찬조 금액을 골라 주시고,<br />아래 계좌·앱으로 보내 주세요.</p>
+        <p class="form-guide" id="donate-guide">총동문회 발전을 위한 후원입니다.<br />금액을 골라 주세요.</p>
+        <p class="donate-steps">① 구분·금액 고르기 → ② 신청 접수하기 → ③ 아래 계좌로 보내기</p>
+        <form class="apply-form" id="donate-form" novalidate>
+          <fieldset class="field" id="category-field">
+            <legend class="field-label">구분 <span class="req">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice category cat-donate"><input type="radio" name="donate-category" value="후원" checked /><span>후원<small>총동문회 발전</small></span></label>
+              <label class="choice category cat-sponsor"><input type="radio" name="donate-category" value="찬조" /><span>찬조<small>행사 찬조</small></span></label>
+              <label class="choice category cat-classfee"><input type="radio" name="donate-category" value="기수회비" /><span>기수회비<small>20만원</small></span></label>
+              <label class="choice category cat-annual"><input type="radio" name="donate-category" value="연회비" /><span>연회비<small>5만원</small></span></label>
+            </div>
+          </fieldset>
+
           <fieldset class="field" id="amount-field">
-            <legend class="field-label">후원·찬조 금액 <span class="opt">(선택)</span></legend>
-            <div class="choice-grid cols-3">
+            <legend class="field-label" id="amount-label">후원 금액 <span class="req">*</span></legend>
+            <div class="choice-grid cols-3" id="amount-presets">
               <label class="choice"><input type="radio" name="donate-amount" value="5만원" data-amount="50000" /><span>5만원</span></label>
               <label class="choice"><input type="radio" name="donate-amount" value="10만원" data-amount="100000" /><span>10만원</span></label>
               <label class="choice"><input type="radio" name="donate-amount" value="20만원" data-amount="200000" /><span>20만원</span></label>
               <label class="choice"><input type="radio" name="donate-amount" value="30만원" data-amount="300000" /><span>30만원</span></label>
               <label class="choice"><input type="radio" name="donate-amount" value="50만원" data-amount="500000" /><span>50만원</span></label>
               <label class="choice"><input type="radio" name="donate-amount" value="100만원" data-amount="1000000" /><span>100만원</span></label>
-              <label class="choice class-fee-choice"><input type="radio" name="donate-amount" value="기수 회비" /><span>기수 회비</span></label>
-              <label class="choice"><input type="radio" name="donate-amount" value="물품 찬조" /><span>물품 찬조</span></label>
+            </div>
+            <div class="choice-grid only-direct" id="amount-extra" style="margin-top:.5rem">
+              <label class="choice" id="goods-choice" hidden><input type="radio" name="donate-amount" value="물품 찬조" /><span>물품 찬조</span></label>
               <label class="choice"><input type="radio" name="donate-amount" value="직접 입력" /><span>직접 입력</span></label>
             </div>
-            <div class="class-fee-amount" id="class-fee-amount" hidden>
-              <label class="field-label" for="class-fee-amount-input">기수 회비 금액 <span class="req">*</span></label>
-              <input class="text-input" id="class-fee-amount-input" type="text" inputmode="numeric"
-                     placeholder="예: 200,000" autocomplete="off" aria-describedby="class-fee-amount-note" />
-              <p class="direct-amount-note" id="class-fee-amount-note">기수 회비 금액을 적어 주세요. 아래 송금 버튼에 같은 금액이 그대로 이어집니다.</p>
+            <div class="fixed-amount" id="fixed-amount" hidden>
+              <p class="fixed-amount-label" id="fixed-amount-label">기수회비 금액</p>
+              <p class="fixed-amount-value" id="fixed-amount-value">200,000원</p>
+              <p class="fixed-amount-note">금액이 정해져 있어 따로 적지 않으셔도 됩니다. 아래 송금 버튼에도 같은 금액이 그대로 이어집니다.</p>
             </div>
             <div class="direct-amount" id="direct-amount" hidden>
               <label class="field-label" for="direct-amount-input">보낼 금액 <span class="req">*</span></label>
@@ -803,8 +868,42 @@
               <p class="direct-amount-note">원하시는 금액을 적어 주세요. 아래 송금 버튼에도 같은 금액이 그대로 이어집니다.</p>
             </div>
           </fieldset>
+
+          <div class="field name-grade">
+            <div>
+              <label class="field-label" for="donate-name">이름 <span class="req">*</span></label>
+              <input class="text-input" id="donate-name" type="text"
+                     autocomplete="name" placeholder="예: 홍길동" required />
+            </div>
+            <div>
+              <label class="field-label" for="donate-grade">기수 <span class="req">*</span></label>
+              <input class="text-input" id="donate-grade" type="text"
+                     placeholder="예: 30기" required />
+            </div>
+          </div>
+
+          <div class="field consent-box">
+            <label class="consent-label" for="donate-consent">
+              <input type="checkbox" id="donate-consent" value="동의합니다" required />
+              <span>
+                <span class="consent-title">개인정보 수집·이용 동의 <span class="req">*</span></span>
+                신청 접수와 현황 안내를 위해 이름·기수를 수집·이용하는 데 동의합니다.
+              </span>
+            </label>
+          </div>
+
+          <p class="form-error" id="donate-error" role="alert"></p>
+          <button class="submit-button purple" type="submit" id="donate-submit">후원 신청 접수하기</button>
+          <p class="form-note">접수하시면 고르신 구분과 금액이 신청 명단에 그대로 기록됩니다.</p>
+          <div class="apply-success" id="donate-success" hidden>
+            <div class="success-mark" aria-hidden="true">✓</div>
+            <h3>신청이 접수되었습니다</h3>
+            <p id="donate-success-summary"></p>
+          </div>
+        </form>
         <div class="payment-box">
               <div class="account-card">
+                <p><span class="donate-summary" id="donate-summary">후원 · 금액을 골라 주세요</span></p>
                 <p class="account-bank">카카오뱅크</p>
                 <p class="account-holder">예금주 김용성(156ROTC총동문회)</p>
                 <p class="account-number">7979-74-616640</p>
@@ -821,7 +920,8 @@
 
                 <p class="paybox-title">앱으로 간편하게 보내기</p>
 
-                <p class="paybox-name-note">입금 시 이름·기수를 기재해 주시기 바랍니다.</p>
+                <p class="paybox-name-note" id="paybox-name-note">입금 시 이름·기수·구분(후원)을 기재해 주시기 바랍니다.</p>
+                <button type="button" class="memo-copy" id="copy-memo">입금 메모 복사하기</button>
 
                 <div class="paybox-btns">
                   <button type="button" class="pay-btn pay-toss" data-app="toss" aria-label="토스로 카카오뱅크 7979-74-616640 계좌에 보내기"><b>toss</b><span>토스로 보내기</span></button>
@@ -866,6 +966,9 @@
       "use strict";
       var DONATION_BANK = "카카오뱅크";
       var DONATION_ACCOUNT_DIGITS = "797974616640";
+      var GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/formResponse";
+      /* 기수회비 20만원, 연회비 5만원으로 금액이 정해져 있습니다. */
+      var FIXED_FEES = { "기수회비": 200000, "연회비": 50000 };
 
       function copyTextNow(text) {
         try {
@@ -902,16 +1005,33 @@
           : "계좌번호 7979-74-616640을 직접 입력해 주세요.";
       });
 
-      /* 후원·찬조 금액은 후원 안내 한 곳에서만 고르고, 송금 버튼에 그 금액을 그대로 넘깁니다. */
+      /* 후원 안내에서 고르신 구분(후원·찬조·기수회비·연회비)과 금액은
+         신청 기록과 송금 버튼에 그대로 이어집니다. */
+      function selectedCategory() {
+        var category = document.querySelector('input[name="donate-category"]:checked');
+        return category ? category.value : "후원";
+      }
       function selectedDonationAmount() {
+        var category = selectedCategory();
+        if (FIXED_FEES[category]) return String(FIXED_FEES[category]);
         var amount = document.querySelector('input[name="donate-amount"]:checked');
         if (!amount) return "";
         if (amount.getAttribute("data-amount")) return amount.getAttribute("data-amount");
-        if (amount.value !== "기수 회비" && amount.value !== "직접 입력") return "";
-        var input = document.getElementById(
-          amount.value === "기수 회비" ? "class-fee-amount-input" : "direct-amount-input");
+        if (amount.value !== "직접 입력") return "";
+        var input = document.getElementById("direct-amount-input");
         var digits = input ? input.value.replace(/[^0-9]/g, "") : "";
         return digits && Number(digits) > 0 ? String(Number(digits)) : "";
+      }
+      function selectedAmountLabel() {
+        var category = selectedCategory();
+        if (FIXED_FEES[category]) return FIXED_FEES[category].toLocaleString("ko-KR") + "원";
+        var amount = document.querySelector('input[name="donate-amount"]:checked');
+        if (!amount) return "";
+        if (amount.value === "직접 입력") {
+          var value = selectedDonationAmount();
+          return value ? Number(value).toLocaleString("ko-KR") + "원" : "";
+        }
+        return amount.value;
       }
 
       /* ===== 참석 신청 입력창 (구글 폼으로 바로 전송) =====
@@ -992,35 +1112,181 @@
         });
       }
 
-      /* ===== 후원·찬조 금액 선택 (후원 안내 안에서만 고릅니다) ===== */
-      (function initDonateAmount() {
-        var directAmountBox = document.getElementById("direct-amount");
-        var directAmountInput = document.getElementById("direct-amount-input");
-        var classFeeAmountBox = document.getElementById("class-fee-amount");
-        var classFeeAmountInput = document.getElementById("class-fee-amount-input");
-        if (!directAmountBox || !classFeeAmountBox) return;
+      /* ===== 후원 안내: 구분·금액 선택, 신청 접수, 송금 안내 연결 ===== */
+      (function initDonate() {
+        var form = document.getElementById("donate-form");
+        if (!form) return;
+        var guide = document.getElementById("donate-guide");
+        var amountLabel = document.getElementById("amount-label");
+        var presets = document.getElementById("amount-presets");
+        var extra = document.getElementById("amount-extra");
+        var goodsChoice = document.getElementById("goods-choice");
+        var fixedBox = document.getElementById("fixed-amount");
+        var fixedLabel = document.getElementById("fixed-amount-label");
+        var fixedValue = document.getElementById("fixed-amount-value");
+        var directBox = document.getElementById("direct-amount");
+        var directInput = document.getElementById("direct-amount-input");
+        var nameInput = document.getElementById("donate-name");
+        var gradeInput = document.getElementById("donate-grade");
+        var consent = document.getElementById("donate-consent");
+        var error = document.getElementById("donate-error");
+        var submit = document.getElementById("donate-submit");
+        var success = document.getElementById("donate-success");
+        var successSummary = document.getElementById("donate-success-summary");
+        var summary = document.getElementById("donate-summary");
+        var nameNote = document.getElementById("paybox-name-note");
+        var submitted = false;
 
-        /* '기수 회비'를 고르면 '기수 회비 금액' 입력란이, '직접 입력'을 고르면
-           '보낼 금액' 입력란이 바로 아래에 열립니다. */
-        function amountInputFor(value) {
-          if (value === "기수 회비") return classFeeAmountInput;
-          if (value === "직접 입력") return directAmountInput;
-          return null;
+        var GUIDES = {
+          "후원": "총동문회 발전을 위한 후원입니다.<br />금액을 골라 주세요.",
+          "찬조": "행사 찬조입니다.<br />금액 또는 물품 찬조를 골라 주세요.",
+          "기수회비": "기수회비는 20만원입니다.<br />이름·기수를 적어 신청해 주세요.",
+          "연회비": "연회비는 5만원입니다.<br />이름·기수를 적어 신청해 주세요."
+        };
+
+        function depositMemo() {
+          var parts = [];
+          if (nameInput.value.trim()) parts.push(nameInput.value.trim());
+          if (gradeInput.value.trim()) parts.push(gradeInput.value.trim());
+          parts.push(selectedCategory());
+          return parts.join(" ");
         }
+
+        function update() {
+          var category = selectedCategory();
+          var isFee = !!FIXED_FEES[category];
+          guide.innerHTML = GUIDES[category];
+          amountLabel.innerHTML = category + " 금액 <span class=\"req\">*</span>";
+          presets.hidden = isFee;
+          extra.hidden = isFee;
+          goodsChoice.hidden = category !== "찬조";
+          extra.classList.toggle("only-direct", category !== "찬조");
+          fixedBox.hidden = !isFee;
+          fixedBox.classList.toggle("annual", category === "연회비");
+          if (isFee) {
+            fixedLabel.textContent = category + " 금액";
+            fixedValue.textContent = FIXED_FEES[category].toLocaleString("ko-KR") + "원";
+          }
+          var amount = document.querySelector('input[name="donate-amount"]:checked');
+          directBox.hidden = isFee || !amount || amount.value !== "직접 입력";
+          if (!submitted) submit.textContent = category + " 신청 접수하기";
+          var label = selectedAmountLabel();
+          summary.textContent = label
+            ? category + " · " + label
+            : category + " · 금액을 골라 주세요";
+          nameNote.textContent = (nameInput.value.trim() || gradeInput.value.trim())
+            ? "입금 시 '" + depositMemo() + "'처럼 이름·기수·구분을 기재해 주세요."
+            : "입금 시 이름·기수·구분(" + category + ")을 기재해 주시기 바랍니다.";
+        }
+
+        function resetSubmitted() {
+          if (!submitted) return;
+          submitted = false;
+          submit.disabled = false;
+          success.hidden = true;
+          update();
+        }
+
+        document.querySelectorAll('input[name="donate-category"]').forEach(function (radio) {
+          radio.addEventListener("change", function () {
+            /* 물품 찬조는 찬조 구분에서만 고를 수 있습니다. */
+            var amount = document.querySelector('input[name="donate-amount"]:checked');
+            if (radio.value !== "찬조" && amount && amount.value === "물품 찬조") amount.checked = false;
+            resetSubmitted();
+            update();
+          });
+        });
         document.querySelectorAll('input[name="donate-amount"]').forEach(function (radio) {
           radio.addEventListener("change", function () {
-            classFeeAmountBox.hidden = radio.value !== "기수 회비";
-            directAmountBox.hidden = radio.value !== "직접 입력";
-            var input = amountInputFor(radio.value);
-            if (input) input.focus();
+            resetSubmitted();
+            update();
+            if (radio.value === "직접 입력") directInput.focus();
           });
         });
-        [classFeeAmountInput, directAmountInput].forEach(function (input) {
-          input.addEventListener("input", function () {
-            var digits = input.value.replace(/[^0-9]/g, "");
-            input.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
-          });
+        directInput.addEventListener("input", function () {
+          var digits = directInput.value.replace(/[^0-9]/g, "");
+          directInput.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
+          resetSubmitted();
+          update();
         });
+        [nameInput, gradeInput].forEach(function (input) {
+          input.addEventListener("input", function () { resetSubmitted(); update(); });
+        });
+        consent.addEventListener("change", function () {
+          if (consent.checked) error.textContent = "";
+        });
+
+        document.getElementById("copy-memo").addEventListener("click", function () {
+          var memo = depositMemo();
+          document.getElementById("account-status").textContent = copyTextNow(memo)
+            ? "입금 메모 '" + memo + "'가 복사되었습니다."
+            : "입금 메모 '" + memo + "'를 직접 입력해 주세요.";
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var category = selectedCategory();
+          var label = selectedAmountLabel();
+          function fail(message, target) {
+            error.textContent = message;
+            if (target) target.focus();
+          }
+          if (!label) {
+            var amount = document.querySelector('input[name="donate-amount"]:checked');
+            fail(amount && amount.value === "직접 입력"
+              ? "보낼 금액을 입력해 주세요."
+              : category + " 금액을 골라 주세요.",
+              amount && amount.value === "직접 입력" ? directInput : null);
+            return;
+          }
+          if (!nameInput.value.trim()) { fail("이름을 입력해 주세요.", nameInput); return; }
+          if (!gradeInput.value.trim()) { fail("기수를 입력해 주세요. 예: 30기", gradeInput); return; }
+          if (!consent.checked) { fail("개인정보 수집·이용에 동의해 주세요.", consent); return; }
+
+          /* 고르신 구분과 금액을 신청 명단에 그대로 기록합니다. */
+          var amountRadio = document.querySelector('input[name="donate-amount"]:checked');
+          var message = "[구분: " + category + "] [금액: " + label + "]";
+          if (category === "기수회비") message += " [기수회비 금액: " + label + "]";
+          if (category === "연회비") message += " [연회비 금액: " + label + "]";
+          if (amountRadio && amountRadio.value === "직접 입력") {
+            message += " [직접 입력 금액: " + label + "]";
+          }
+          var params = new URLSearchParams();
+          params.set("entry.725663147", category);
+          params.set("entry.375518580", nameInput.value.trim());
+          params.set("entry.1481565180", gradeInput.value.trim());
+          params.set("entry.1235976651", "");
+          params.set("entry.151253600", "");
+          params.set("entry.57179276", label);
+          params.set("entry.1934087320", message);
+          params.set("entry.1078235948", "동의합니다");
+
+          error.textContent = "";
+          submit.disabled = true;
+          submit.textContent = "접수 중입니다…";
+          fetch(GOOGLE_FORM_URL, { method: "POST", mode: "no-cors", body: params })
+            .then(function () {
+              submitted = true;
+              submit.textContent = category + " 신청 접수 완료 ✓";
+              successSummary.textContent =
+                nameInput.value.trim() + "(" + gradeInput.value.trim() + ")님, " +
+                category + " " + label + " 신청이 접수되었습니다. " +
+                (label === "물품 찬조"
+                  ? "물품은 사무총장 남궁연(30기)께 전달해 주세요."
+                  : "아래 계좌로 보내 주세요. 입금 메모는 '" + depositMemo() + "'로 기재해 주세요.");
+              success.hidden = false;
+              document.dispatchEvent(new Event("apply-submitted"));
+              update();
+              success.scrollIntoView({ behavior: "smooth", block: "center" });
+            })
+            .catch(function () {
+              submit.disabled = false;
+              update();
+              error.textContent = "전송이 되지 않았습니다. 인터넷 연결을 확인하시고 다시 눌러 주세요.";
+            });
+        });
+
+        update();
       })();
 
       /* ===== 앱으로 간편하게 보내기 (토스 · 카카오뱅크 · 카카오페이) ===== */
@@ -1161,10 +1427,16 @@
             !!classFeeRaw(item) ||
             /기수 ?회비 금액\s*[:：]/.test(text(item.message));
         }
-        /* 기수 회비는 후원·찬조와 따로 셉니다. 합계도 따로 보여 드립니다. */
+        function isAnnualFee(item) {
+          return text(item.type).indexOf("연회비") !== -1 ||
+            text(item.amount).indexOf("연회비") !== -1 ||
+            /연회비 금액\s*[:：]/.test(text(item.message));
+        }
+        /* 기수회비·연회비는 후원·찬조와 따로 셉니다. 합계도 따로 보여 드립니다. */
         function isDonate(item) {
-          if (isClassFee(item)) return false;
+          if (isClassFee(item) || isAnnualFee(item)) return false;
           return text(item.type).indexOf("후원") !== -1 ||
+            text(item.type).indexOf("찬조") !== -1 ||
             text(item.amount) === "물품 찬조";
         }
         function guestCount(item) {
@@ -1194,6 +1466,13 @@
           var fee = text(item.message).match(/\[?기수 ?회비 금액\s*[:：]\s*([\d,.]+\s*(?:만원|원)?)\]?/);
           return fee ? parseWon(fee[1]) : 0;
         }
+        function annualFeeValue(item) {
+          if (!isAnnualFee(item)) return 0;
+          var value = parseWon(item.amount);
+          if (value) return value;
+          var fee = text(item.message).match(/\[?연회비 금액\s*[:：]\s*([\d,.]+\s*(?:만원|원)?)\]?/);
+          return fee ? parseWon(fee[1]) : 0;
+        }
         function formatWon(value) {
           if (value >= 10000 && value % 10000 === 0) {
             return (value / 10000).toLocaleString("ko-KR") + "만원";
@@ -1217,7 +1496,7 @@
             .filter(function (item) {
               /* 불참이어도 기수 회비·후원·찬조가 있으면 참여 현황에 넣습니다. */
               return item && text(item.name) &&
-                (text(item.type) !== "불참" || isDonate(item) || isClassFee(item));
+                (text(item.type) !== "불참" || isDonate(item) || isClassFee(item) || isAnnualFee(item));
             });
 
           var attendItems = items.filter(isAttend);
@@ -1234,6 +1513,10 @@
           }, 0);
           var classFeeSum = classFeeItems.reduce(function (sum, item) {
             return sum + classFeeValue(item);
+          }, 0);
+          var annualFeeItems = items.filter(isAnnualFee);
+          var annualFeeSum = annualFeeItems.reduce(function (sum, item) {
+            return sum + annualFeeValue(item);
           }, 0);
 
           /* 기수별로 묶습니다. */
@@ -1274,6 +1557,9 @@
           }).length;
           document.getElementById("stat-class-fee-sub").innerHTML =
             classFeeClassCount + "개 기수<br />참여 · " + classFeeItems.length + "건";
+          document.getElementById("stat-annual-fee-sum").textContent = formatWon(annualFeeSum);
+          document.getElementById("stat-annual-fee-sub").innerHTML =
+            annualFeeItems.length + "명<br />참여 · " + annualFeeItems.length + "건";
 
           var updated = text(data && data.updated);
           updatedEl.textContent = updated
