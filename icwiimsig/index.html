@@ -144,6 +144,10 @@
     }
     .event-date { margin-top: .25rem; font-size: clamp(19px, 5.9vw, 30px); line-height: 1.35; font-weight: 900; }
     .event-place { margin-top: .5rem; font-size: clamp(14px, 4.35vw, 18px); line-height: 1.35; font-weight: 600; }
+    .event-address {
+      margin-top: .375rem; padding-inline: .25rem; color: var(--muted);
+      font-size: clamp(13px, 4vw, 15px); line-height: 1.5; font-weight: 600;
+    }
     .hero-actions {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: .75rem; max-width: 36rem; margin: 1.75rem auto 0;
@@ -193,6 +197,10 @@
     .detail-row dt { color: #6d28d9; font-size: clamp(13px, 4vw, 16px); line-height: 1.35; font-weight: 900; }
     .detail-row dd { min-width: 0; font-size: clamp(14px, 4.25vw, 17px); line-height: 1.4; font-weight: 700; }
     .detail-row dd span { display: block; }
+    .detail-row dd .detail-address {
+      margin-top: .25rem; color: var(--muted);
+      font-size: clamp(13px, 4vw, 15px); line-height: 1.5; font-weight: 600;
+    }
 
     .form-card { padding: 1.75rem 1rem; }
     .submit-button {
@@ -476,6 +484,7 @@
         <p class="d-day" id="d-day">D-DAY</p>
         <p class="event-date">2027년 2월 13일(토)<br />오후 4:00 ~ 6:00</p>
         <p class="event-place">상지대학교 본관 5층 강당</p>
+        <p class="event-address">강원특별자치도 원주시 상지대길 83(우산동)</p>
       </div>
 
       <div class="hero-actions">
@@ -509,7 +518,7 @@
           <dt>일시</dt>
           <dd><span>2027년 2월 13일(토)</span><span>오후 4:00 ~ 6:00</span></dd>
         </div>
-        <div class="detail-row"><dt>장소</dt><dd>상지대학교 본관 5층 강당</dd></div>
+        <div class="detail-row"><dt>장소</dt><dd><span>상지대학교 본관 5층 강당</span><span class="detail-address">강원특별자치도 원주시 상지대길 83(우산동)</span></dd></div>
         <div class="detail-row"><dt>이임</dt><dd>9대 회장 황상근(27기)</dd></div>
         <div class="detail-row"><dt>취임</dt><dd>10대 회장 임길순(28기)</dd></div>
         <div class="detail-row"><dt>문의</dt><dd>사무총장 남궁연(30기)</dd></div>
