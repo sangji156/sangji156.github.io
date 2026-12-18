@@ -406,8 +406,9 @@
     .fee-stat .status-stat-value { color: #fff; font-size: clamp(34px, 10vw, 44px); }
     .fee-stat .status-stat-sub {
       width: fit-content; max-width: 100%; margin-top: .5rem;
-      border-radius: 999px; background: var(--mint); color: var(--on-mint);
-      padding: .3rem .75rem; font-size: clamp(13px, 4vw, 14.5px); font-weight: 900;
+      border-radius: 1rem; background: var(--mint); color: var(--on-mint);
+      padding: .45rem .9rem; font-size: clamp(13px, 4vw, 14.5px);
+      line-height: 1.4; font-weight: 900; text-align: center;
     }
     .status-stat-label {
       color: var(--muted); font-size: clamp(12.5px, 3.8vw, 14px);
@@ -693,7 +694,7 @@
           <div class="status-stat mint-stat">
             <p class="status-stat-label">후원·찬조 합계</p>
             <p class="status-stat-value" id="stat-donate-sum">0원</p>
-            <p class="status-stat-sub">총동문회 발전 기금</p>
+            <p class="status-stat-sub">총동문회<br />발전기금</p>
           </div>
           <div class="status-stat">
             <p class="status-stat-label">참여 기수</p>
@@ -703,7 +704,7 @@
           <div class="status-stat fee-stat wide">
             <p class="status-stat-label">기수 회비</p>
             <p class="status-stat-value" id="stat-class-fee-sum">0원</p>
-            <p class="status-stat-sub" id="stat-class-fee-sub">0개 기수 참여 · 0건</p>
+            <p class="status-stat-sub" id="stat-class-fee-sub">0개 기수<br />참여 · 0건</p>
           </div>
         </div>
 
@@ -1457,8 +1458,8 @@
           var classFeeClassCount = groups.filter(function (group) {
             return group.classFeeCount > 0;
           }).length;
-          document.getElementById("stat-class-fee-sub").textContent =
-            classFeeClassCount + "개 기수 참여 · " + classFeeItems.length + "건";
+          document.getElementById("stat-class-fee-sub").innerHTML =
+            classFeeClassCount + "개 기수<br />참여 · " + classFeeItems.length + "건";
 
           var updated = text(data && data.updated);
           updatedEl.textContent = updated
