@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KS그룹 한파 대비 예방 점검표</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:linear-gradient(160deg,#2a0666,#4b12b8);color:#1e1e1e;padding:20px 14px 40px}
+.wrap{max-width:760px;margin:0 auto}h1{color:#fff;font-size:clamp(26px,6vw,40px);text-align:center;line-height:1.25}
+.sub{color:#d9d3ec;text-align:center;line-height:1.6}
+.card{background:#fff;border-radius:24px;padding:22px 18px;margin:16px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+h2{margin:0 0 14px;font-size:20px}label{display:block;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:2px solid #d9d3ec;border-radius:14px;font-size:16px;font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.item{padding:14px 0;border-top:1px solid #eee}.item p{margin:0 0 10px;font-weight:600;line-height:1.5}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{flex:1;min-width:92px;padding:12px 6px;border-radius:999px;border:2px solid #d9d3ec;background:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.opts button.sel{background:#2ee6a6;border-color:#0aa877}.opts button.warn.sel{background:#ffe58a;border-color:#e0a800}
+.action{margin-top:10px}
+.submit{width:100%;padding:17px;border:0;border-radius:999px;background:#2ee6a6;font-size:18px;font-weight:800;cursor:pointer}
+#msg{color:#fff;text-align:center;font-weight:700;min-height:24px}
+</style></head><body><div class="wrap">
+<h1>KS그룹 한파 대비<br>예방 점검표</h1>
+<p class="sub">주말·휴일 한파 대비 동파·화재 예방 점검입니다.<br>공장·부서·직책·이름을 적고 17개 항목을 체크해 제출해 주세요.</p>
+<form id="f">
+<section class="card"><h2>점검자 정보</h2><div class="grid">
+<div><label>공장</label><input required id="factory"></div>
+<div><label>부서</label><input required id="dept"></div>
+<div><label>직책</label><input required id="title"></div>
+<div><label>이름</label><input required id="name"></div>
+</div><label>점검 구분</label><select id="kind"><option>퇴근 전 점검</option><option>휴일 순찰</option><option>기타 점검</option></select></section>
+<section class="card"><h2 style="color:#1d6fe0">동파·배관</h2><div class="item"><p>1. 작업장 급수·배관 시설 점검</p><div class="opts" data-entry="1865557319">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>2. 창고 급수·배관 시설 점검</p><div class="opts" data-entry="684422145">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>3. 화장실 급수·배관 시설 점검</p><div class="opts" data-entry="809466834">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>4. 동파 우려 구간 보온 조치</p><div class="opts" data-entry="1948999770">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>5. 필요한 예방 작업 완료</p><div class="opts" data-entry="1675303542">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div></section><section class="card"><h2 style="color:#6d28d9">휴일 순찰</h2><div class="item"><p>6. 한파 취약 작업장 순찰·점검 실시</p><div class="opts" data-entry="180238718">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>7. 이상 여부 확인</p><div class="opts" data-entry="1858962103">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>8. 문제 발견 시 즉시 조치 가능 상태</p><div class="opts" data-entry="1146748880">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div></section><section class="card"><h2 style="color:#d95d1e">화재 예방</h2><div class="item"><p>9. 사용하지 않는 전기기기 전원 차단</p><div class="opts" data-entry="1507886260">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>10. 사용하지 않는 난방기구 전원 차단</p><div class="opts" data-entry="827065802">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>11. 인화성 물질·가연물 정리</p><div class="opts" data-entry="1212115265">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>12. 전열기구 켜 둔 채 자리 비우지 않음</p><div class="opts" data-entry="2066692259">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>13. 소화기 주변 물건 정리</p><div class="opts" data-entry="1441883043">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>14. 비상구 주변 물건 정리</p><div class="opts" data-entry="1532365210">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div></section><section class="card"><h2 style="color:#0aa877">안전수칙·보고</h2><div class="item"><p>15. 안전수칙 준수 안내</p><div class="opts" data-entry="1344742631">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>16. 이상 징후·긴급 상황 시 관리자 보고 체계</p><div class="opts" data-entry="1142776290">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div><div class="item"><p>17. 긴급 안전 조치 준비</p><div class="opts" data-entry="1703414495">
+<button type="button" data-v="양호">양호</button><button type="button" data-v="예방 조치" class="warn">예방 조치</button><button type="button" data-v="해당 없음">해당 없음</button></div>
+<input class="action" placeholder="조치 내용을 간단히 적어 주세요" style="display:none"></div></section>
+<section class="card"><h2>특이사항</h2><textarea id="note" rows="3" placeholder="특이사항이 있으면 적어 주세요"></textarea></section>
+<button class="submit" type="submit">점검 보고 제출하기</button><p id="msg"></p>
+</form></div>
+<script>
+var ENTRY={factory:1688197782,dept:1648598079,title:71760621,name:1114031988,kind:1154110490,action:439003946,note:1220084922};
+document.querySelectorAll('.opts').forEach(function(o){
+  o.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    o.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');o.dataset.value=b.dataset.v;
+    var a=o.parentElement.querySelector('.action');a.style.display=(b.dataset.v==='예방 조치')?'block':'none';
+  })});
+});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var msg=document.getElementById('msg');var opts=document.querySelectorAll('.opts');
+  for(var i=0;i<opts.length;i++){if(!opts[i].dataset.value){msg.textContent=(i+1)+'번 항목을 체크해 주세요.';opts[i].scrollIntoView({behavior:'smooth',block:'center'});return;}}
+  var fd=new FormData();
+  fd.append('entry.'+ENTRY.factory,document.getElementById('factory').value);
+  fd.append('entry.'+ENTRY.dept,document.getElementById('dept').value);
+  fd.append('entry.'+ENTRY.title,document.getElementById('title').value);
+  fd.append('entry.'+ENTRY.name,document.getElementById('name').value);
+  fd.append('entry.'+ENTRY.kind,document.getElementById('kind').value);
+  var actions=[];
+  opts.forEach(function(o,i){fd.append('entry.'+o.dataset.entry,o.dataset.value);
+    var a=o.parentElement.querySelector('.action');
+    if(o.dataset.value==='예방 조치'&&a.value.trim())actions.push((i+1)+'번: '+a.value.trim());});
+  fd.append('entry.'+ENTRY.action,actions.join('\n'));
+  fd.append('entry.'+ENTRY.note,document.getElementById('note').value);
+  msg.textContent='제출 중입니다…';
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSdyRwav7rAJhUaYys4j4ehr7Qn4V8yFMaWJGrazEa0-JZnOjA/formResponse',{method:'POST',mode:'no-cors',body:fd})
+  .then(function(){msg.textContent='제출됐습니다. 감사합니다.';document.getElementById('f').reset();
+    document.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel')});
+    document.querySelectorAll('.opts').forEach(function(o){delete o.dataset.value});
+    document.querySelectorAll('.action').forEach(function(a){a.style.display='none'});window.scrollTo(0,0);})
+  .catch(function(){msg.textContent='제출이 안 됐습니다. 다시 눌러 주세요.';});
+});
+</script></body></html>
