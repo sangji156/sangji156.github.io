@@ -471,6 +471,26 @@
       font-size: clamp(18px, 5.4vw, 22px); line-height: 1.3; font-weight: 900;
       letter-spacing: -.03em;
     }
+    /* 기수별 현황은 기수·인원·금액 총액만 작은 칸으로 간단히 보여 드립니다. */
+    .status-subtitle.class-subtitle { margin-top: 1.75rem; margin-bottom: .625rem; }
+    .class-table-wrap {
+      max-width: 30rem; margin-inline: auto; overflow: hidden;
+      border: 1px solid var(--border); border-radius: 1rem;
+    }
+    .class-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.35; }
+    .class-table th, .class-table td { padding: .45rem .75rem; white-space: nowrap; }
+    .class-table thead th {
+      background: var(--purple); color: #fff; font-size: 13px; font-weight: 900; text-align: right;
+    }
+    .class-table thead th:first-child { text-align: left; }
+    .class-table tbody td { color: var(--ink); font-weight: 700; text-align: right; }
+    .class-table tbody tr:nth-child(even) td { background: var(--lavender); }
+    .class-table tbody td:first-child { color: var(--ink-deep); font-weight: 900; text-align: left; }
+    .class-table tfoot td {
+      background: var(--mint-soft); color: var(--ink-deep);
+      font-weight: 900; text-align: right;
+    }
+    .class-table tfoot td:first-child { text-align: left; }
     .recent-list { padding: 0; list-style: none; }
     .recent-item {
       display: flex; align-items: flex-start; gap: .75rem;
@@ -703,6 +723,16 @@
         </div>
 
         <div id="status-detail" hidden>
+          <h3 class="status-subtitle class-subtitle">기수별 현황</h3>
+          <div class="class-table-wrap">
+            <table class="class-table" aria-label="기수별 인원과 금액 총액">
+              <thead>
+                <tr><th scope="col">기수</th><th scope="col">인원</th><th scope="col">금액 총액</th></tr>
+              </thead>
+              <tbody id="class-table-body"></tbody>
+              <tfoot id="class-table-foot"></tfoot>
+            </table>
+          </div>
           <h3 class="status-subtitle">최근 참여하신 동문</h3>
           <ul class="recent-list" id="recent-list"></ul>
         </div>
@@ -1511,10 +1541,13 @@
           items.forEach(function (item) {
             var className = text(item["class"]) || "기수 미입력";
             if (!byClass[className]) {
-              byClass[className] = { name: className, people: 0, attend: 0, donateCount: 0, donateSum: 0, classFeeCount: 0, classFeeSum: 0, members: [] };
+              byClass[className] = { name: className, people: 0, participants: 0, attend: 0, donateCount: 0, donateSum: 0, classFeeCount: 0, classFeeSum: 0, members: [] };
             }
             var group = byClass[className];
             group.members.push(item);
+            /* 인원은 신청하신 분 수에 동반 인원을 더한 값입니다.
+               후원·기수 회비만 하신 분도 1명으로 셉니다. */
+            group.participants += 1 + (isAttend(item) ? guestCount(item) : 0);
             if (isAttend(item)) { group.attend += 1; group.people += 1 + guestCount(item); }
             if (isDonate(item)) { group.donateCount += 1; group.donateSum += amountValue(item); }
             if (isClassFee(item)) { group.classFeeCount += 1; group.classFeeSum += classFeeValue(item); }
@@ -1550,6 +1583,32 @@
           emptyEl.hidden = items.length > 0;
           detailEl.hidden = items.length === 0;
           if (!items.length) return;
+
+          /* 기수별 현황 작은 표: 기수·인원·금액 총액(후원·찬조+기수 회비)만
+             기수 순서대로 보여 드립니다. */
+          var classBody = document.getElementById("class-table-body");
+          var classFoot = document.getElementById("class-table-foot");
+          classBody.textContent = "";
+          classFoot.textContent = "";
+          var totalParticipants = 0;
+          var totalAmount = 0;
+          groups.slice().sort(function (a, b) {
+            return (parseInt(a.name, 10) || 999) - (parseInt(b.name, 10) || 999);
+          }).forEach(function (group) {
+            var amount = group.donateSum + group.classFeeSum;
+            totalParticipants += group.participants;
+            totalAmount += amount;
+            var row = el("tr");
+            row.appendChild(el("td", "", group.name));
+            row.appendChild(el("td", "", group.participants + "명"));
+            row.appendChild(el("td", "", formatWon(amount)));
+            classBody.appendChild(row);
+          });
+          var totalRow = el("tr");
+          totalRow.appendChild(el("td", "", "합계"));
+          totalRow.appendChild(el("td", "", totalParticipants + "명"));
+          totalRow.appendChild(el("td", "", formatWon(totalAmount)));
+          classFoot.appendChild(totalRow);
 
           /* 최근 참여 순서 (뒤에 접수된 분부터) */
           recentEl.textContent = "";
