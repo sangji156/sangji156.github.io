@@ -52,8 +52,8 @@
     <div class="total t-all"><div class="label">전체 합계</div><div class="value" id="total-all">-</div><div class="sub" id="total-all-sub"></div></div>
     <div class="total t-fund"><div class="label">발전기금</div><div class="value" id="total-fund">-</div><div class="sub" id="total-fund-sub"></div></div>
     <div class="total t-person"><div class="label">개인 후원</div><div class="value" id="total-person">-</div><div class="sub" id="total-person-sub"></div></div>
-    <div class="total t-fee"><div class="label">기수 회비</div><div class="value" id="total-fee">-</div><div class="sub" id="total-fee-sub"></div></div>
-    <div class="total t-annual"><div class="label">연회비</div><div class="value" id="total-annual">-</div><div class="sub" id="total-annual-sub"></div></div>
+    <div class="total t-fee"><div class="label">2027년 기수회비</div><div class="value" id="total-fee">-</div><div class="sub" id="total-fee-sub"></div></div>
+    <div class="total t-annual"><div class="label">2027년 연회비</div><div class="value" id="total-annual">-</div><div class="sub" id="total-annual-sub"></div></div>
     <div class="total t-class"><div class="label">참여 기수</div><div class="value" id="total-class">-</div><div class="sub" id="total-class-sub"></div></div>
   </div>
 
@@ -75,13 +75,13 @@
     <tbody id="p"></tbody>
   </table></div></section>
 
-  <section class="sec-fee"><h2>🟡 기수 회비 <span class="sum" id="b-sum"></span></h2>
+  <section class="sec-fee"><h2>🟡 2027년 기수회비 <span class="sum" id="b-sum"></span></h2>
   <div class="table-wrap"><table>
     <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
     <tbody id="b"></tbody>
   </table></div></section>
 
-  <section class="sec-annual"><h2>🔵 연회비 <span class="sum" id="a-sum"></span></h2>
+  <section class="sec-annual"><h2>🔵 2027년 연회비 <span class="sum" id="a-sum"></span></h2>
   <div class="table-wrap"><table>
     <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
     <tbody id="a"></tbody>
@@ -92,13 +92,13 @@
 <script>
 function text(v){return v==null?"":String(v).trim()}
 function esc(v){return text(v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-/* status.json의 기수 회비는 구분이 아니라 금액란에 "기수 회비 200000"처럼 들어옵니다. */
+/* status.json의 2027년 기수회비는 구분이 아니라 금액란에 "2027년 기수회비 200000"처럼 들어옵니다. */
 function isFund(i){
   return /발전 ?기금/.test(text(i.type)) || /발전 ?기금/.test(text(i.message)) || /발전 ?기금/.test(text(i.amount));
 }
 function isAnnual(i){
-  return /연회비/.test(text(i.type)) || /연회비/.test(text(i.amount)) ||
-    /연회비 금액\s*[:：]/.test(text(i.message));
+  return /2027년 연회비/.test(text(i.type)) || /2027년 연회비/.test(text(i.amount)) ||
+    /2027년 연회비 금액\s*[:：]/.test(text(i.message));
 }
 function isClassFee(i){
   return /기수 ?회비/.test(text(i.amount)) || /기수 ?회비/.test(text(i.type)) ||
@@ -113,7 +113,7 @@ function parseWon(raw){
 }
 function amountValue(i){
   var v=parseWon(i.amount); if(v) return v;
-  var m=text(i.message).match(/\[(?:직접 입력|기수 ?회비|연회비) 금액:\s*([^\]]+)\]/);
+  var m=text(i.message).match(/\[(?:직접 입력|기수 ?회비|2027년 연회비) 금액:\s*([^\]]+)\]/);
   return m?parseWon(m[1]):0;
 }
 function formatWon(v){
@@ -132,7 +132,7 @@ fetch("status.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.
   items.forEach(function(i){
     var k=text(i.class)||"기수 미입력";
     by[k]=by[k]||{names:{},s:0};
-    /* 후원과 기수 회비가 두 줄로 나뉜 같은 분은 인원을 한 번만 셉니다. */
+    /* 후원과 2027년 기수회비가 두 줄로 나뉜 같은 분은 인원을 한 번만 셉니다. */
     by[k].names[text(i.name)]=1; by[k].s+=amountValue(i);
   });
   document.getElementById("g").innerHTML=Object.keys(by)
@@ -148,10 +148,10 @@ fetch("status.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.
     || '<tr class="empty"><td colspan="4">아직 입력된 발전기금이 없습니다.</td></tr>';
   document.getElementById("p").innerHTML=personal.map(function(i){return row(i,/후원|찬조/.test(text(i.message))?text(i.message):(text(i.type)||"후원·찬조"))}).join("")
     || '<tr class="empty"><td colspan="4">아직 입력된 개인 후원이 없습니다.</td></tr>';
-  document.getElementById("b").innerHTML=fees.map(function(i){return row(i,"기수 회비")}).join("")
-    || '<tr class="empty"><td colspan="4">아직 입력된 기수 회비가 없습니다.</td></tr>';
-  document.getElementById("a").innerHTML=annual.map(function(i){return row(i,"연회비")}).join("")
-    || '<tr class="empty"><td colspan="4">아직 입력된 연회비가 없습니다.</td></tr>';
+  document.getElementById("b").innerHTML=fees.map(function(i){return row(i,"2027년 기수회비")}).join("")
+    || '<tr class="empty"><td colspan="4">아직 입력된 2027년 기수회비가 없습니다.</td></tr>';
+  document.getElementById("a").innerHTML=annual.map(function(i){return row(i,"2027년 연회비")}).join("")
+    || '<tr class="empty"><td colspan="4">아직 입력된 2027년 연회비가 없습니다.</td></tr>';
   var fSum=funds.reduce(function(s,i){return s+amountValue(i)},0);
   var pSum=personal.reduce(function(s,i){return s+amountValue(i)},0);
   var bSum=fees.reduce(function(s,i){return s+amountValue(i)},0);

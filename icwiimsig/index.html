@@ -463,6 +463,23 @@
       padding: .45rem .75rem; font-size: clamp(12.5px, 3.9vw, 14px);
       line-height: 1.4; font-weight: 900; text-align: center;
     }
+    /* 발전기금은 후원·찬조와 따로, 주황색 카드로 구분해 보여 드립니다. */
+    .status-stat.fund-stat {
+      background: linear-gradient(135deg, #e86a2c 0%, #c74e12 100%);
+      box-shadow: 0 12px 26px rgba(232, 106, 44, .35);
+    }
+    .fund-stat .status-stat-label { color: #ffe3d1; font-size: clamp(14px, 4.3vw, 16px); }
+    .fund-stat .status-stat-value { color: #fff; font-size: clamp(25px, 7.6vw, 36px); }
+    .fund-stat .status-stat-sub {
+      width: fit-content; max-width: 100%; margin-top: .5rem;
+      border-radius: 1rem; background: #fff; color: #c74e12;
+      padding: .45rem .75rem; font-size: clamp(12.5px, 3.9vw, 14px);
+      line-height: 1.4; font-weight: 900; text-align: center;
+    }
+    /* 2027년 기수회비·연회비 이름이 카드 안에서 한 줄로 보이게 합니다. */
+    .fee-stat .status-stat-label, .annual-stat .status-stat-label {
+      font-size: clamp(13px, 4vw, 16px); white-space: nowrap;
+    }
     .status-stat-label {
       color: var(--muted); font-size: clamp(12.5px, 3.8vw, 14px);
       line-height: 1.35; font-weight: 800;
@@ -526,9 +543,9 @@
       .status-stat.wide { grid-column: span 1; }
       .status-stat { padding-inline: .375rem; }
       .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
-      .fee-stat .status-stat-value, .annual-stat .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
-      .fee-stat .status-stat-label, .annual-stat .status-stat-label { font-size: 14px; }
-      .fee-stat .status-stat-sub, .annual-stat .status-stat-sub { padding-inline: .5rem; font-size: 12.5px; }
+      .fee-stat .status-stat-value, .annual-stat .status-stat-value, .fund-stat .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
+      .fee-stat .status-stat-label, .annual-stat .status-stat-label, .fund-stat .status-stat-label { font-size: 14px; }
+      .fee-stat .status-stat-sub, .annual-stat .status-stat-sub, .fund-stat .status-stat-sub { padding-inline: .5rem; font-size: 12.5px; }
     }
 
     /* 기수별·개인별 상세 현황은 별도 창(status.html)으로 연결합니다. */
@@ -676,7 +693,7 @@
     <section class="content-section" id="status" aria-labelledby="status-title">
       <div class="section-title">
         <h2 id="status-title">실시간 참여 현황</h2>
-        <p>동문 여러분의 참석과 후원·찬조, 기수회비·연회비가 모이고 있습니다.<br />우리 기수도 함께해 주세요!</p>
+        <p>동문 여러분의 참석과 후원·찬조, 발전기금,<br />2027년 기수회비와 2027년 연회비가 모이고 있습니다.<br />우리 기수도 함께해 주세요!</p>
       </div>
       <div class="card status-card">
         <p class="status-updated" id="status-updated" role="status">현황을 불러오는 중입니다…</p>
@@ -689,13 +706,13 @@
           </div>
           <div class="status-stat mint-stat">
             <p class="status-stat-label">후원·찬조</p>
-            <p class="status-stat-value"><span id="stat-donate-count">0</span><span class="unit">건</span></p>
-            <p class="status-stat-sub">동문 여러분의 정성</p>
-          </div>
-          <div class="status-stat mint-stat">
-            <p class="status-stat-label">후원·찬조 합계</p>
             <p class="status-stat-value" id="stat-donate-sum">0원</p>
-            <p class="status-stat-sub">총동문회<br />발전기금</p>
+            <p class="status-stat-sub" id="stat-donate-sub">0건<br />동문 여러분의 정성</p>
+          </div>
+          <div class="status-stat fund-stat">
+            <p class="status-stat-label">발전기금</p>
+            <p class="status-stat-value" id="stat-fund-sum">0원</p>
+            <p class="status-stat-sub" id="stat-fund-sub">0건<br />참여</p>
           </div>
           <div class="status-stat">
             <p class="status-stat-label">참여 기수</p>
@@ -703,12 +720,12 @@
             <p class="status-stat-sub">함께하는 동문들</p>
           </div>
           <div class="status-stat fee-stat">
-            <p class="status-stat-label">기수회비</p>
+            <p class="status-stat-label">2027년 기수회비</p>
             <p class="status-stat-value" id="stat-class-fee-sum">0원</p>
             <p class="status-stat-sub" id="stat-class-fee-sub">0개 기수<br />참여 · 0건</p>
           </div>
           <div class="status-stat annual-stat">
-            <p class="status-stat-label">연회비</p>
+            <p class="status-stat-label">2027년 연회비</p>
             <p class="status-stat-value" id="stat-annual-fee-sum">0원</p>
             <p class="status-stat-sub" id="stat-annual-fee-sub">0명<br />참여 · 0건</p>
           </div>
@@ -826,12 +843,12 @@
     <section class="content-section" id="donate" aria-labelledby="donate-title">
       <div class="section-title">
         <h2 id="donate-title">후원 · 찬조 · 회비 안내</h2>
-        <p>후원·찬조와 기수회비(20만원)·연회비(5만원)를 구분해 안내합니다. 구분을 골라 신청하신 뒤 아래 카카오뱅크 계좌로 보내 주세요.</p>
+        <p>후원·찬조와 2027년 기수회비(20만원)·2027년 연회비(5만원)를 구분해 안내합니다. 구분과 금액을 고르신 뒤 아래 카카오뱅크 계좌로 보내 주세요.</p>
       </div>
       <div class="card form-card">
         <p class="form-guide" id="donate-guide">총동문회 발전을 위한 후원입니다.<br />금액을 골라 주세요.</p>
-        <p class="donate-steps">① 구분·금액 고르기 → ② 신청 접수하기 → ③ 아래 계좌로 보내기</p>
-        <form class="apply-form" id="donate-form" novalidate>
+        <p class="donate-steps">① 구분·금액 고르기 → ② 아래 계좌로 보내기</p>
+        <div class="apply-form" id="donate-form">
           <fieldset class="field" id="category-field">
             <legend class="field-label">구분 <span class="req">*</span></legend>
             <div class="choice-grid">
@@ -869,38 +886,14 @@
             </div>
           </fieldset>
 
-          <div class="field name-grade">
-            <div>
-              <label class="field-label" for="donate-name">이름 <span class="req">*</span></label>
-              <input class="text-input" id="donate-name" type="text"
-                     autocomplete="name" placeholder="예: 홍길동" required />
-            </div>
-            <div>
-              <label class="field-label" for="donate-grade">기수 <span class="req">*</span></label>
-              <input class="text-input" id="donate-grade" type="text"
-                     placeholder="예: 30기" required />
-            </div>
+          <!-- 찬조하실 때만 찬조할 품목을 적는 칸이 나타납니다. -->
+          <div class="field" id="goods-field" hidden>
+            <label class="field-label" for="goods-input">찬조할 품목</label>
+            <input class="text-input" id="goods-input" type="text"
+                   placeholder="예: 쌀 20kg, 음료 10박스" autocomplete="off" />
+            <p class="direct-amount-note">물품으로 찬조하실 품목과 수량을 적어 주세요. 적으신 품목은 아래 요약과 메모에 함께 들어갑니다.</p>
           </div>
-
-          <div class="field consent-box">
-            <label class="consent-label" for="donate-consent">
-              <input type="checkbox" id="donate-consent" value="동의합니다" required />
-              <span>
-                <span class="consent-title">개인정보 수집·이용 동의 <span class="req">*</span></span>
-                신청 접수와 현황 안내를 위해 이름·기수를 수집·이용하는 데 동의합니다.
-              </span>
-            </label>
-          </div>
-
-          <p class="form-error" id="donate-error" role="alert"></p>
-          <button class="submit-button purple" type="submit" id="donate-submit">후원 신청 접수하기</button>
-          <p class="form-note">접수하시면 고르신 구분과 금액이 신청 명단에 그대로 기록됩니다.</p>
-          <div class="apply-success" id="donate-success" hidden>
-            <div class="success-mark" aria-hidden="true">✓</div>
-            <h3>신청이 접수되었습니다</h3>
-            <p id="donate-success-summary"></p>
-          </div>
-        </form>
+        </div>
         <div class="payment-box">
               <div class="account-card">
                 <p><span class="donate-summary" id="donate-summary">후원 · 금액을 골라 주세요</span></p>
@@ -966,8 +959,7 @@
       "use strict";
       var DONATION_BANK = "카카오뱅크";
       var DONATION_ACCOUNT_DIGITS = "797974616640";
-      var GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/formResponse";
-      /* 기수회비 20만원, 연회비 5만원으로 금액이 정해져 있습니다. */
+      /* 2027년 기수회비 20만원, 2027년 연회비 5만원으로 금액이 정해져 있습니다. */
       var FIXED_FEES = { "기수회비": 200000, "연회비": 50000 };
 
       function copyTextNow(text) {
@@ -1112,10 +1104,12 @@
         });
       }
 
-      /* ===== 후원 안내: 구분·금액 선택, 신청 접수, 송금 안내 연결 ===== */
+      /* ===== 후원 안내: 구분·금액 선택과 송금 안내 연결 =====
+         이름·기수·동의·접수 버튼 없이, 구분과 금액만 골라 바로 보내실 수
+         있게 합니다. 찬조하실 때만 찬조할 품목을 적는 칸이 나타납니다. */
       (function initDonate() {
-        var form = document.getElementById("donate-form");
-        if (!form) return;
+        var box = document.getElementById("donate-form");
+        if (!box) return;
         var guide = document.getElementById("donate-guide");
         var amountLabel = document.getElementById("amount-label");
         var presets = document.getElementById("amount-presets");
@@ -1126,65 +1120,65 @@
         var fixedValue = document.getElementById("fixed-amount-value");
         var directBox = document.getElementById("direct-amount");
         var directInput = document.getElementById("direct-amount-input");
-        var nameInput = document.getElementById("donate-name");
-        var gradeInput = document.getElementById("donate-grade");
-        var consent = document.getElementById("donate-consent");
-        var error = document.getElementById("donate-error");
-        var submit = document.getElementById("donate-submit");
-        var success = document.getElementById("donate-success");
-        var successSummary = document.getElementById("donate-success-summary");
+        var goodsField = document.getElementById("goods-field");
+        var goodsInput = document.getElementById("goods-input");
         var summary = document.getElementById("donate-summary");
         var nameNote = document.getElementById("paybox-name-note");
-        var submitted = false;
+        var copyMemoButton = document.getElementById("copy-memo");
 
         var GUIDES = {
           "후원": "총동문회 발전을 위한 후원입니다.<br />금액을 골라 주세요.",
           "찬조": "행사 찬조입니다.<br />금액 또는 물품 찬조를 골라 주세요.",
-          "기수회비": "기수회비는 20만원입니다.<br />이름·기수를 적어 신청해 주세요.",
-          "연회비": "연회비는 5만원입니다.<br />이름·기수를 적어 신청해 주세요."
+          "기수회비": "2027년 기수회비는 20만원입니다.<br />아래 계좌로 보내 주세요.",
+          "연회비": "2027년 연회비는 5만원입니다.<br />아래 계좌로 보내 주세요."
         };
 
+        /* 화면에는 2027년 기수회비·2027년 연회비로 보여 드립니다. */
+        function displayCategory(category) {
+          if (category === "기수회비") return "2027년 기수회비";
+          if (category === "연회비") return "2027년 연회비";
+          return category;
+        }
+        function isGoods() {
+          var amount = document.querySelector('input[name="donate-amount"]:checked');
+          return selectedCategory() === "찬조" && !!amount && amount.value === "물품 찬조";
+        }
         function depositMemo() {
-          var parts = [];
-          if (nameInput.value.trim()) parts.push(nameInput.value.trim());
-          if (gradeInput.value.trim()) parts.push(gradeInput.value.trim());
-          parts.push(selectedCategory());
+          var parts = [displayCategory(selectedCategory())];
+          if (selectedCategory() === "찬조" && goodsInput.value.trim()) {
+            parts.push(goodsInput.value.trim());
+          }
           return parts.join(" ");
         }
 
         function update() {
           var category = selectedCategory();
+          var shown = displayCategory(category);
           var isFee = !!FIXED_FEES[category];
           guide.innerHTML = GUIDES[category];
-          amountLabel.innerHTML = category + " 금액 <span class=\"req\">*</span>";
+          amountLabel.innerHTML = shown + " 금액 <span class=\"req\">*</span>";
           presets.hidden = isFee;
           extra.hidden = isFee;
           goodsChoice.hidden = category !== "찬조";
           extra.classList.toggle("only-direct", category !== "찬조");
+          goodsField.hidden = category !== "찬조";
           fixedBox.hidden = !isFee;
           fixedBox.classList.toggle("annual", category === "연회비");
           if (isFee) {
-            fixedLabel.textContent = category + " 금액";
+            fixedLabel.textContent = shown + " 금액";
             fixedValue.textContent = FIXED_FEES[category].toLocaleString("ko-KR") + "원";
           }
           var amount = document.querySelector('input[name="donate-amount"]:checked');
           directBox.hidden = isFee || !amount || amount.value !== "직접 입력";
-          if (!submitted) submit.textContent = category + " 신청 접수하기";
           var label = selectedAmountLabel();
+          var goods = category === "찬조" ? goodsInput.value.trim() : "";
           summary.textContent = label
-            ? category + " · " + label
-            : category + " · 금액을 골라 주세요";
-          nameNote.textContent = (nameInput.value.trim() || gradeInput.value.trim())
-            ? "입금 시 '" + depositMemo() + "'처럼 이름·기수·구분을 기재해 주세요."
-            : "입금 시 이름·기수·구분(" + category + ")을 기재해 주시기 바랍니다.";
-        }
-
-        function resetSubmitted() {
-          if (!submitted) return;
-          submitted = false;
-          submit.disabled = false;
-          success.hidden = true;
-          update();
+            ? shown + " · " + label + (goods ? " · " + goods : "")
+            : shown + " · 금액을 골라 주세요";
+          nameNote.textContent = isGoods()
+            ? "물품은 사무총장 남궁연(30기)께 전달해 주세요. 찬조할 품목을 적어 복사해 알려 주세요."
+            : "입금 시 이름·기수·구분(" + shown + ")을 기재해 주시기 바랍니다.";
+          copyMemoButton.textContent = isGoods() ? "찬조 품목 복사하기" : "입금 메모 복사하기";
         }
 
         document.querySelectorAll('input[name="donate-category"]').forEach(function (radio) {
@@ -1192,98 +1186,34 @@
             /* 물품 찬조는 찬조 구분에서만 고를 수 있습니다. */
             var amount = document.querySelector('input[name="donate-amount"]:checked');
             if (radio.value !== "찬조" && amount && amount.value === "물품 찬조") amount.checked = false;
-            resetSubmitted();
             update();
           });
         });
         document.querySelectorAll('input[name="donate-amount"]').forEach(function (radio) {
           radio.addEventListener("change", function () {
-            resetSubmitted();
             update();
             if (radio.value === "직접 입력") directInput.focus();
+            if (radio.value === "물품 찬조") goodsInput.focus();
           });
         });
         directInput.addEventListener("input", function () {
           var digits = directInput.value.replace(/[^0-9]/g, "");
           directInput.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
-          resetSubmitted();
           update();
         });
-        [nameInput, gradeInput].forEach(function (input) {
-          input.addEventListener("input", function () { resetSubmitted(); update(); });
-        });
-        consent.addEventListener("change", function () {
-          if (consent.checked) error.textContent = "";
-        });
+        goodsInput.addEventListener("input", update);
 
-        document.getElementById("copy-memo").addEventListener("click", function () {
-          var memo = depositMemo();
-          document.getElementById("account-status").textContent = copyTextNow(memo)
-            ? "입금 메모 '" + memo + "'가 복사되었습니다."
-            : "입금 메모 '" + memo + "'를 직접 입력해 주세요.";
-        });
-
-        form.addEventListener("submit", function (event) {
-          event.preventDefault();
-          var category = selectedCategory();
-          var label = selectedAmountLabel();
-          function fail(message, target) {
-            error.textContent = message;
-            if (target) target.focus();
-          }
-          if (!label) {
-            var amount = document.querySelector('input[name="donate-amount"]:checked');
-            fail(amount && amount.value === "직접 입력"
-              ? "보낼 금액을 입력해 주세요."
-              : category + " 금액을 골라 주세요.",
-              amount && amount.value === "직접 입력" ? directInput : null);
+        copyMemoButton.addEventListener("click", function () {
+          var status = document.getElementById("account-status");
+          if (isGoods() && !goodsInput.value.trim()) {
+            status.textContent = "찬조할 품목을 먼저 적어 주세요.";
+            goodsInput.focus();
             return;
           }
-          if (!nameInput.value.trim()) { fail("이름을 입력해 주세요.", nameInput); return; }
-          if (!gradeInput.value.trim()) { fail("기수를 입력해 주세요. 예: 30기", gradeInput); return; }
-          if (!consent.checked) { fail("개인정보 수집·이용에 동의해 주세요.", consent); return; }
-
-          /* 고르신 구분과 금액을 신청 명단에 그대로 기록합니다. */
-          var amountRadio = document.querySelector('input[name="donate-amount"]:checked');
-          var message = "[구분: " + category + "] [금액: " + label + "]";
-          if (category === "기수회비") message += " [기수회비 금액: " + label + "]";
-          if (category === "연회비") message += " [연회비 금액: " + label + "]";
-          if (amountRadio && amountRadio.value === "직접 입력") {
-            message += " [직접 입력 금액: " + label + "]";
-          }
-          var params = new URLSearchParams();
-          params.set("entry.725663147", category);
-          params.set("entry.375518580", nameInput.value.trim());
-          params.set("entry.1481565180", gradeInput.value.trim());
-          params.set("entry.1235976651", "");
-          params.set("entry.151253600", "");
-          params.set("entry.57179276", label);
-          params.set("entry.1934087320", message);
-          params.set("entry.1078235948", "동의합니다");
-
-          error.textContent = "";
-          submit.disabled = true;
-          submit.textContent = "접수 중입니다…";
-          fetch(GOOGLE_FORM_URL, { method: "POST", mode: "no-cors", body: params })
-            .then(function () {
-              submitted = true;
-              submit.textContent = category + " 신청 접수 완료 ✓";
-              successSummary.textContent =
-                nameInput.value.trim() + "(" + gradeInput.value.trim() + ")님, " +
-                category + " " + label + " 신청이 접수되었습니다. " +
-                (label === "물품 찬조"
-                  ? "물품은 사무총장 남궁연(30기)께 전달해 주세요."
-                  : "아래 계좌로 보내 주세요. 입금 메모는 '" + depositMemo() + "'로 기재해 주세요.");
-              success.hidden = false;
-              document.dispatchEvent(new Event("apply-submitted"));
-              update();
-              success.scrollIntoView({ behavior: "smooth", block: "center" });
-            })
-            .catch(function () {
-              submit.disabled = false;
-              update();
-              error.textContent = "전송이 되지 않았습니다. 인터넷 연결을 확인하시고 다시 눌러 주세요.";
-            });
+          var memo = depositMemo();
+          status.textContent = copyTextNow(memo)
+            ? (isGoods() ? "찬조 품목 '" : "입금 메모 '") + memo + "'가 복사되었습니다."
+            : (isGoods() ? "찬조 품목 '" : "입금 메모 '") + memo + "'를 직접 입력해 주세요.";
         });
 
         update();
@@ -1432,12 +1362,40 @@
             text(item.amount).indexOf("연회비") !== -1 ||
             /연회비 금액\s*[:：]/.test(text(item.message));
         }
-        /* 기수회비·연회비는 후원·찬조와 따로 셉니다. 합계도 따로 보여 드립니다. */
+        /* 발전기금은 후원·찬조와 따로 셉니다. 명단에서 남기실 말씀에
+           '발전기금'이라고 적힌 건과, 발전기금 금액이 따로 넘어온 건을
+           발전기금으로 봅니다. 한 건에 발전기금과 기수회비가 함께 있어도
+           각 금액을 제 칸에 넣습니다. */
+        function fundRaw(item) {
+          var keys = ["fund", "fundAmount", "developmentFund", "development_fund",
+            "발전기금", "발전 기금", "발전기금 금액", "발전 기금 금액"];
+          for (var i = 0; i < keys.length; i++) {
+            if (item[keys[i]] != null && text(item[keys[i]])) return text(item[keys[i]]);
+          }
+          return "";
+        }
+        function isFund(item) {
+          return !!fundRaw(item) ||
+            /발전 ?기금/.test(text(item.type)) ||
+            /발전 ?기금/.test(text(item.amount)) ||
+            /발전 ?기금/.test(text(item.message)) ||
+            /발전 ?기금/.test(text(item.category));
+        }
+        /* 금액란 자체가 회비 금액으로 적힌 건인지 봅니다. */
+        function amountIsFee(item) {
+          return /기수 ?회비|연회비/.test(text(item.amount));
+        }
+        /* 발전기금·기수회비·연회비는 후원·찬조와 따로 셉니다.
+           합계도 각 카드에 따로 보여 드려 금액이 겹치지 않게 합니다. */
         function isDonate(item) {
-          if (isClassFee(item) || isAnnualFee(item)) return false;
-          return text(item.type).indexOf("후원") !== -1 ||
-            text(item.type).indexOf("찬조") !== -1 ||
-            text(item.amount) === "물품 찬조";
+          if (text(item.amount) === "물품 찬조") return true;
+          if (isFund(item) || amountIsFee(item)) return false;
+          if (/기수 ?회비|연회비/.test(text(item.type))) return false;
+          if (text(item.type).indexOf("후원") !== -1 ||
+              text(item.type).indexOf("찬조") !== -1) return true;
+          /* 명단에서 구분이 개인·기수로 적혀 있어도 후원·찬조 금액이
+             있으면 후원·찬조로 셉니다. 참석 신청만 한 건은 금액이 없습니다. */
+          return parseWon(item.amount) > 0 && text(item.type) !== "불참";
         }
         function guestCount(item) {
           var match = text(item.guests).match(/\d+/);
@@ -1458,20 +1416,35 @@
           var direct = text(item.message).match(/\[직접 입력 금액:\s*([^\]]+)\]/);
           return direct ? parseWon(direct[1]) : 0;
         }
+        function fundValue(item) {
+          if (!isFund(item)) return 0;
+          var value = parseWon(fundRaw(item));
+          if (value) return value;
+          var tagged = text(item.message).match(/\[?발전 ?기금 금액\s*[:：]\s*([\d,.]+\s*(?:만원|원)?)\]?/);
+          if (tagged) return parseWon(tagged[1]);
+          /* 금액란이 회비 금액이면 발전기금 금액으로 세지 않습니다. */
+          return amountIsFee(item) ? 0 : amountValue(item);
+        }
+        function donateValue(item) {
+          return isDonate(item) ? amountValue(item) : 0;
+        }
         function classFeeValue(item) {
           if (!isClassFee(item)) return 0;
-          var value = parseWon(classFeeRaw(item)) || parseWon(item.amount);
+          var value = parseWon(classFeeRaw(item));
           if (value) return value;
-          /* 기수 회비 금액은 남기실 말씀에 '[기수 회비 금액: 300,000원]'으로 붙어 옵니다. */
+          /* 기수 회비 금액은 남기실 말씀에 '[기수 회비 금액: 300,000원]'으로 붙어 옵니다.
+             발전기금·후원 금액이 금액란에 따로 있는 건은 그 금액을 회비로 세지 않습니다. */
           var fee = text(item.message).match(/\[?기수 ?회비 금액\s*[:：]\s*([\d,.]+\s*(?:만원|원)?)\]?/);
-          return fee ? parseWon(fee[1]) : 0;
+          if (fee) return parseWon(fee[1]);
+          return /기수 ?회비/.test(text(item.amount)) ||
+            /기수 ?회비/.test(text(item.type)) ? parseWon(item.amount) : 0;
         }
         function annualFeeValue(item) {
           if (!isAnnualFee(item)) return 0;
-          var value = parseWon(item.amount);
-          if (value) return value;
           var fee = text(item.message).match(/\[?연회비 금액\s*[:：]\s*([\d,.]+\s*(?:만원|원)?)\]?/);
-          return fee ? parseWon(fee[1]) : 0;
+          if (fee) return parseWon(fee[1]);
+          return text(item.amount).indexOf("연회비") !== -1 ||
+            text(item.type).indexOf("연회비") !== -1 ? parseWon(item.amount) : 0;
         }
         function formatWon(value) {
           if (value >= 10000 && value % 10000 === 0) {
@@ -1494,13 +1467,14 @@
         function render(data) {
           var items = (data && Array.isArray(data.items) ? data.items : [])
             .filter(function (item) {
-              /* 불참이어도 기수 회비·후원·찬조가 있으면 참여 현황에 넣습니다. */
+              /* 불참이어도 발전기금·기수 회비·후원·찬조가 있으면 참여 현황에 넣습니다. */
               return item && text(item.name) &&
-                (text(item.type) !== "불참" || isDonate(item) || isClassFee(item) || isAnnualFee(item));
+                (text(item.type) !== "불참" || isDonate(item) || isFund(item) || isClassFee(item) || isAnnualFee(item));
             });
 
           var attendItems = items.filter(isAttend);
           var donateItems = items.filter(isDonate);
+          var fundItems = items.filter(isFund);
           var classFeeItems = items.filter(isClassFee);
           var attendPeople = attendItems.reduce(function (sum, item) {
             return sum + 1 + guestCount(item);
@@ -1509,7 +1483,10 @@
             return sum + guestCount(item);
           }, 0);
           var donateSum = donateItems.reduce(function (sum, item) {
-            return sum + amountValue(item);
+            return sum + donateValue(item);
+          }, 0);
+          var fundSum = fundItems.reduce(function (sum, item) {
+            return sum + fundValue(item);
           }, 0);
           var classFeeSum = classFeeItems.reduce(function (sum, item) {
             return sum + classFeeValue(item);
@@ -1524,7 +1501,7 @@
           items.forEach(function (item) {
             var className = text(item["class"]) || "기수 미입력";
             if (!byClass[className]) {
-              byClass[className] = { name: className, people: 0, participants: 0, attend: 0, donateCount: 0, donateSum: 0, classFeeCount: 0, classFeeSum: 0, members: [] };
+              byClass[className] = { name: className, people: 0, participants: 0, attend: 0, donateCount: 0, donateSum: 0, fundCount: 0, fundSum: 0, classFeeCount: 0, classFeeSum: 0, members: [] };
             }
             var group = byClass[className];
             group.members.push(item);
@@ -1532,14 +1509,15 @@
                후원·기수 회비만 하신 분도 1명으로 셉니다. */
             group.participants += 1 + (isAttend(item) ? guestCount(item) : 0);
             if (isAttend(item)) { group.attend += 1; group.people += 1 + guestCount(item); }
-            if (isDonate(item)) { group.donateCount += 1; group.donateSum += amountValue(item); }
+            if (isDonate(item)) { group.donateCount += 1; group.donateSum += donateValue(item); }
+            if (isFund(item)) { group.fundCount += 1; group.fundSum += fundValue(item); }
             if (isClassFee(item)) { group.classFeeCount += 1; group.classFeeSum += classFeeValue(item); }
           });
           var groups = Object.keys(byClass).map(function (key) { return byClass[key]; });
           /* 참여가 많은 기수부터 보여 드려 동참을 북돋웁니다. */
           groups.sort(function (a, b) {
-            var scoreA = a.people + a.donateCount + a.classFeeCount;
-            var scoreB = b.people + b.donateCount + b.classFeeCount;
+            var scoreA = a.people + a.donateCount + a.fundCount + a.classFeeCount;
+            var scoreB = b.people + b.donateCount + b.fundCount + b.classFeeCount;
             if (scoreB !== scoreA) return scoreB - scoreA;
             return (parseInt(a.name, 10) || 999) - (parseInt(b.name, 10) || 999);
           });
@@ -1547,8 +1525,12 @@
           animateNumber(document.getElementById("stat-attend"), attendPeople);
           document.getElementById("stat-attend-sub").textContent =
             "신청 " + attendItems.length + "명" + (guestTotal ? " · 동반 " + guestTotal + "명" : "");
-          animateNumber(document.getElementById("stat-donate-count"), donateItems.length);
           document.getElementById("stat-donate-sum").textContent = formatWon(donateSum);
+          document.getElementById("stat-donate-sub").innerHTML =
+            donateItems.length + "건<br />동문 여러분의 정성";
+          document.getElementById("stat-fund-sum").textContent = formatWon(fundSum);
+          document.getElementById("stat-fund-sub").innerHTML =
+            fundItems.length + "건<br />참여";
           animateNumber(document.getElementById("stat-classes"), groups.length);
           document.getElementById("stat-class-fee-sum").textContent = formatWon(classFeeSum);
           /* 기수 회비는 몇 개 기수가 참여했는지와 합계 몇 만원인지 함께 보여 드립니다. */
