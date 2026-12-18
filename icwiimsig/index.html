@@ -392,10 +392,23 @@
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem;
     }
     .status-stat {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       min-width: 0; border-radius: 1.5rem; background: var(--lavender);
       padding: 1.25rem .5rem; text-align: center;
     }
     .status-stat.mint-stat { background: var(--mint-soft); }
+    /* 기수 회비는 보라색 카드로 눈에 띄게, 참여 기수 수와 합계를 함께 보여 드립니다. */
+    .status-stat.fee-stat {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-mid) 100%);
+      box-shadow: 0 12px 26px rgba(75, 18, 184, .35);
+    }
+    .fee-stat .status-stat-label { color: var(--mint); font-size: clamp(14px, 4.3vw, 16px); }
+    .fee-stat .status-stat-value { color: #fff; font-size: clamp(34px, 10vw, 44px); }
+    .fee-stat .status-stat-sub {
+      width: fit-content; max-width: 100%; margin-top: .5rem;
+      border-radius: 999px; background: var(--mint); color: var(--on-mint);
+      padding: .3rem .75rem; font-size: clamp(13px, 4vw, 14.5px); font-weight: 900;
+    }
     .status-stat-label {
       color: var(--muted); font-size: clamp(12.5px, 3.8vw, 14px);
       line-height: 1.35; font-weight: 800;
@@ -527,6 +540,9 @@
       .status-stat.wide { grid-column: span 1; }
       .status-stat { padding-inline: .375rem; }
       .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
+      .fee-stat .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
+      .fee-stat .status-stat-label { font-size: 14px; }
+      .fee-stat .status-stat-sub { padding-inline: .5rem; font-size: 12.5px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .class-bar-fill { transition: none; }
@@ -658,7 +674,7 @@
     <section class="content-section" id="status" aria-labelledby="status-title">
       <div class="section-title">
         <h2 id="status-title">실시간 참여 현황</h2>
-        <p>동문 여러분의 참석과 후원·찬조가 모이고 있습니다.<br />우리 기수도 함께해 주세요!</p>
+        <p>동문 여러분의 참석과 후원·찬조, 기수 회비가 모이고 있습니다.<br />우리 기수도 함께해 주세요!</p>
       </div>
       <div class="card status-card">
         <p class="status-updated" id="status-updated" role="status">현황을 불러오는 중입니다…</p>
@@ -684,10 +700,10 @@
             <p class="status-stat-value"><span id="stat-classes">0</span><span class="unit">개 기수</span></p>
             <p class="status-stat-sub">함께하는 동문들</p>
           </div>
-          <div class="status-stat mint-stat wide">
-            <p class="status-stat-label">기수 회비 합계</p>
+          <div class="status-stat fee-stat wide">
+            <p class="status-stat-label">기수 회비</p>
             <p class="status-stat-value" id="stat-class-fee-sum">0원</p>
-            <p class="status-stat-sub" id="stat-class-fee-sub">기수 회비 0건</p>
+            <p class="status-stat-sub" id="stat-class-fee-sub">0개 기수 참여 · 0건</p>
           </div>
         </div>
 
@@ -1437,8 +1453,12 @@
           document.getElementById("stat-donate-sum").textContent = formatWon(donateSum);
           animateNumber(document.getElementById("stat-classes"), groups.length);
           document.getElementById("stat-class-fee-sum").textContent = formatWon(classFeeSum);
+          /* 기수 회비는 몇 개 기수가 참여했는지와 합계 몇 만원인지 함께 보여 드립니다. */
+          var classFeeClassCount = groups.filter(function (group) {
+            return group.classFeeCount > 0;
+          }).length;
           document.getElementById("stat-class-fee-sub").textContent =
-            "기수 회비 " + classFeeItems.length + "건";
+            classFeeClassCount + "개 기수 참여 · " + classFeeItems.length + "건";
 
           var updated = text(data && data.updated);
           updatedEl.textContent = updated
@@ -1472,9 +1492,11 @@
               summary.appendChild(document.createElement("br"));
               summary.appendChild(el("strong", null, "후원 합계 " + formatWon(group.donateSum)));
             }
-            if (group.classFeeSum) {
+            if (group.classFeeCount) {
               summary.appendChild(document.createElement("br"));
-              summary.appendChild(el("strong", null, "기수 회비 합계 " + formatWon(group.classFeeSum)));
+              summary.appendChild(el("strong", null, group.classFeeSum
+                ? "기수 회비 합계 " + formatWon(group.classFeeSum)
+                : "기수 회비 합계 확인 중"));
             }
             head.appendChild(summary);
             box.appendChild(head);
