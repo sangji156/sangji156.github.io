@@ -683,46 +683,32 @@
     }
     .share-btn:active { transform: translateY(1px); }
     .share-btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
-    .share-copy-btn {
-      display: block; width: 100%; max-width: 21.25rem; min-height: 3.75rem;
-      margin: .75rem auto 0; border: 2px solid var(--mint); border-radius: 999px;
-      background: #fff; color: var(--ink-deep); padding: 1rem .75rem;
-      font-size: clamp(16px, 5vw, 18px); line-height: 1.25; font-weight: 900;
-      box-shadow: 0 10px 24px rgba(10,0,40,.35);
-    }
-    .share-copy-btn:active { transform: translateY(1px); }
-    .share-copy-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     /* 복사·공유 결과는 카드 안에 크게 남겨 두어, 화면 아래 안내를 놓치셔도
        바로 확인하실 수 있게 합니다. */
     .share-status {
-      max-width: 28rem; min-height: 1.5rem; margin: 1.125rem auto 0;
+      display: none;
+      max-width: 28rem; margin: 1.125rem auto 0;
       font-size: clamp(15px, 4.5vw, 17px); line-height: 1.6; font-weight: 900;
       text-align: center; word-break: break-all; user-select: text;
     }
     .share-status.on {
+      display: block;
       border-radius: 1.25rem; background: var(--mint-soft); color: var(--on-mint);
       padding: .875rem 1rem;
     }
     .share-status.notice {
+      display: block;
       border-radius: 1.25rem; background: #fff; color: var(--ink-deep);
       padding: .875rem 1rem;
     }
-    .share-toast {
-      position: fixed; left: 50%;
-      bottom: calc(5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      transform: translateX(-50%); max-width: min(92vw, 28rem); width: max-content;
-      background: #111; color: #fff; padding: .875rem 1.25rem; border-radius: 1.25rem;
-      font-size: 1rem; line-height: 1.5; font-weight: 800; text-align: center;
-      opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9999;
-    }
-    .share-toast.on { opacity: 1; }
 
-    /* ===== 페이지 제일 하단 · 일정 저장하기 ===== */
-    #calendar { padding-top: 2.75rem; }
-    .calendar-card {
-      border-radius: var(--radius); background: var(--surface); color: var(--ink);
-      padding: 2rem 1.25rem 1.75rem; text-align: center; box-shadow: var(--shadow);
-    }
+    /* ===== 일정 저장하기 (공유 카드 아래쪽, 버튼 하나) ===== */
+    .share-calendar-divider { height: 1.5px; margin: 2rem 0 0; background: rgba(255,255,255,.22); border: 0; }
+    .calendar-in-share { margin-top: 2rem; }
+    .calendar-in-share .calendar-date-pill { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); color: #fff; }
+    .calendar-in-share .calendar-place { color: #fff; }
+    .calendar-in-share .calendar-guide { color: #e4dcfa; }
+    .calendar-in-share .calendar-status { color: var(--mint); }
     .calendar-date-pill {
       display: inline-block; max-width: 100%;
       border-radius: 999px; background: var(--lavender); color: var(--ink-deep);
@@ -752,16 +738,10 @@
     .calendar-btn:active { transform: translateY(1px); }
     .calendar-btn:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
     .calendar-status {
-      min-height: 1.5rem; margin-top: .875rem; color: var(--mint-dark);
+      display: none; margin-top: .875rem; color: var(--mint-dark);
       font-size: clamp(13px, 4vw, 14.5px); line-height: 1.6; font-weight: 800;
     }
-    .calendar-google {
-      display: inline-block; margin-top: .25rem; padding: .5rem .75rem;
-      color: var(--purple); font-size: clamp(14px, 4.3vw, 15.5px);
-      line-height: 1.4; font-weight: 900; text-decoration: underline;
-      text-underline-offset: .25rem;
-    }
-    .calendar-google:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; border-radius: .5rem; }
+    .calendar-status.on { display: block; }
 
     footer { padding: 3.5rem 0 .5rem; text-align: center; }
     footer img {
@@ -1132,34 +1112,27 @@
     </section>
 
     <section class="content-section" id="share" aria-labelledby="share-title">
-      <div class="section-title"><h2 id="share-title">동문·동기에게 공유하기</h2></div>
+      <div class="section-title"><h2 id="share-title">공유하고 일정 저장하기</h2></div>
       <div class="share-card" id="shareSec"
            data-url="https://sangji156.github.io/icwiimsig/?v=5"
            data-title="9·10대 총동문회 회장 이·취임식 안내"
            data-desc="2027년 2월 13일(토) 오후 4시 · 상지대학교 본관 5층 강당">
-        <p class="share-text">이·취임식 소식을 함께 나눠 주세요.<br />휴대폰에서는 공유창이 열려 카카오톡을 고르실 수 있고,<br />공유창이 없는 PC에서는 링크가 복사됩니다.</p>
+        <p class="share-text">동문·동기에게 이·취임식 소식을 전해 주세요.<br />버튼을 누르면 공유창이 열려 카카오톡을 고르실 수 있습니다.</p>
         <button type="button" class="share-btn" id="shareBtn">카카오톡 공유하기</button>
-        <button type="button" class="share-copy-btn" id="copyLinkBtn">링크 복사하기</button>
         <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
-        <div class="share-toast" id="shareToast" aria-hidden="true"></div>
-      </div>
-    </section>
 
-    <section class="content-section" id="calendar" aria-labelledby="calendar-title">
-      <div class="section-title">
-        <h2 id="calendar-title">일정 저장하기</h2>
-        <p>잊지 않으시도록 휴대폰 달력에<br />이취임식 일정을 저장해 두세요.</p>
-      </div>
-      <div class="calendar-card">
-        <p class="calendar-date-pill">2027년 2월 13일(토) 오후 4:00 ~ 6:00</p>
-        <p class="calendar-place">상지대학교 본관 5층 강당</p>
-        <p class="calendar-guide" id="calendarGuide">버튼을 누르시면 달력 앱이 열립니다.<br />화면에서 ‘추가’ 또는 ‘저장’을 눌러 주세요.</p>
-        <button type="button" class="calendar-btn" id="calendarBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"></path></svg>
-          일정 저장하기
-        </button>
-        <p class="calendar-status" id="calendarStatus" role="status" aria-live="polite"></p>
-        <a class="calendar-google" id="calendarGoogle" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=156%EC%83%81%EC%A7%80%EB%8C%80ROTC%EC%B4%9D%EB%8F%99%EB%AC%B8%ED%9A%8C%209%EB%8C%80-10%EB%8C%80%20%ED%9A%8C%EC%9E%A5%20%EC%9D%B4%EC%B7%A8%EC%9E%84%EC%8B%9D&amp;dates=20270213T070000Z/20270213T090000Z&amp;details=%EC%9D%B4%EC%9E%84%209%EB%8C%80%20%ED%9A%8C%EC%9E%A5%20%ED%99%A9%EC%83%81%EA%B7%BC(27%EA%B8%B0)%0A%EC%B7%A8%EC%9E%84%2010%EB%8C%80%20%ED%9A%8C%EC%9E%A5%20%EC%9E%84%EA%B8%B8%EC%88%9C(28%EA%B8%B0)%0A%0A%EC%95%88%EB%82%B4%20%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fsangji156.github.io%2Ficwiimsig%2F&amp;location=%EC%83%81%EC%A7%80%EB%8C%80%ED%95%99%EA%B5%90%20%EB%B3%B8%EA%B4%80%205%EC%B8%B5%20%EA%B0%95%EB%8B%B9%2C%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%9B%90%EC%A3%BC%EC%8B%9C%20%EC%83%81%EC%A7%80%EB%8C%80%EA%B8%B8%2083" target="_blank" rel="noopener">Google 달력으로 저장하기</a>
+        <hr class="share-calendar-divider" />
+
+        <div class="calendar-in-share" id="calendar">
+          <p class="calendar-date-pill">2027년 2월 13일(토) 오후 4:00 ~ 6:00</p>
+          <p class="calendar-place">상지대학교 본관 5층 강당</p>
+          <p class="calendar-guide" id="calendarGuide">잊지 않으시도록 달력에 일정을 저장해 두세요.<br />버튼을 누른 뒤 화면에서 ‘추가’ 또는 ‘저장’을 눌러 주세요.</p>
+          <button type="button" class="calendar-btn" id="calendarBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"></path></svg>
+            일정 저장하기
+          </button>
+          <p class="calendar-status" id="calendarStatus" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -1807,34 +1780,117 @@
         });
       })();
 
-      /* ===== 페이지 제일 하단 · 일정 저장하기 =====
-         2027-02-13 16:00~18:00(한국 시간) 일정입니다.
-         안드로이드에서는 파일을 다운로드하지 않고 Google 달력
-         저장 화면으로 바로 넘어갑니다. 그 밖의 기기에서는 .ics 파일로
-         달력 앱에 저장하실 수 있게 합니다.
-         한국 시간 오후 4시는 세계 표준시(UTC) 오전 7시입니다. */
+      /* ===== 공유하기 · 일정 저장하기 (각 버튼은 한 가지 일만 합니다) =====
+         카카오톡 공유하기: 휴대폰 공유창을 열고, 공유창이 없으면
+         안내 문구와 링크를 복사합니다.
+         일정 저장하기: 안드로이드는 Google 달력 저장 화면을 새 창으로,
+         아이폰은 달력 앱 추가 화면을, PC는 .ics 파일을 엽니다.
+         두 기능은 안내 문구도 각자 버튼 아래에만 표시해 겹치지 않습니다. */
+      var shareSec = document.getElementById("shareSec");
+      var shareBtn = document.getElementById("shareBtn");
+      var shareStatus = document.getElementById("shareStatus");
       var calendarBtn = document.getElementById("calendarBtn");
-      if (calendarBtn) {
-        var calendarStatus = document.getElementById("calendarStatus");
-        var calendarGoogle = document.getElementById("calendarGoogle");
-        var calendarGuide = document.getElementById("calendarGuide");
-        var isAndroid = /Android/i.test(navigator.userAgent || "");
+      var calendarStatus = document.getElementById("calendarStatus");
+      var calendarGuide = document.getElementById("calendarGuide");
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
 
-        if (isAndroid) {
-          /* 메인 버튼이 곧 Google 달력 저장 화면으로 가는 길이므로
-             아래 중복 링크는 숨기고 안내 문구도 그에 맞게 바꿉니다. */
-          if (calendarGuide) {
-            calendarGuide.innerHTML =
-              "버튼을 누르시면 Google 달력 저장 화면으로<br />바로 넘어갑니다. 화면에서 ‘저장’을 눌러 주세요.";
+      function showStatus(el, message, ok) {
+        if (!el) return;
+        el.textContent = message;
+        el.className = el.id === "shareStatus"
+          ? "share-status " + (ok ? "on" : "notice")
+          : "calendar-status on";
+      }
+
+      /* --- 카카오톡 공유하기 --- */
+      if (shareSec && shareBtn) {
+        var shareUrl = shareSec.getAttribute("data-url");
+        var shareTitle = shareSec.getAttribute("data-title");
+        var shareDesc = shareSec.getAttribute("data-desc");
+        var shareBusy = false;
+
+        function copyShareMessage() {
+          var text = shareTitle + "\n" + shareDesc + "\n" + shareUrl;
+          /* 버튼을 누른 그 순간에 바로 복사해야 카카오톡 안 브라우저에서도
+             복사가 막히지 않으므로, 예전 방식 복사를 먼저 시도합니다. */
+          var copied = false;
+          try {
+            var textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.top = "0";
+            textarea.style.opacity = "0";
+            textarea.style.fontSize = "16px";
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            textarea.setSelectionRange(0, text.length);
+            copied = document.execCommand("copy");
+            document.body.removeChild(textarea);
+          } catch (error) { copied = false; }
+          if (copied) {
+            showStatus(shareStatus, "링크가 복사됐어요. 카카오톡 대화방에 붙여넣어 주세요.", true);
+            return;
           }
-          if (calendarGoogle) calendarGoogle.style.display = "none";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showStatus(shareStatus, "링크가 복사됐어요. 카카오톡 대화방에 붙여넣어 주세요.", true);
+            }, function () {
+              showStatus(shareStatus, "복사가 안 됐어요. 이 주소를 길게 눌러 복사해 주세요: " + shareUrl, false);
+            });
+          } else {
+            showStatus(shareStatus, "복사가 안 됐어요. 이 주소를 길게 눌러 복사해 주세요: " + shareUrl, false);
+          }
+        }
+
+        shareBtn.addEventListener("click", function () {
+          if (shareBusy) return;
+          var shareData = { title: shareTitle, text: shareTitle + "\n" + shareDesc, url: shareUrl };
+          var canShare = false;
+          try {
+            canShare = !!navigator.share && (!navigator.canShare || navigator.canShare(shareData));
+          } catch (error) { canShare = false; }
+          if (!canShare) { copyShareMessage(); return; }
+          shareBusy = true;
+          navigator.share(shareData).then(function () {
+            shareBusy = false;
+          }, function (error) {
+            shareBusy = false;
+            if (error && error.name === "AbortError") {
+              showStatus(shareStatus, "공유창을 닫으셨어요. 다시 누르시면 공유창이 열립니다.", false);
+            } else {
+              copyShareMessage();
+            }
+          });
+        });
+      }
+
+      /* --- 일정 저장하기 --- */
+      if (calendarBtn) {
+        var googleCalendarUrl =
+          "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+          "&text=" + encodeURIComponent("156상지대ROTC총동문회 9대-10대 회장 이취임식") +
+          "&dates=20270213T070000Z/20270213T090000Z" +
+          "&details=" + encodeURIComponent(
+            "이임 9대 회장 황상근(27기)\n취임 10대 회장 임길순(28기)\n\n" +
+            "안내 페이지: https://sangji156.github.io/icwiimsig/") +
+          "&location=" + encodeURIComponent(
+            "상지대학교 본관 5층 강당, 강원특별자치도 원주시 상지대길 83(우산동)");
+
+        if (isAndroid && calendarGuide) {
+          calendarGuide.innerHTML =
+            "잊지 않으시도록 달력에 일정을 저장해 두세요.<br />" +
+            "버튼을 누르면 Google 달력 저장 화면이 열립니다. ‘저장’을 눌러 주세요.";
         }
 
         function escapeIcsText(text) {
           return text.replace(/\\/g, "\\\\").replace(/;/g, "\\;")
             .replace(/,/g, "\\,").replace(/\n/g, "\\n");
         }
-        /* 긴 줄은 달력 앱이 잘 읽도록 접어 줍니다. */
         function foldIcsLine(line) {
           var folded = "";
           while (line.length > 30) {
@@ -1879,121 +1935,33 @@
         }
 
         calendarBtn.addEventListener("click", function () {
-          if (isAndroid && calendarGoogle && calendarGoogle.href) {
-            /* 다운로드 없이 Google 달력 저장 화면으로 바로 이동합니다.
-               같은 화면에서 넘어가야 뒤로 가기로 안내 페이지에 돌아올 수 있습니다. */
-            calendarStatus.textContent = "Google 달력 저장 화면으로 넘어갑니다. 화면에서 ‘저장’을 눌러 주세요.";
-            window.location.assign(calendarGoogle.href);
+          if (isAndroid) {
+            /* 안내 페이지는 그대로 두고 새 창으로 엽니다. */
+            var opened = window.open(googleCalendarUrl, "_blank", "noopener");
+            if (!opened) window.location.assign(googleCalendarUrl);
+            showStatus(calendarStatus, "Google 달력 저장 화면에서 ‘저장’을 눌러 주세요.", true);
             return;
           }
           try {
             var blob = new Blob([buildIcs()], { type: "text/calendar;charset=utf-8" });
             var url = URL.createObjectURL(blob);
-            var link = document.createElement("a");
-            link.href = url;
-            link.download = "156상지대ROTC총동문회-이취임식.ics";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-            calendarStatus.textContent = "달력 앱이 열리면 ‘추가’ 또는 ‘저장’을 눌러 주세요.";
-          } catch (error) {
-            calendarStatus.textContent = "저장이 안 되면 아래 ‘Google 달력으로 저장하기’를 눌러 주세요.";
-          }
-        });
-      }
-
-      /* ===== 동문·동기에게 공유하기 ===== */
-      var shareSec = document.getElementById("shareSec");
-      if (shareSec) {
-        var shareUrl = shareSec.getAttribute("data-url");
-        var shareTitle = shareSec.getAttribute("data-title");
-        var shareDesc = shareSec.getAttribute("data-desc");
-        var shareToast = document.getElementById("shareToast");
-        var shareStatus = document.getElementById("shareStatus");
-        var shareToastTimer = null;
-
-        /* 결과 안내는 카드 안(shareStatus)에 크게 남기고, 화면 아래에도
-           함께 띄워 어느 쪽을 보셔도 분명히 확인하실 수 있게 합니다. */
-        function showShareMessage(message, copied) {
-          shareStatus.textContent = message;
-          shareStatus.className = "share-status " + (copied ? "on" : "notice");
-          shareToast.textContent = message;
-          shareToast.classList.add("on");
-          window.clearTimeout(shareToastTimer);
-          shareToastTimer = window.setTimeout(function () { shareToast.classList.remove("on"); }, 5000);
-        }
-
-        /* 복사가 실제로 됐을 때만 "복사됐어요"라고 알려 드립니다.
-           클립보드 복사가 막히면 예전 방식(execCommand)으로 다시 시도하고,
-           그래도 안 되면 주소를 그대로 보여 드려 직접 복사하실 수 있게 합니다. */
-        function copyShareText(text, successMessage) {
-          function fallbackCopy() {
-            var ok = false;
-            try {
-              var textarea = document.createElement("textarea");
-              textarea.value = text;
-              textarea.setAttribute("readonly", "");
-              textarea.style.position = "fixed";
-              textarea.style.top = "0";
-              textarea.style.opacity = "0";
-              document.body.appendChild(textarea);
-              textarea.focus();
-              textarea.select();
-              textarea.setSelectionRange(0, text.length);
-              ok = document.execCommand("copy");
-              document.body.removeChild(textarea);
-            } catch (error) { ok = false; }
-            if (ok) {
-              showShareMessage(successMessage, true);
+            if (isIOS) {
+              /* 다운로드로 받으면 파일로 저장돼 버리므로, 바로 열어
+                 달력 앱의 ‘추가’ 화면이 뜨게 합니다. */
+              window.location.assign(url);
             } else {
-              showShareMessage("복사가 안 됐어요. 이 주소를 길게 눌러 복사해 주세요: " + shareUrl, false);
+              var link = document.createElement("a");
+              link.href = url;
+              link.download = "156상지대ROTC총동문회-이취임식.ics";
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
             }
+            showStatus(calendarStatus, "달력 앱이 열리면 ‘추가’ 또는 ‘저장’을 눌러 주세요.", true);
+          } catch (error) {
+            showStatus(calendarStatus, "저장이 안 됐어요. 버튼을 한 번 더 눌러 주세요.", false);
           }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              showShareMessage(successMessage, true);
-            }, fallbackCopy);
-          } else {
-            fallbackCopy();
-          }
-        }
-
-        function copyShareMessage() {
-          copyShareText(
-            shareTitle + "\n" + shareDesc + "\n" + shareUrl,
-            "링크가 복사됐어요. 카카오톡 대화방에 붙여넣어 주세요."
-          );
-        }
-
-        document.getElementById("shareBtn").addEventListener("click", function () {
-          /* 휴대폰 공유창을 열어 카카오톡 대화방을 고를 수 있게 합니다.
-             공유창이 없는 PC 등에서는 안내 문구와 링크를 복사해 드리고,
-             복사됐다는 안내를 카드 안에 분명히 보여 드립니다. */
-          var shareData = { title: shareTitle, text: shareTitle + "\n" + shareDesc, url: shareUrl };
-          var canShare = false;
-          try {
-            canShare = !!navigator.share && (!navigator.canShare || navigator.canShare(shareData));
-          } catch (error) { canShare = false; }
-          if (canShare) {
-            try {
-              navigator.share(shareData).catch(function (error) {
-                if (error && error.name === "AbortError") {
-                  showShareMessage("공유창을 닫으셨어요. 다시 누르시거나 아래 ‘링크 복사하기’를 이용해 주세요.", false);
-                } else {
-                  copyShareMessage();
-                }
-              });
-              return;
-            } catch (error) {
-              /* 공유창을 열지 못하면 아래 복사로 이어집니다. */
-            }
-          }
-          copyShareMessage();
-        });
-
-        document.getElementById("copyLinkBtn").addEventListener("click", function () {
-          copyShareText(shareUrl, "링크가 복사됐어요. 카카오톡 대화방에 붙여넣어 주세요.");
         });
       }
     })();
