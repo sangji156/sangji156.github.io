@@ -207,6 +207,73 @@
     }
     .submit-button.purple { background: var(--purple); color: #fff; box-shadow: 0 12px 26px rgba(75,18,184,.35); }
     .submit-button.mint { background: var(--mint); color: var(--on-mint); box-shadow: 0 12px 26px rgba(23,217,154,.35); }
+    .submit-button:disabled { opacity: .6; cursor: wait; }
+
+    /* ===== 참석 신청 · 후원·찬조 입력창 ===== */
+    .apply-form { text-align: left; }
+    .apply-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .field { margin-top: 1.375rem; }
+    .field:first-child { margin-top: 0; }
+    .field-label {
+      display: block; margin-bottom: .5rem; color: var(--ink-deep);
+      font-size: clamp(15px, 4.5vw, 17px); line-height: 1.35; font-weight: 900;
+    }
+    .field-label .req { color: var(--mint-dark); }
+    .field-label .opt { color: var(--muted); font-size: .8125rem; font-weight: 700; }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    .choice-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .choice { position: relative; display: block; min-width: 0; }
+    .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .choice span {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 3rem; padding: .625rem .25rem; text-align: center;
+      border: 1.5px solid var(--border); border-radius: 999px;
+      background: var(--lavender); color: var(--ink-deep);
+      font-size: clamp(13.5px, 4.2vw, 16px); line-height: 1.3; font-weight: 800;
+      cursor: pointer;
+    }
+    .choice input:checked + span { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .choice input:focus-visible + span { outline: 3px solid var(--mint); outline-offset: 2px; }
+    .name-grade { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .75rem; }
+    .text-input {
+      width: 100%; box-sizing: border-box; font: inherit;
+      font-size: 1rem; font-weight: 700; color: var(--ink-deep);
+      background: #fff; padding: .875rem 1rem;
+      border-radius: 1rem; border: 1.5px solid #d9d3ec;
+    }
+    textarea.text-input { resize: vertical; line-height: 1.6; font-weight: 500; }
+    .text-input:focus { outline: 3px solid var(--mint); outline-offset: 1px; border-color: var(--purple); }
+    .text-input::placeholder { color: var(--muted); font-weight: 500; }
+    .form-error {
+      min-height: 1.5rem; margin-top: 1rem; text-align: center;
+      color: #c81e1e; font-size: clamp(14px, 4.3vw, 15px); line-height: 1.5; font-weight: 800;
+    }
+    .apply-form .submit-button { margin-top: .5rem; }
+    .form-note {
+      margin-top: .875rem; text-align: center; color: var(--muted);
+      font-size: clamp(13px, 4vw, 14px); line-height: 1.6; font-weight: 500;
+    }
+    .apply-success { text-align: center; padding: 1rem 0 .5rem; }
+    .success-mark {
+      display: flex; align-items: center; justify-content: center;
+      width: 4.5rem; height: 4.5rem; margin: 0 auto 1.25rem;
+      border-radius: 50%; background: var(--mint-soft); color: var(--mint-dark);
+      font-size: 2.25rem; font-weight: 900;
+    }
+    .apply-success h3 {
+      color: var(--ink-deep); font-size: clamp(21px, 6.5vw, 26px);
+      line-height: 1.3; font-weight: 900; letter-spacing: -.04em;
+    }
+    .apply-success p {
+      margin-top: .75rem; color: var(--ink);
+      font-size: clamp(15px, 4.5vw, 17px); line-height: 1.7; font-weight: 600;
+    }
+    .apply-success .submit-button { margin-top: 1.5rem; }
+    .again-button {
+      margin-top: .875rem; border: 0; background: none; color: var(--purple);
+      padding: .5rem 1rem; font-size: 15px; font-weight: 800; text-decoration: underline;
+    }
 
     .payment-box { margin-top: 1.5rem; }
     .account-card { border-radius: 1.75rem; background: var(--lavender); padding: 1.5rem 1rem; text-align: center; }
@@ -412,8 +479,8 @@
       </div>
 
       <div class="hero-actions">
-        <a class="pill-action white" href="https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/viewform" target="_blank" rel="noreferrer">참석 신청하기</a>
-        <a class="pill-action mint" href="https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/viewform" target="_blank" rel="noreferrer">후원 · 찬조하기</a>
+        <a class="pill-action white" href="#apply" data-apply-type="참석 신청">참석 신청하기</a>
+        <a class="pill-action mint" href="#apply" data-apply-type="후원·찬조">후원 · 찬조하기</a>
       </div>
     </div>
     <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -430,7 +497,7 @@
         <p>2026년 한 해 마무리 잘하시고, 내년은 좋은 일만 가득하시길 바랍니다.</p>
         <p>다름이 아니라 <strong>9·10대 총동문회 회장 이취임식</strong>을 <strong>2027년 2월 13일(토) 오후 4시, 상지대학교 본관 5층 강당</strong>에서 개최합니다.</p>
         <p>이취임식에 많은 동문들께서 참석하셔서, 지난 1년간 총동문회 발전을 이끌어주신 <strong>이임 9대 회장 황상근(27기) 회장님</strong>을 보내드리고, 앞으로 총동문회를 이끌어 갈 <strong>취임 10대 회장 임길순(28기) 회장님</strong>의 취임을 축하해 주시면 감사하겠습니다.</p>
-        <p>행사 준비를 위해 참석 인원을 파악해야 하오니, 아래 참석 신청하기 버튼을 눌러 설문에 입력해 주시면 감사하겠습니다.</p>
+        <p>행사 준비를 위해 참석 인원을 파악해야 하오니, 아래 입력창에 참석 여부를 입력해 주시면 감사하겠습니다.</p>
         <p class="signature">사무총장 남궁연(30기) 드림</p>
       </div>
     </section>
@@ -449,14 +516,87 @@
       </dl>
     </section>
 
-    <section class="content-section" id="attend" aria-labelledby="attend-title">
+    <section class="content-section" id="apply" aria-labelledby="apply-title">
       <div class="section-title">
-        <h2 id="attend-title">참석 신청</h2>
-        <p>행사 준비를 위해 참석 여부를 알려 주세요.</p>
+        <h2 id="apply-title">참석 신청 · 후원·찬조</h2>
+        <p>이 화면에서 바로 입력하시면 접수가 완료됩니다.</p>
       </div>
       <div class="card form-card">
-        <p class="form-guide">버튼을 누르시면 구글 설문이 열립니다.<br />참석 여부와 이름, 기수, 연락처를 입력하고 제출해 주세요.</p>
-        <a class="submit-button purple" href="https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/viewform" target="_blank" rel="noreferrer">참석 신청하기</a>
+        <form class="apply-form" id="apply-form" method="post"
+              action="https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/formResponse"
+              novalidate>
+          <fieldset class="field">
+            <legend class="field-label">구분 <span class="req">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="entry.725663147" value="참석 신청" checked /><span>참석 신청</span></label>
+              <label class="choice"><input type="radio" name="entry.725663147" value="후원·찬조" /><span>후원·찬조</span></label>
+              <label class="choice"><input type="radio" name="entry.725663147" value="참석+후원·찬조" /><span>참석+후원·찬조</span></label>
+              <label class="choice"><input type="radio" name="entry.725663147" value="불참" /><span>불참</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field name-grade">
+            <div>
+              <label class="field-label" for="apply-name">이름 <span class="req">*</span></label>
+              <input class="text-input" id="apply-name" name="entry.375518580" type="text"
+                     autocomplete="name" placeholder="예: 홍길동" required />
+            </div>
+            <div>
+              <label class="field-label" for="apply-grade">기수 <span class="req">*</span></label>
+              <input class="text-input" id="apply-grade" name="entry.1481565180" type="text"
+                     placeholder="예: 30기" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="apply-phone">연락처 <span class="req">*</span></label>
+            <input class="text-input" id="apply-phone" name="entry.1235976651" type="tel"
+                   autocomplete="tel" inputmode="tel" placeholder="예: 010-0000-0000" required />
+          </div>
+
+          <fieldset class="field" id="companion-field">
+            <legend class="field-label">동반 인원</legend>
+            <div class="choice-grid cols-4">
+              <label class="choice"><input type="radio" name="entry.151253600" value="0명" checked /><span>0명</span></label>
+              <label class="choice"><input type="radio" name="entry.151253600" value="1명" /><span>1명</span></label>
+              <label class="choice"><input type="radio" name="entry.151253600" value="2명" /><span>2명</span></label>
+              <label class="choice"><input type="radio" name="entry.151253600" value="3명 이상" /><span>3명 이상</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field" id="amount-field" hidden>
+            <legend class="field-label">후원·찬조 금액 <span class="req">*</span></legend>
+            <div class="choice-grid cols-3">
+              <label class="choice"><input type="radio" name="entry.57179276" value="5만원" data-amount="50000" /><span>5만원</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="10만원" data-amount="100000" /><span>10만원</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="20만원" data-amount="200000" /><span>20만원</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="30만원" data-amount="300000" /><span>30만원</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="50만원" data-amount="500000" /><span>50만원</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="100만원" data-amount="1000000" /><span>100만원</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="기타" /><span>기타</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="물품 찬조" /><span>물품 찬조</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="apply-message">남기실 말씀 <span class="opt">(선택)</span></label>
+            <textarea class="text-input" id="apply-message" name="entry.1934087320" rows="3"
+                      placeholder="전하실 말씀이 있으면 적어 주세요."></textarea>
+          </div>
+
+          <p class="form-error" id="apply-error" role="alert"></p>
+          <button class="submit-button purple" type="submit" id="apply-submit">참석 신청 접수하기</button>
+          <p class="form-note">제출하시면 총동문회 신청 명단에 바로 접수됩니다.</p>
+        </form>
+
+        <div class="apply-success" id="apply-success" hidden>
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <h3>접수가 완료되었습니다</h3>
+          <p id="success-summary"></p>
+          <p id="success-donate-note" hidden>후원·찬조금은 아래 계좌·송금 안내에서<br />바로 보내실 수 있습니다.</p>
+          <a class="submit-button mint" id="success-donate-link" href="#donate" hidden>계좌·송금 안내 보기</a>
+          <button class="again-button" type="button" id="apply-again">다시 입력하기</button>
+        </div>
       </div>
     </section>
 
@@ -466,8 +606,8 @@
         <p>총동문회 발전을 위한 후원과 찬조를 안내합니다. 후원·찬조금은 아래 카카오뱅크 계좌로 토스·카카오뱅크·카카오페이 앱에서 바로 보내실 수 있습니다.</p>
       </div>
       <div class="card form-card">
-        <p class="form-guide">후원·찬조를 하실 분은 버튼을 눌러 구글 설문에<br />이름, 기수, 연락처와 금액을 입력하고 제출해 주세요.</p>
-        <a class="submit-button mint" href="https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/viewform" target="_blank" rel="noreferrer">후원 · 찬조하기</a>
+        <p class="form-guide">후원·찬조 신청은 위 입력창에서 바로 하실 수 있습니다.<br />신청하신 뒤 아래 계좌로 보내 주세요.</p>
+        <a class="submit-button mint" href="#apply" data-apply-type="후원·찬조">후원·찬조 신청 입력하기</a>
         <div class="payment-box">
               <div class="account-card">
                 <p class="account-bank">카카오뱅크</p>
@@ -504,8 +644,9 @@
                   <button type="button" class="pay-btn pay-kpay" data-app="kakaopay" aria-label="카카오페이로 카카오뱅크 7979-74-616640 계좌에 보내기"><b>pay</b><span>카카오페이로 보내기</span></button>
                 </div>
 
-                <p class="paybox-note">버튼을 누르면 계좌번호가 먼저 복사되고 앱이 열립니다.<br>
-                앱이 없거나 PC라면, 복사된 계좌번호를 쓰시는 은행 앱에 붙여넣어 보내 주세요.</p>
+                <p class="paybox-note">토스·카카오페이는 송금 화면이 바로 열립니다.<br>
+                카카오뱅크는 앱이 열리면 복사된 계좌번호를 붙여넣어 주세요.<br>
+                앱이 없으면 스토어로 안내되고, PC에서는 계좌번호만 복사됩니다.</p>
 
                 <div class="paybox-toast" id="payToast" role="status" aria-live="polite"></div>
               </div>
@@ -534,8 +675,8 @@
 
   <nav class="sticky-bar" aria-label="빠른 이동">
     <div class="wrap sticky-inner">
-      <a class="white" href="https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/viewform" target="_blank" rel="noreferrer">참석 신청하기</a>
-      <a class="mint" href="https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/viewform" target="_blank" rel="noreferrer">후원 · 찬조하기</a>
+      <a class="white" href="#apply" data-apply-type="참석 신청">참석 신청하기</a>
+      <a class="mint" href="#apply" data-apply-type="후원·찬조">후원 · 찬조하기</a>
     </div>
   </nav>
 
@@ -579,6 +720,146 @@
           ? "계좌번호가 복사되었습니다."
           : "계좌번호 7979-74-616640을 직접 입력해 주세요.";
       });
+
+      /* ===== 참석 신청 · 후원·찬조 입력창 (구글 폼으로 바로 전송) ===== */
+      var applyForm = document.getElementById("apply-form");
+      if (applyForm) {
+        var FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/formResponse";
+        var companionField = document.getElementById("companion-field");
+        var amountField = document.getElementById("amount-field");
+        var applyError = document.getElementById("apply-error");
+        var applySubmit = document.getElementById("apply-submit");
+        var applySuccess = document.getElementById("apply-success");
+        var SUBMIT_LABELS = {
+          "참석 신청": "참석 신청 접수하기",
+          "후원·찬조": "후원·찬조 접수하기",
+          "참석+후원·찬조": "참석+후원·찬조 접수하기",
+          "불참": "불참 알리기"
+        };
+
+        function checkedRadio(name) {
+          return applyForm.querySelector('input[name="' + name + '"]:checked');
+        }
+        function applyType() {
+          var radio = checkedRadio("entry.725663147");
+          return radio ? radio.value : "참석 신청";
+        }
+        function clearGroup(name) {
+          applyForm.querySelectorAll('input[name="' + name + '"]').forEach(function (radio) {
+            radio.checked = false;
+          });
+        }
+        function updateApplyFields() {
+          var type = applyType();
+          var showCompanion = type === "참석 신청" || type === "참석+후원·찬조";
+          var showAmount = type === "후원·찬조" || type === "참석+후원·찬조";
+          companionField.hidden = !showCompanion;
+          amountField.hidden = !showAmount;
+          if (!showCompanion) clearGroup("entry.151253600");
+          else if (!checkedRadio("entry.151253600")) {
+            applyForm.querySelector('input[name="entry.151253600"][value="0명"]').checked = true;
+          }
+          if (!showAmount) clearGroup("entry.57179276");
+          applySubmit.textContent = SUBMIT_LABELS[type] || "접수하기";
+          applyError.textContent = "";
+        }
+
+        applyForm.querySelectorAll('input[name="entry.725663147"]').forEach(function (radio) {
+          radio.addEventListener("change", updateApplyFields);
+        });
+
+        /* 후원 금액을 고르면 아래 송금 금액칸에도 같은 금액을 넣어 드립니다. */
+        applyForm.querySelectorAll('input[name="entry.57179276"]').forEach(function (radio) {
+          radio.addEventListener("change", function () {
+            var payAmount = document.getElementById("payAmount");
+            if (!payAmount) return;
+            payAmount.value = radio.getAttribute("data-amount") || "";
+            payAmount.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+        });
+
+        /* 참석 신청하기·후원·찬조하기 버튼: 구분을 골라 둔 입력창으로 이동합니다. */
+        document.querySelectorAll("[data-apply-type]").forEach(function (link) {
+          link.addEventListener("click", function () {
+            var type = link.getAttribute("data-apply-type");
+            var radio = applyForm.querySelector(
+              'input[name="entry.725663147"][value="' + type + '"]');
+            if (radio) radio.checked = true;
+            if (applySuccess.hidden === false) {
+              applySuccess.hidden = true;
+              applyForm.hidden = false;
+            }
+            updateApplyFields();
+          });
+        });
+
+        document.getElementById("apply-again").addEventListener("click", function () {
+          applyForm.reset();
+          applySuccess.hidden = true;
+          applyForm.hidden = false;
+          applySubmit.disabled = false;
+          updateApplyFields();
+          document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+        });
+
+        applyForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var type = applyType();
+          var name = document.getElementById("apply-name");
+          var grade = document.getElementById("apply-grade");
+          var phone = document.getElementById("apply-phone");
+          var amount = checkedRadio("entry.57179276");
+          var companion = checkedRadio("entry.151253600");
+
+          function fail(message, target) {
+            applyError.textContent = message;
+            if (target) target.focus();
+          }
+          if (!name.value.trim()) { fail("이름을 입력해 주세요.", name); return; }
+          if (!grade.value.trim()) { fail("기수를 입력해 주세요. 예: 30기", grade); return; }
+          if (!phone.value.trim()) { fail("연락처를 입력해 주세요.", phone); return; }
+          if (!amountField.hidden && !amount) {
+            fail("후원·찬조 금액을 선택해 주세요.", amountField.querySelector("input"));
+            return;
+          }
+
+          var params = new URLSearchParams();
+          params.set("entry.725663147", type);
+          params.set("entry.375518580", name.value.trim());
+          params.set("entry.1481565180", grade.value.trim());
+          params.set("entry.1235976651", phone.value.trim());
+          params.set("entry.151253600", companion ? companion.value : "");
+          params.set("entry.57179276", amount ? amount.value : "");
+          params.set("entry.1934087320", document.getElementById("apply-message").value.trim());
+
+          applyError.textContent = "";
+          applySubmit.disabled = true;
+          applySubmit.textContent = "접수 중입니다…";
+
+          fetch(FORM_RESPONSE_URL, { method: "POST", mode: "no-cors", body: params })
+            .then(function () {
+              var summary = name.value.trim() + "(" + grade.value.trim() + ")님, " +
+                type + " 접수가 완료되었습니다.";
+              if (amount) summary += " 후원·찬조 금액은 " + amount.value + "입니다.";
+              document.getElementById("success-summary").textContent = summary;
+              var isDonation = type === "후원·찬조" || type === "참석+후원·찬조";
+              document.getElementById("success-donate-note").hidden = !isDonation;
+              document.getElementById("success-donate-link").hidden = !isDonation;
+              applyForm.hidden = true;
+              applySuccess.hidden = false;
+              applySubmit.disabled = false;
+              updateApplyFields();
+              applySuccess.scrollIntoView({ behavior: "smooth", block: "center" });
+            })
+            .catch(function () {
+              applySubmit.disabled = false;
+              updateApplyFields();
+              applyError.textContent = "전송이 되지 않았습니다. 인터넷 연결을 확인하시고 다시 눌러 주세요.";
+            });
+        });
+
+        updateApplyFields();
+      }
 
       /* ===== 앱으로 간편하게 보내기 (토스 · 카카오뱅크 · 카카오페이) ===== */
       var box = document.getElementById("paybox");
@@ -627,6 +908,21 @@
           syncPresets();
         });
 
+        var STORE_URLS = {
+          toss: {
+            play: "https://play.google.com/store/apps/details?id=viva.republica.toss",
+            apple: "https://apps.apple.com/kr/app/%ED%86%A0%EC%8A%A4/id839333328"
+          },
+          kakaobank: {
+            play: "https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=ko",
+            apple: "https://apps.apple.com/kr/app/%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC/id1258016944"
+          },
+          kakaopay: {
+            play: "https://play.google.com/store/apps/details?id=com.kakaopay.app&hl=ko",
+            apple: "https://apps.apple.com/kr/app/%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%8E%98%EC%9D%B4/id1464496236"
+          }
+        };
+
         function appLink(app, amount) {
           var isAndroid = /Android/i.test(navigator.userAgent);
           var tossQuery = "bank=" + encodeURIComponent(bank) + "&accountNo=" + accountDigits +
@@ -635,17 +931,17 @@
             "&bank_account_number=" + accountDigits + (amount ? "&amount=" + amount : "");
           if (app === "toss") {
             return isAndroid
-              ? "intent://send?" + tossQuery + "#Intent;scheme=supertoss;package=viva.republica.toss;S.browser_fallback_url=" + encodeURIComponent("https://play.google.com/store/apps/details?id=viva.republica.toss") + ";end"
+              ? "intent://send?" + tossQuery + "#Intent;scheme=supertoss;package=viva.republica.toss;S.browser_fallback_url=" + encodeURIComponent(STORE_URLS.toss.play) + ";end"
               : "supertoss://send?" + tossQuery;
           }
           if (app === "kakaobank") {
             return isAndroid
-              ? "intent:#Intent;scheme=kakaobank;package=com.kakaobank.channel;S.browser_fallback_url=" + encodeURIComponent("https://play.google.com/store/apps/details?id=com.kakaobank.channel&hl=en") + ";end"
+              ? "intent://#Intent;scheme=kakaobank;package=com.kakaobank.channel;S.browser_fallback_url=" + encodeURIComponent(STORE_URLS.kakaobank.play) + ";end"
               : "kakaobank://";
           }
           if (kakaoPayLink) return kakaoPayLink;
           return isAndroid
-            ? "intent://money/to/bank?" + kakaoPayQuery + "#Intent;scheme=kakaopay;S.browser_fallback_url=" + encodeURIComponent("https://play.google.com/store/apps/details?id=com.kakaopay.app&hl=ko") + ";end"
+            ? "intent://money/to/bank?" + kakaoPayQuery + "#Intent;scheme=kakaopay;package=com.kakaopay.app;S.browser_fallback_url=" + encodeURIComponent(STORE_URLS.kakaopay.play) + ";end"
             : "kakaopay://money/to/bank?" + kakaoPayQuery;
         }
 
@@ -663,12 +959,34 @@
               return;
             }
 
-            /* 3) 토스트를 보여 드린 뒤 해당 앱의 송금 화면을 엽니다. */
+            /* 3) 기다리지 않고 같은 탭에서 바로 앱으로 이동합니다.
+                  늦게 이동하면 빈 화면이 되기 쉬워 버튼을 누른 그 순간 이동합니다.
+                  안드로이드는 앱이 없으면 스토어로 자동 안내됩니다. */
+            var app = button.getAttribute("data-app");
             showToast(copied
               ? "계좌번호가 복사되었습니다. 앱이 열립니다."
               : "앱이 열립니다. 계좌번호 7979-74-616640을 입력해 주세요.");
-            var link = appLink(button.getAttribute("data-app"), currentAmount());
-            window.setTimeout(function () { window.location.assign(link); }, 350);
+
+            /* 아이폰은 앱이 없으면 잠시 뒤 앱스토어로 안내합니다.
+               앱이 열리면 화면이 가려지므로 그때는 안내를 취소합니다. */
+            if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && STORE_URLS[app]) {
+              var appOpened = false;
+              var markOpened = function () { appOpened = true; };
+              window.addEventListener("pagehide", markOpened, { once: true });
+              document.addEventListener("visibilitychange", function onVisibility() {
+                if (document.hidden) {
+                  appOpened = true;
+                  document.removeEventListener("visibilitychange", onVisibility);
+                }
+              });
+              window.setTimeout(function () {
+                if (!appOpened && !document.hidden) {
+                  window.location.assign(STORE_URLS[app].apple);
+                }
+              }, 2000);
+            }
+
+            window.location.assign(appLink(app, currentAmount()));
           });
         });
       }
@@ -695,9 +1013,14 @@
         }
 
         document.getElementById("shareBtn").addEventListener("click", function () {
-          if (navigator.share) {
-            navigator.share({ title: shareTitle, text: shareTitle + "\n" + shareDesc, url: shareUrl })
-              .catch(function () {});
+          /* 휴대폰 공유창을 열어 카카오톡 대화방을 고를 수 있게 합니다.
+             공유창을 열 수 없는 환경에서는 안내 문구와 링크를 복사해 드립니다. */
+          var shareData = { title: shareTitle, text: shareTitle + "\n" + shareDesc, url: shareUrl };
+          if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
+            navigator.share(shareData).catch(function (error) {
+              /* 사용자가 공유창을 닫은 경우는 그대로 둡니다. */
+              if (!error || error.name !== "AbortError") copyShareMessage();
+            });
             return;
           }
           copyShareMessage();
