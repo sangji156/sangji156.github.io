@@ -1,1 +1,109 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기수별·개인별 현황</title><style>body{font-family:sans-serif;background:#3b0a8c;margin:0;padding:16px}.card{background:#fff;border-radius:24px;padding:20px;max-width:1000px;margin:auto}h1,h2{color:#2b0670}table{width:100%;border-collapse:collapse;font-size:15px}th{background:#4b12c9;color:#fff}th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}.r{text-align:right}a{color:#2b0670;font-weight:bold}</style></head><body><div class="card"><h1>기수별·개인별 현황</h1><p id="u"></p><h2>기수별 현황</h2><table><thead><tr><th>기수</th><th class="r">인원</th><th class="r">금액 총액</th></tr></thead><tbody id="g"></tbody></table><h2>개인별 현황</h2><table><thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead><tbody id="p"></tbody></table><h2>기수 회비 현황</h2><table><thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead><tbody id="b"></tbody></table><p><a href="./">← 안내 페이지로 돌아가기</a></p></div><script>function amt(i){let m=(i.message||'').match(/([\d,]+)원/);if(m)return +m[1].replace(/,/g,'');let n=parseFloat(i.amount);return isNaN(n)?0:n*10000}fetch('status.json?v='+Date.now()).then(r=>r.json()).then(d=>{let items=d.items||[];document.getElementById('u').textContent=d.updated?d.updated+' 기준':'';let by={};items.forEach(i=>{by[i.class]=by[i.class]||{n:0,s:0};by[i.class].n++;by[i.class].s+=amt(i)});document.getElementById('g').innerHTML=Object.keys(by).sort((a,b)=>parseInt(a)-parseInt(b)).map(k=>'<tr><td>'+k+'</td><td class="r">'+by[k].n+'명</td><td class="r">'+(by[k].s/10000)+'만원</td></tr>').join('');document.getElementById('p').innerHTML=items.filter(i=>i.type!='기수 회비').map(i=>'<tr><td>'+i.class+'</td><td>'+i.name+'</td><td>'+i.type+'</td><td class="r">'+i.amount+'</td></tr>').join('');document.getElementById('b').innerHTML=items.filter(i=>i.type=='기수 회비').map(i=>'<tr><td>'+i.class+'</td><td>'+i.name+'</td><td>'+i.type+'</td><td class="r">'+i.amount+'</td></tr>').join('')})</script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기수별·개인별 현황</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#3b0a8c;margin:0;padding:14px;color:#241047}
+  .card{background:#fff;border-radius:24px;padding:22px 18px;width:100%;max-width:1000px;margin:0 auto}
+  h1{color:#2b0670;font-size:clamp(24px,6vw,36px);margin:0 0 6px;letter-spacing:-.02em}
+  h2{color:#2b0670;font-size:clamp(19px,5vw,25px);margin:28px 0 10px}
+  h2 .sum{color:#0a8f6a;font-size:.72em;font-weight:800;white-space:nowrap}
+  p{margin:0;color:#5b5470}
+  .table-wrap{width:100%;overflow-x:auto;border:1px solid #e8e2f5;border-radius:16px}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:0}
+  th{background:#4b12c9;color:#fff;padding:11px 10px;text-align:left;white-space:nowrap}
+  td{padding:11px 10px;border-bottom:1px solid #eee9fa;word-break:keep-all}
+  tr:last-child td{border-bottom:0}
+  .r{text-align:right;white-space:nowrap}
+  .empty td{text-align:center;color:#8a82a3;padding:18px 10px}
+  a{display:inline-block;margin-top:26px;color:#2b0670;font-weight:800;text-decoration:none;background:#d9fff2;border-radius:999px;padding:12px 18px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="font-size:42px;text-align:center">🎓🤝</div><h1 style="text-align:center">기수별·개인별 현황</h1>
+  <p id="u">현황을 불러오는 중입니다…</p>
+
+  <h2>기수별 현황</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>기수</th><th class="r">인원</th><th class="r">금액 총액</th></tr></thead>
+    <tbody id="g"></tbody>
+  </table></div>
+
+  <h2>개인별 현황 <span class="sum" id="p-sum"></span></h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
+    <tbody id="p"></tbody>
+  </table></div>
+
+  <h2>기수 회비 현황 <span class="sum" id="b-sum"></span></h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>기수</th><th>이름</th><th>구분</th><th class="r">금액</th></tr></thead>
+    <tbody id="b"></tbody>
+  </table></div>
+
+  <p><a href="./">← 안내 페이지로 돌아가기</a></p>
+</div>
+<script>
+function text(v){return v==null?"":String(v).trim()}
+function esc(v){return text(v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* status.json의 기수 회비는 구분이 아니라 금액란에 "기수 회비 200000"처럼 들어옵니다. */
+function isClassFee(i){
+  return /기수 ?회비/.test(text(i.amount)) || /기수 ?회비/.test(text(i.type)) ||
+    /기수 ?회비 금액\s*[:：]/.test(text(i.message));
+}
+function parseWon(raw){
+  raw=text(raw); if(!raw) return 0;
+  var man=raw.match(/([\d,.]+)\s*만/);
+  if(man) return Math.round(parseFloat(man[1].replace(/,/g,""))*10000);
+  var digits=raw.replace(/[^0-9]/g,"");
+  return digits?parseInt(digits,10):0;
+}
+function amountValue(i){
+  var v=parseWon(i.amount); if(v) return v;
+  var m=text(i.message).match(/\[(?:직접 입력|기수 ?회비) 금액:\s*([^\]]+)\]/);
+  return m?parseWon(m[1]):0;
+}
+function formatWon(v){
+  if(v>=10000 && v%10000===0) return (v/10000).toLocaleString("ko-KR")+"만원";
+  return v.toLocaleString("ko-KR")+"원";
+}
+function row(i,label){
+  var v=amountValue(i);
+  return "<tr><td>"+esc(i.class)+"</td><td>"+esc(i.name)+"</td><td>"+esc(label)+"</td>"+
+    '<td class="r">'+(v?formatWon(v):esc(i.amount))+"</td></tr>";
+}
+fetch("status.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+  var items=(d.items||[]).filter(function(i){return i&&text(i.name)});
+  document.getElementById("u").textContent=d.updated?d.updated+" 기준":"";
+  var by={};
+  items.forEach(function(i){
+    var k=text(i.class)||"기수 미입력";
+    by[k]=by[k]||{names:{},s:0};
+    /* 후원과 기수 회비가 두 줄로 나뉜 같은 분은 인원을 한 번만 셉니다. */
+    by[k].names[text(i.name)]=1; by[k].s+=amountValue(i);
+  });
+  document.getElementById("g").innerHTML=Object.keys(by)
+    .sort(function(a,b){return (parseInt(a,10)||999)-(parseInt(b,10)||999)})
+    .map(function(k){return "<tr><td>"+esc(k)+'</td><td class="r">'+Object.keys(by[k].names).length+'명</td><td class="r">'+formatWon(by[k].s)+"</td></tr>"}).join("")
+    || '<tr class="empty"><td colspan="3">아직 입력된 현황이 없습니다.</td></tr>';
+
+  var personal=items.filter(function(i){return !isClassFee(i)});
+  var fees=items.filter(isClassFee);
+  document.getElementById("p").innerHTML=personal.map(function(i){return row(i,text(i.type)||"후원·찬조")}).join("")
+    || '<tr class="empty"><td colspan="4">아직 입력된 현황이 없습니다.</td></tr>';
+  document.getElementById("b").innerHTML=fees.map(function(i){return row(i,"기수 회비")}).join("")
+    || '<tr class="empty"><td colspan="4">아직 입력된 기수 회비가 없습니다.</td></tr>';
+  var pSum=personal.reduce(function(s,i){return s+amountValue(i)},0);
+  var bSum=fees.reduce(function(s,i){return s+amountValue(i)},0);
+  document.getElementById("p-sum").textContent=personal.length?personal.length+"건 · "+formatWon(pSum):"";
+  document.getElementById("b-sum").textContent=fees.length?fees.length+"건 · "+formatWon(bSum):"";
+}).catch(function(){
+  document.getElementById("u").textContent="현황을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.";
+});
+</script>
+</body>
+</html>
