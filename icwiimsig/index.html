@@ -1112,7 +1112,7 @@
     </section>
 
     <section class="content-section" id="share" aria-labelledby="share-title">
-      <div class="section-title"><h2 id="share-title">공유하고 일정 저장하기</h2></div>
+      <div class="section-title"><h2 id="share-title">카카오톡 공유하기</h2></div>
       <div class="share-card" id="shareSec"
            data-url="https://sangji156.github.io/icwiimsig/?v=5"
            data-title="9·10대 총동문회 회장 이·취임식 안내"
@@ -1120,10 +1120,13 @@
         <p class="share-text">동문·동기에게 이·취임식 소식을 전해 주세요.<br />버튼을 누르면 공유창이 열려 카카오톡을 고르실 수 있습니다.</p>
         <button type="button" class="share-btn" id="shareBtn">카카오톡 공유하기</button>
         <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
 
-        <hr class="share-calendar-divider" />
-
-        <div class="calendar-in-share" id="calendar">
+    <section class="content-section" id="calendar" aria-labelledby="calendar-title">
+      <div class="section-title"><h2 id="calendar-title">일정 저장하기</h2></div>
+      <div class="share-card">
+        <div class="calendar-in-share">
           <p class="calendar-date-pill">2027년 2월 13일(토) 오후 4:00 ~ 6:00</p>
           <p class="calendar-place">상지대학교 본관 5층 강당</p>
           <p class="calendar-guide" id="calendarGuide">잊지 않으시도록 달력에 일정을 저장해 두세요.<br />버튼을 누른 뒤 화면에서 ‘추가’ 또는 ‘저장’을 눌러 주세요.</p>
@@ -1935,33 +1938,23 @@
         }
 
         calendarBtn.addEventListener("click", function () {
-          if (isAndroid) {
-            /* 안내 페이지는 그대로 두고 새 창으로 엽니다. */
-            var opened = window.open(googleCalendarUrl, "_blank", "noopener");
-            if (!opened) window.location.assign(googleCalendarUrl);
-            showStatus(calendarStatus, "Google 달력 저장 화면에서 ‘저장’을 눌러 주세요.", true);
+          var icsUrl = "https://sangji156.github.io/icwiimsig/event.ics";
+          var inKakao = /KAKAOTALK/i.test(navigator.userAgent);
+          if (inKakao) {
+            /* 카카오톡 안에서는 공유·달력이 막히므로 기본 브라우저로 엽니다. */
+            var target = isIOS ? icsUrl : googleCalendarUrl;
+            window.location.href =
+              "kakaotalk://web/openExternal?url=" + encodeURIComponent(target);
+            showStatus(calendarStatus, "기본 브라우저에서 달력 저장 화면이 열립니다.", true);
             return;
           }
-          try {
-            var blob = new Blob([buildIcs()], { type: "text/calendar;charset=utf-8" });
-            var url = URL.createObjectURL(blob);
-            if (isIOS) {
-              /* 다운로드로 받으면 파일로 저장돼 버리므로, 바로 열어
-                 달력 앱의 ‘추가’ 화면이 뜨게 합니다. */
-              window.location.assign(url);
-            } else {
-              var link = document.createElement("a");
-              link.href = url;
-              link.download = "156상지대ROTC총동문회-이취임식.ics";
-              document.body.appendChild(link);
-              link.click();
-              document.body.removeChild(link);
-              window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-            }
-            showStatus(calendarStatus, "달력 앱이 열리면 ‘추가’ 또는 ‘저장’을 눌러 주세요.", true);
-          } catch (error) {
-            showStatus(calendarStatus, "저장이 안 됐어요. 버튼을 한 번 더 눌러 주세요.", false);
+          if (isIOS) {
+            window.location.assign(icsUrl);
+          } else {
+            var opened = window.open(googleCalendarUrl, "_blank", "noopener");
+            if (!opened) window.location.assign(googleCalendarUrl);
           }
+          showStatus(calendarStatus, "달력 화면에서 ‘추가’ 또는 ‘저장’을 눌러 주세요.", true);
         });
       }
     })();
