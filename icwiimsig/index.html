@@ -1069,7 +1069,7 @@
                 <p><span class="donate-summary" id="donate-summary">후원 · 금액을 골라 주세요</span></p>
                 <p class="account-bank">카카오뱅크</p>
                 <p class="account-holder">예금주 김용성(156ROTC총동문회)</p>
-                <p class="account-number">7979-74-616640</p>
+                <p class="account-number">7979-74-61640</p>
                 <button class="copy-account" type="button" id="copy-account">계좌번호 복사하기</button>
                 <p class="account-status" id="account-status" role="status"></p>
               </div>
@@ -1077,7 +1077,7 @@
               <div class="paybox" id="paybox"
                    data-bank="카카오뱅크"
                    data-bank-code="090"
-                   data-account="7979-74-616640"
+                   data-account="7979-74-61640"
                    data-holder="김용성(156ROTC총동문회)"
                    data-kakaopay-link="">
 
@@ -1089,9 +1089,9 @@
                 </div>
 
                 <div class="paybox-btns">
-                  <button type="button" class="pay-btn pay-toss" data-app="toss" aria-label="토스로 카카오뱅크 7979-74-616640 계좌에 보내기"><b>toss</b><span>토스로 보내기</span></button>
-                  <button type="button" class="pay-btn pay-kbank" data-app="kakaobank" aria-label="카카오뱅크로 7979-74-616640 계좌에 보내기"><b>B</b><span>카카오뱅크로 보내기</span></button>
-                  <button type="button" class="pay-btn pay-kpay" data-app="kakaopay" aria-label="카카오페이로 카카오뱅크 7979-74-616640 계좌에 보내기"><b>pay</b><span>카카오페이로 보내기</span></button>
+                  <button type="button" class="pay-btn pay-toss" data-app="toss" aria-label="토스로 카카오뱅크 7979-74-61640 계좌에 보내기"><b>toss</b><span>토스로 보내기</span></button>
+                  <button type="button" class="pay-btn pay-kbank" data-app="kakaobank" aria-label="카카오뱅크로 7979-74-61640 계좌에 보내기"><b>B</b><span>카카오뱅크로 보내기</span></button>
+                  <button type="button" class="pay-btn pay-kpay" data-app="kakaopay" aria-label="카카오페이로 카카오뱅크 7979-74-61640 계좌에 보내기"><b>pay</b><span>카카오페이로 보내기</span></button>
                 </div>
 
                 <p class="paybox-note">토스·카카오뱅크·카카오페이는 송금 화면이 바로 열립니다. 위 세 가지 앱이 없으신 분들은 위에 있는 계좌번호를 복사해서 사용하시는 은행 앱에서 송금하실 수 있습니다.</p>
@@ -1148,7 +1148,7 @@
     (function () {
       "use strict";
       var DONATION_BANK = "카카오뱅크";
-      var DONATION_ACCOUNT_DIGITS = "797974616640";
+      var DONATION_ACCOUNT_DIGITS = "79797461640";
       /* 2027년 기수회비 20만원, 2027년 연회비 5만원으로 금액이 정해져 있습니다. */
       var FIXED_FEES = { "기수회비": 200000, "연회비": 50000 };
 
@@ -1184,7 +1184,7 @@
       document.getElementById("copy-account").addEventListener("click", function () {
         document.getElementById("account-status").textContent = copyTextNow(DONATION_ACCOUNT_DIGITS)
           ? "계좌번호가 복사되었습니다."
-          : "계좌번호 7979-74-616640을 직접 입력해 주세요.";
+          : "계좌번호 7979-74-61640을 직접 입력해 주세요.";
       });
 
       /* 후원 안내에서 고르신 구분(후원·찬조·기수회비·연회비)과 금액은
@@ -1488,7 +1488,7 @@
             if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
               showToast(copied
                 ? "계좌번호가 복사되었습니다. 쓰시는 은행 앱에 붙여넣어 보내 주세요."
-                : "계좌번호 7979-74-616640을 직접 입력해 주세요.");
+                : "계좌번호 7979-74-61640을 직접 입력해 주세요.");
               return;
             }
 
@@ -1498,7 +1498,7 @@
             var app = button.getAttribute("data-app");
             showToast(copied
               ? "계좌번호가 복사되었습니다. 앱이 열립니다."
-              : "앱이 열립니다. 계좌번호 7979-74-616640을 입력해 주세요.");
+              : "앱이 열립니다. 계좌번호 7979-74-61640을 입력해 주세요.");
 
             /* 아이폰은 앱이 없으면 잠시 뒤 앱스토어로 안내합니다.
                앱이 열리면 화면이 가려지므로 그때는 안내를 취소합니다. */
