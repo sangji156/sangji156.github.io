@@ -227,9 +227,11 @@
       font-size: clamp(15px, 4.5vw, 17px); line-height: 1.35; font-weight: 900;
     }
     /* legend는 일반 제목과 달리 아래 여백이 잘 먹지 않아, 제목과 버튼이
-       딱 붙어 보이지 않도록 float로 한 줄을 차지하게 해 여백을 확보합니다. */
+       딱 붙어 보이지 않도록 float로 한 줄을 차지하게 해 여백을 확보합니다.
+       제목 뒤 칸이 숨겨져 있어도(기수회비·연회비 금액 박스 등) 그다음 칸까지
+       제목 아래로 내려오도록 뒤따르는 모든 칸에 clear를 겁니다. */
     .apply-form legend.field-label { float: left; width: 100%; margin-bottom: 1rem; }
-    .apply-form legend.field-label + * { clear: both; }
+    .apply-form legend.field-label ~ * { clear: both; }
     .field-label .req { color: var(--mint-dark); }
     .field-label .opt { color: var(--muted); font-size: .8125rem; font-weight: 700; }
     .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
@@ -270,7 +272,7 @@
     .text-input::placeholder { color: var(--muted); font-weight: 500; }
     .consent-box {
       border-radius: 1.25rem; background: var(--lavender);
-      border: 1.5px solid var(--border); padding: 1rem;
+      border: 1.5px solid var(--border); padding: 1.25rem;
     }
     .consent-label {
       display: flex; align-items: flex-start; gap: .75rem; cursor: pointer;
@@ -320,7 +322,7 @@
     }
 
     .payment-box { margin-top: 1.5rem; }
-    .account-card { border-radius: 1.75rem; background: var(--lavender); padding: 1.5rem 1rem; text-align: center; }
+    .account-card { border-radius: 1.75rem; background: var(--lavender); padding: 1.75rem 1.25rem; text-align: center; }
     .account-bank { color: var(--muted); font-size: clamp(14px, 4.3vw, 16px); line-height: 1.35; font-weight: 700; }
     .account-holder {
       margin-top: .25rem; color: var(--ink-deep);
@@ -365,9 +367,11 @@
       padding: .625rem .75rem; color: var(--ink-deep); text-align: center;
       font-size: clamp(12.5px, 3.9vw, 14.5px); line-height: 1.5; font-weight: 800;
     }
-    /* 구분·금액 제목 위아래로 넉넉히 띄워 답답하지 않게 합니다. */
+    /* 구분·금액 제목 위아래로 넉넉히 띄워 답답하지 않게 합니다.
+       금액 제목과 그 아래 금액 박스 사이에도 같은 여백을 둡니다. */
     #category-field { margin-top: 2rem; }
     #amount-field { margin-top: 2.25rem; }
+    #amount-field legend.field-label { margin-bottom: 1.25rem; line-height: 1.55; }
     .choice.category span {
       flex-direction: column; gap: .1875rem; min-height: 4rem; padding-block: .75rem;
       border-width: 2px;
@@ -388,10 +392,10 @@
     .choice.cat-sponsor input:checked + span { background: #d95d1e; border-color: #d95d1e; }
     /* '후원 금액을 골라 주세요'는 금액 제목 바로 옆에 작은 알약으로 붙입니다. */
     .amount-hint {
-      display: inline-block; vertical-align: middle; margin-left: .5rem;
+      display: inline-block; vertical-align: middle; margin-left: .625rem;
       border-radius: 999px; background: var(--cat-tint); color: var(--cat-text);
       border: 1.5px solid var(--cat-border);
-      padding: .3125rem .75rem;
+      padding: .375rem .875rem;
       font-size: clamp(12.5px, 3.9vw, 14px); line-height: 1.35; font-weight: 900;
       white-space: nowrap;
     }
@@ -404,20 +408,25 @@
       box-shadow: 0 8px 18px rgba(10,0,40,.2);
     }
     .choice-grid.only-direct { grid-template-columns: minmax(0, 1fr); }
+    /* 정해진 금액 박스: 위아래·좌우 여백을 넉넉하고 고르게 두고,
+       글자 색도 고르신 구분 색(기수회비 민트·연회비 파랑)에 맞춰
+       박스 바탕·테두리와 한 톤으로 보이게 합니다. */
     .fixed-amount {
-      border-radius: 1.25rem; background: var(--cat-tint); border: 1.5px solid var(--cat-border);
-      padding: 1.125rem 1rem; text-align: center;
+      border-radius: 1.5rem; background: var(--cat-tint); border: 2px solid var(--cat-border);
+      padding: 1.75rem 1.25rem 1.625rem; text-align: center;
     }
     .fixed-amount-label {
-      color: var(--muted); font-size: clamp(13px, 4vw, 14.5px); line-height: 1.4; font-weight: 800;
+      color: var(--cat-text); font-size: clamp(13.5px, 4.1vw, 15px);
+      line-height: 1.4; font-weight: 900; letter-spacing: .01em;
     }
     .fixed-amount-value {
-      margin-top: .25rem; color: var(--ink-deep);
-      font-size: clamp(26px, 8vw, 34px); line-height: 1.2; font-weight: 900; letter-spacing: -.04em;
+      margin-top: .5rem; color: var(--cat-text);
+      font-size: clamp(28px, 8.4vw, 36px); line-height: 1.2; font-weight: 900; letter-spacing: -.04em;
     }
     .fixed-amount-note {
-      margin-top: .375rem; color: var(--muted);
-      font-size: clamp(13px, 4vw, 14px); line-height: 1.55; font-weight: 600;
+      max-width: 26rem; margin: .875rem auto 0; color: var(--cat-text); opacity: .88;
+      font-size: clamp(13px, 4vw, 14px); line-height: 1.65; font-weight: 600;
+      text-wrap: balance;
     }
     .donate-summary {
       display: inline-block; max-width: 100%; margin-bottom: .875rem;
