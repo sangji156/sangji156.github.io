@@ -492,7 +492,14 @@
       margin-top: .125rem; color: var(--muted);
       font-size: clamp(13.5px, 4.1vw, 14.5px); line-height: 1.55; font-weight: 500;
     }
-    .status-cta { margin-top: 1.75rem; }
+    .status-cta-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .625rem; margin-top: 1.75rem;
+    }
+    .status-cta-row .submit-button {
+      min-width: 0; margin-top: 0; padding-inline: .375rem;
+      font-size: clamp(14.5px, 4.4vw, 18px);
+    }
     .status-note {
       margin-top: .875rem; color: var(--muted); text-align: center;
       font-size: clamp(12.5px, 3.8vw, 13.5px); line-height: 1.6; font-weight: 500;
@@ -673,7 +680,10 @@
           <ul class="recent-list" id="recent-list"></ul>
         </div>
 
-        <a class="submit-button purple status-cta" href="#apply" data-apply-type="참석 신청">나도 참석 신청하기</a>
+        <div class="status-cta-row">
+          <a class="submit-button purple" href="#apply" data-apply-type="참석 신청">나도 참석 신청하기</a>
+          <a class="submit-button mint" href="#apply" data-apply-type="후원·찬조">나도 후원하기</a>
+        </div>
         <p class="status-note">현황은 1분마다 자동으로 새로고침됩니다. 연락처는 공개되지 않습니다.</p>
       </div>
     </section>
