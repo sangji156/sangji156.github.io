@@ -243,6 +243,11 @@
     }
     .choice input:checked + span { background: var(--purple); border-color: var(--purple); color: #fff; }
     .choice input:focus-visible + span { outline: 3px solid var(--mint); outline-offset: 2px; }
+    .direct-amount { margin-top: .875rem; }
+    .direct-amount-note {
+      margin-top: .5rem; color: var(--muted);
+      font-size: clamp(13px, 4vw, 14px); line-height: 1.6; font-weight: 500;
+    }
     .name-grade { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .75rem; }
     .text-input {
       width: 100%; box-sizing: border-box; font: inherit;
@@ -253,6 +258,27 @@
     textarea.text-input { resize: vertical; line-height: 1.6; font-weight: 500; }
     .text-input:focus { outline: 3px solid var(--mint); outline-offset: 1px; border-color: var(--purple); }
     .text-input::placeholder { color: var(--muted); font-weight: 500; }
+    .consent-box {
+      border-radius: 1.25rem; background: var(--lavender);
+      border: 1.5px solid var(--border); padding: 1rem;
+    }
+    .consent-label {
+      display: flex; align-items: flex-start; gap: .75rem; cursor: pointer;
+      color: var(--ink); font-size: clamp(14px, 4.3vw, 15.5px);
+      line-height: 1.65; font-weight: 600;
+    }
+    .consent-label input[type="checkbox"] {
+      flex: 0 0 auto; width: 1.5rem; height: 1.5rem; margin: .125rem 0 0;
+      accent-color: var(--purple); cursor: pointer;
+    }
+    .consent-label input[type="checkbox"]:focus-visible {
+      outline: 3px solid var(--mint); outline-offset: 2px;
+    }
+    .consent-title {
+      display: block; margin-bottom: .25rem; color: var(--ink-deep);
+      font-size: clamp(15px, 4.5vw, 17px); line-height: 1.35; font-weight: 900;
+    }
+    .consent-title .req { color: var(--mint-dark); }
     .form-error {
       min-height: 1.5rem; margin-top: 1rem; text-align: center;
       color: #c81e1e; font-size: clamp(14px, 4.3vw, 15px); line-height: 1.5; font-weight: 800;
@@ -737,6 +763,13 @@
               <label class="choice"><input type="radio" name="entry.57179276" value="100만원" data-amount="1000000" /><span>100만원</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="기타" /><span>기타</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="물품 찬조" /><span>물품 찬조</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="직접 입력" /><span>직접 입력</span></label>
+            </div>
+            <div class="direct-amount" id="direct-amount" hidden>
+              <label class="field-label" for="direct-amount-input">보낼 금액 <span class="req">*</span></label>
+              <input class="text-input" id="direct-amount-input" type="text" inputmode="numeric"
+                     placeholder="예: 150,000" autocomplete="off" />
+              <p class="direct-amount-note">원하시는 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다.</p>
             </div>
           </fieldset>
 
@@ -744,6 +777,16 @@
             <label class="field-label" for="apply-message">남기실 말씀 <span class="opt">(선택)</span></label>
             <textarea class="text-input" id="apply-message" name="entry.1934087320" rows="3"
                       placeholder="전하실 말씀이 있으면 적어 주세요."></textarea>
+          </div>
+
+          <div class="field consent-box">
+            <label class="consent-label" for="apply-consent">
+              <input type="checkbox" id="apply-consent" name="entry.1078235948" value="동의합니다" required />
+              <span>
+                <span class="consent-title">개인정보 수집·이용 동의 <span class="req">*</span></span>
+                행사 참석·후원 접수와 안내를 위해 이름, 기수, 연락처를 수집·이용하는 데 동의합니다. 연락처는 공개되지 않습니다.
+              </span>
+            </label>
           </div>
 
           <p class="form-error" id="apply-error" role="alert"></p>
@@ -881,6 +924,8 @@
         var FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScFgcpPBwSgtsKFOgeCiPtHIq9gqVihsndGXNMQ_i5taRe8Vw/formResponse";
         var companionField = document.getElementById("companion-field");
         var amountField = document.getElementById("amount-field");
+        var directAmountBox = document.getElementById("direct-amount");
+        var directAmountInput = document.getElementById("direct-amount-input");
         var applyError = document.getElementById("apply-error");
         var applySubmit = document.getElementById("apply-submit");
         var applySuccess = document.getElementById("apply-success");
@@ -914,6 +959,8 @@
             applyForm.querySelector('input[name="entry.151253600"][value="0명"]').checked = true;
           }
           if (!showAmount) clearGroup("entry.57179276");
+          var selectedAmount = checkedRadio("entry.57179276");
+          directAmountBox.hidden = !(showAmount && selectedAmount && selectedAmount.value === "직접 입력");
           applySubmit.textContent = SUBMIT_LABELS[type] || "접수하기";
           applyError.textContent = "";
         }
@@ -921,15 +968,34 @@
         applyForm.querySelectorAll('input[name="entry.725663147"]').forEach(function (radio) {
           radio.addEventListener("change", updateApplyFields);
         });
+        document.getElementById("apply-consent").addEventListener("change", function () {
+          if (this.checked) applyError.textContent = "";
+        });
 
-        /* 후원 금액을 고르면 아래 송금 금액칸에도 같은 금액을 넣어 드립니다. */
+        /* 후원 금액을 고르면 아래 송금 금액칸에도 같은 금액을 넣어 드립니다.
+           '직접 입력'을 고르면 바로 아래 보낼 금액 입력칸이 열리고 포커스가 갑니다. */
+        function syncPayAmount(value) {
+          var payAmount = document.getElementById("payAmount");
+          if (!payAmount) return;
+          payAmount.value = value || "";
+          payAmount.dispatchEvent(new Event("input", { bubbles: true }));
+        }
         applyForm.querySelectorAll('input[name="entry.57179276"]').forEach(function (radio) {
           radio.addEventListener("change", function () {
-            var payAmount = document.getElementById("payAmount");
-            if (!payAmount) return;
-            payAmount.value = radio.getAttribute("data-amount") || "";
-            payAmount.dispatchEvent(new Event("input", { bubbles: true }));
+            if (radio.value === "직접 입력") {
+              directAmountBox.hidden = false;
+              syncPayAmount(directAmountInput.value.replace(/[^0-9]/g, ""));
+              directAmountInput.focus();
+              return;
+            }
+            directAmountBox.hidden = true;
+            syncPayAmount(radio.getAttribute("data-amount") || "");
           });
+        });
+        directAmountInput.addEventListener("input", function () {
+          var digits = directAmountInput.value.replace(/[^0-9]/g, "");
+          directAmountInput.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
+          syncPayAmount(digits);
         });
 
         /* 참석 신청하기·후원·찬조하기 버튼: 구분을 골라 둔 입력창으로 이동합니다. */
@@ -976,6 +1042,22 @@
             fail("후원·찬조 금액을 선택해 주세요.", amountField.querySelector("input"));
             return;
           }
+          var directDigits = directAmountInput.value.replace(/[^0-9]/g, "");
+          if (amount && amount.value === "직접 입력" && !directDigits) {
+            fail("보낼 금액을 직접 입력해 주세요.", directAmountInput);
+            return;
+          }
+          var consent = document.getElementById("apply-consent");
+          if (!consent || !consent.checked) {
+            fail("개인정보 수집·이용에 동의해 주세요.", consent);
+            return;
+          }
+
+          var message = document.getElementById("apply-message").value.trim();
+          if (amount && amount.value === "직접 입력" && directDigits) {
+            var directLabel = "[직접 입력 금액: " + Number(directDigits).toLocaleString("ko-KR") + "원]";
+            message = message ? message + " " + directLabel : directLabel;
+          }
 
           var params = new URLSearchParams();
           params.set("entry.725663147", type);
@@ -984,7 +1066,8 @@
           params.set("entry.1235976651", phone.value.trim());
           params.set("entry.151253600", companion ? companion.value : "");
           params.set("entry.57179276", amount ? amount.value : "");
-          params.set("entry.1934087320", document.getElementById("apply-message").value.trim());
+          params.set("entry.1934087320", message);
+          params.set("entry.1078235948", "동의합니다");
 
           applyError.textContent = "";
           applySubmit.disabled = true;
@@ -994,7 +1077,11 @@
             .then(function () {
               var summary = name.value.trim() + "(" + grade.value.trim() + ")님, " +
                 type + " 접수가 완료되었습니다.";
-              if (amount) summary += " 후원·찬조 금액은 " + amount.value + "입니다.";
+              if (amount && amount.value === "직접 입력" && directDigits) {
+                summary += " 후원·찬조 금액은 " + Number(directDigits).toLocaleString("ko-KR") + "원입니다.";
+              } else if (amount) {
+                summary += " 후원·찬조 금액은 " + amount.value + "입니다.";
+              }
               document.getElementById("success-summary").textContent = summary;
               var isDonation = type === "후원·찬조" || type === "참석+후원·찬조";
               document.getElementById("success-donate-note").hidden = !isDonation;
