@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content="상지대학교 제156학군단 총동문회 9·10대 회장 이취임식 안내" />
+  <!-- ===== 카카오톡·SNS 미리보기 ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="상지대학교 제156학군단 총동문회">
+  <meta property="og:url" content="https://sangji156.github.io/icwiimsig/">
+  <meta property="og:title" content="156상지대ROTC총동문회 9대·10대 회장 이·취임식">
+  <meta property="og:description" content="2027년 2월 13일(토) 오후 4시 · 상지대학교 본관 5층 강당 · 참석 신청과 후원 안내">
+  <meta property="og:image" content="https://sangji156.github.io/icwiimsig/og-people.png?v=4">
+  <meta property="og:image:secure_url" content="https://sangji156.github.io/icwiimsig/og-people.png?v=4">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="제156상지대학군단 9·10대 총동문회 회장 이·취임식">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sangji156.github.io/icwiimsig/og-people.png?v=4">
+  <link rel="image_src" href="https://sangji156.github.io/icwiimsig/og-people.png?v=4">
+  <!-- ===== /카카오톡·SNS 미리보기 ===== -->
   <link rel="icon" href="data:," />
   <title>총동문회 회장 이취임식 안내</title>
   <style>
@@ -666,12 +683,36 @@
     }
     .share-btn:active { transform: translateY(1px); }
     .share-btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+    .share-copy-btn {
+      display: block; width: 100%; max-width: 21.25rem; min-height: 3.75rem;
+      margin: .75rem auto 0; border: 2px solid var(--mint); border-radius: 999px;
+      background: #fff; color: var(--ink-deep); padding: 1rem .75rem;
+      font-size: clamp(16px, 5vw, 18px); line-height: 1.25; font-weight: 900;
+      box-shadow: 0 10px 24px rgba(10,0,40,.35);
+    }
+    .share-copy-btn:active { transform: translateY(1px); }
+    .share-copy-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    /* 복사·공유 결과는 카드 안에 크게 남겨 두어, 화면 아래 안내를 놓치셔도
+       바로 확인하실 수 있게 합니다. */
+    .share-status {
+      max-width: 28rem; min-height: 1.5rem; margin: 1.125rem auto 0;
+      font-size: clamp(15px, 4.5vw, 17px); line-height: 1.6; font-weight: 900;
+      text-align: center; word-break: break-all; user-select: text;
+    }
+    .share-status.on {
+      border-radius: 1.25rem; background: var(--mint-soft); color: var(--on-mint);
+      padding: .875rem 1rem;
+    }
+    .share-status.notice {
+      border-radius: 1.25rem; background: #fff; color: var(--ink-deep);
+      padding: .875rem 1rem;
+    }
     .share-toast {
       position: fixed; left: 50%;
-      bottom: calc(1.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      transform: translateX(-50%); max-width: min(90vw, 28rem); width: max-content;
-      background: #111; color: #fff; padding: .625rem 1rem; border-radius: 999px;
-      font-size: .875rem; line-height: 1.45; font-weight: 700; text-align: center;
+      bottom: calc(5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      transform: translateX(-50%); max-width: min(92vw, 28rem); width: max-content;
+      background: #111; color: #fff; padding: .875rem 1.25rem; border-radius: 1.25rem;
+      font-size: 1rem; line-height: 1.5; font-weight: 800; text-align: center;
       opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9999;
     }
     .share-toast.on { opacity: 1; }
@@ -764,23 +805,6 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
-<!-- ===== 카카오톡·SNS 미리보기 ===== -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="상지대학교 제156학군단 총동문회">
-<meta property="og:url" content="https://sangji156.github.io/icwiimsig/">
-<meta property="og:title" content="156상지대ROTC총동문회 9대·10대 회장 이·취임식">
-<meta property="og:description" content="2027년 2월 13일(토) 오후 4시 · 상지대학교 본관 5층 강당 · 참석 신청과 후원 안내">
-<meta property="og:image" content="https://sangji156.github.io/icwiimsig/og-people.png?v=4">
-<meta property="og:image:secure_url" content="https://sangji156.github.io/icwiimsig/og-people.png?v=4">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="제156상지대학군단 9·10대 총동문회 회장 이·취임식">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sangji156.github.io/icwiimsig/og-people.png?v=4">
-<link rel="image_src" href="https://sangji156.github.io/icwiimsig/og-people.png?v=4">
-<!-- ===== /카카오톡·SNS 미리보기 ===== -->
 </head>
 <body>
   <header class="logo-bar">
@@ -1110,12 +1134,14 @@
     <section class="content-section" id="share" aria-labelledby="share-title">
       <div class="section-title"><h2 id="share-title">동문·동기에게 공유하기</h2></div>
       <div class="share-card" id="shareSec"
-           data-url="https://sangji156.github.io/icwiimsig/"
+           data-url="https://sangji156.github.io/icwiimsig/?v=5"
            data-title="9·10대 총동문회 회장 이·취임식 안내"
            data-desc="2027년 2월 13일(토) 오후 4시 · 상지대학교 본관 5층 강당">
-        <p class="share-text">이·취임식 소식을 함께 나눠 주세요.<br />카카오톡 대화방을 고르면 바로 보낼 수 있어요.</p>
+        <p class="share-text">이·취임식 소식을 함께 나눠 주세요.<br />휴대폰에서는 공유창이 열려 카카오톡을 고르실 수 있고,<br />공유창이 없는 PC에서는 링크가 복사됩니다.</p>
         <button type="button" class="share-btn" id="shareBtn">카카오톡 공유하기</button>
-        <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+        <button type="button" class="share-copy-btn" id="copyLinkBtn">링크 복사하기</button>
+        <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+        <div class="share-toast" id="shareToast" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -1884,32 +1910,90 @@
         var shareTitle = shareSec.getAttribute("data-title");
         var shareDesc = shareSec.getAttribute("data-desc");
         var shareToast = document.getElementById("shareToast");
+        var shareStatus = document.getElementById("shareStatus");
         var shareToastTimer = null;
 
-        function showShareToast(message) {
+        /* 결과 안내는 카드 안(shareStatus)에 크게 남기고, 화면 아래에도
+           함께 띄워 어느 쪽을 보셔도 분명히 확인하실 수 있게 합니다. */
+        function showShareMessage(message, copied) {
+          shareStatus.textContent = message;
+          shareStatus.className = "share-status " + (copied ? "on" : "notice");
           shareToast.textContent = message;
           shareToast.classList.add("on");
           window.clearTimeout(shareToastTimer);
-          shareToastTimer = window.setTimeout(function () { shareToast.classList.remove("on"); }, 3200);
+          shareToastTimer = window.setTimeout(function () { shareToast.classList.remove("on"); }, 5000);
         }
+
+        /* 복사가 실제로 됐을 때만 "복사됐어요"라고 알려 드립니다.
+           클립보드 복사가 막히면 예전 방식(execCommand)으로 다시 시도하고,
+           그래도 안 되면 주소를 그대로 보여 드려 직접 복사하실 수 있게 합니다. */
+        function copyShareText(text, successMessage) {
+          function fallbackCopy() {
+            var ok = false;
+            try {
+              var textarea = document.createElement("textarea");
+              textarea.value = text;
+              textarea.setAttribute("readonly", "");
+              textarea.style.position = "fixed";
+              textarea.style.top = "0";
+              textarea.style.opacity = "0";
+              document.body.appendChild(textarea);
+              textarea.focus();
+              textarea.select();
+              textarea.setSelectionRange(0, text.length);
+              ok = document.execCommand("copy");
+              document.body.removeChild(textarea);
+            } catch (error) { ok = false; }
+            if (ok) {
+              showShareMessage(successMessage, true);
+            } else {
+              showShareMessage("복사가 안 됐어요. 이 주소를 길게 눌러 복사해 주세요: " + shareUrl, false);
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showShareMessage(successMessage, true);
+            }, fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        }
+
         function copyShareMessage() {
-          showShareToast(copyTextNow(shareTitle + "\n" + shareDesc + "\n" + shareUrl)
-            ? "안내 문구와 링크를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요."
-            : "링크 " + shareUrl + " 를 직접 복사해 주세요.");
+          copyShareText(
+            shareTitle + "\n" + shareDesc + "\n" + shareUrl,
+            "링크가 복사됐어요. 카카오톡 대화방에 붙여넣어 주세요."
+          );
         }
 
         document.getElementById("shareBtn").addEventListener("click", function () {
           /* 휴대폰 공유창을 열어 카카오톡 대화방을 고를 수 있게 합니다.
-             공유창을 열 수 없는 환경에서는 안내 문구와 링크를 복사해 드립니다. */
+             공유창이 없는 PC 등에서는 안내 문구와 링크를 복사해 드리고,
+             복사됐다는 안내를 카드 안에 분명히 보여 드립니다. */
           var shareData = { title: shareTitle, text: shareTitle + "\n" + shareDesc, url: shareUrl };
-          if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
-            navigator.share(shareData).catch(function (error) {
-              /* 사용자가 공유창을 닫은 경우는 그대로 둡니다. */
-              if (!error || error.name !== "AbortError") copyShareMessage();
-            });
-            return;
+          var canShare = false;
+          try {
+            canShare = !!navigator.share && (!navigator.canShare || navigator.canShare(shareData));
+          } catch (error) { canShare = false; }
+          if (canShare) {
+            try {
+              navigator.share(shareData).catch(function (error) {
+                if (error && error.name === "AbortError") {
+                  showShareMessage("공유창을 닫으셨어요. 다시 누르시거나 아래 ‘링크 복사하기’를 이용해 주세요.", false);
+                } else {
+                  copyShareMessage();
+                }
+              });
+              return;
+            } catch (error) {
+              /* 공유창을 열지 못하면 아래 복사로 이어집니다. */
+            }
           }
           copyShareMessage();
+        });
+
+        document.getElementById("copyLinkBtn").addEventListener("click", function () {
+          copyShareText(shareUrl, "링크가 복사됐어요. 카카오톡 대화방에 붙여넣어 주세요.");
         });
       }
     })();
