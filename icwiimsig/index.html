@@ -163,7 +163,7 @@
     .pill-action.mint { background: var(--mint); color: var(--on-mint); }
     .hero-wave { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 4rem; pointer-events: none; }
 
-    main { padding: 0 1rem 9rem; }
+    main { padding: 0 1rem 2.5rem; }
     section { scroll-margin-top: 1.5rem; }
     .content-section { padding-top: 3.5rem; }
     .content-section:first-child { padding-top: 3rem; }
@@ -347,7 +347,7 @@
     }
     .paybox-toast {
       position: fixed; left: 50%;
-      bottom: calc(6rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      bottom: calc(1.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       transform: translateX(-50%); max-width: min(90vw, 28rem); width: max-content;
       background: #111; color: #fff; padding: .625rem 1rem; border-radius: 999px;
       font-size: .875rem; line-height: 1.45; font-weight: 700; text-align: center;
@@ -375,7 +375,7 @@
     .share-btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
     .share-toast {
       position: fixed; left: 50%;
-      bottom: calc(6rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      bottom: calc(1.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       transform: translateX(-50%); max-width: min(90vw, 28rem); width: max-content;
       background: #111; color: #fff; padding: .625rem 1rem; border-radius: 999px;
       font-size: .875rem; line-height: 1.45; font-weight: 700; text-align: center;
@@ -396,25 +396,6 @@
       margin-top: .25rem; padding-inline: .5rem; color: var(--lavender-text);
       font-size: clamp(12px, 3.9vw, 16px); line-height: 1.35; font-weight: 600;
     }
-
-    .sticky-bar {
-      position: fixed; z-index: 10; inset-inline: 0; bottom: 0;
-      border-top: 1px solid rgba(255,255,255,.15);
-      background: rgba(42,6,102,.95); backdrop-filter: blur(12px);
-      padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-    }
-    .sticky-inner {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .75rem; padding: .75rem 1rem;
-    }
-    .sticky-inner a {
-      display: flex; align-items: center; justify-content: center;
-      min-width: 0; min-height: 3.25rem; border-radius: 999px;
-      padding: .875rem .375rem; text-align: center;
-      font-size: clamp(14px, 4.5vw, 18px); line-height: 1.25; font-weight: 900;
-    }
-    .sticky-inner .white { background: #fff; color: var(--ink-deep); }
-    .sticky-inner .mint { background: var(--mint); color: var(--on-mint); }
 
     @media (min-width: 400px) {
       .logo-bar-inner { gap: .75rem; padding-inline: 1rem; }
@@ -441,7 +422,6 @@
       .detail-row { grid-template-columns: 8.125rem minmax(0, 1fr); padding-inline: 1.5rem; }
       .form-card { padding-inline: 2rem; }
       .paybox-btns, .paybox-presets { gap: .75rem; }
-      .sticky-inner { padding-inline: 1.25rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -616,7 +596,6 @@
       </div>
       <div class="card form-card">
         <p class="form-guide">후원·찬조 신청은 위 입력창에서 바로 하실 수 있습니다.<br />신청하신 뒤 아래 계좌로 보내 주세요.</p>
-        <a class="submit-button mint" href="#apply" data-apply-type="후원·찬조">후원·찬조 신청 입력하기</a>
         <div class="payment-box">
               <div class="account-card">
                 <p class="account-bank">카카오뱅크</p>
@@ -681,13 +660,6 @@
       <p class="footer-signature">사무총장 남궁연(30기) 드림</p>
     </footer>
   </main>
-
-  <nav class="sticky-bar" aria-label="빠른 이동">
-    <div class="wrap sticky-inner">
-      <a class="white" href="#apply" data-apply-type="참석 신청">참석 신청하기</a>
-      <a class="mint" href="#apply" data-apply-type="후원·찬조">후원 · 찬조하기</a>
-    </div>
-  </nav>
 
   <script>
     (function () {
