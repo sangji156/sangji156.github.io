@@ -558,6 +558,25 @@
       .fee-stat .status-stat-sub { padding-inline: .5rem; font-size: 12.5px; }
     }
 
+    /* 기수별·개인별 상세 현황은 별도 창(status.html)으로 연결합니다. */
+    .content-section.status-link-section { padding-top: 2.75rem; }
+    #share { padding-top: 2.75rem; }
+    .status-link-btn {
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      width: 100%; max-width: 36rem; min-height: 3.75rem; margin-inline: auto;
+      border: 2px solid var(--mint); border-radius: 999px;
+      background: var(--mint); color: var(--on-mint);
+      padding: 1rem .75rem; text-align: center;
+      font-size: clamp(16px, 5vw, 19px); line-height: 1.25; font-weight: 900;
+      box-shadow: 0 12px 26px rgba(10,0,40,.35);
+    }
+    .status-link-btn:active { transform: translateY(1px); }
+    .status-link-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .status-link-note {
+      margin-top: .75rem; color: var(--lavender-text); text-align: center;
+      font-size: clamp(13px, 4vw, 14.5px); line-height: 1.6; font-weight: 600;
+    }
+
     .share-card {
       border-radius: var(--radius); background: var(--purple-mid); color: #fff;
       padding: 2.5rem 1.25rem; text-align: center; box-shadow: var(--shadow);
@@ -929,6 +948,11 @@
               </div>
         </div>
       </div>
+    </section>
+
+    <section class="content-section status-link-section" aria-label="기수별·개인별 현황">
+      <a class="status-link-btn" href="status.html">기수별·개인별 현황 보기 <span aria-hidden="true">→</span></a>
+      <p class="status-link-note">기수마다 누가 참여하셨는지 별도 창에서 한눈에 보실 수 있습니다.</p>
     </section>
 
     <section class="content-section" id="share" aria-labelledby="share-title">
