@@ -147,16 +147,17 @@ var opts=[...document.querySelectorAll('.opts')];
 for(var i=0;i<opts.length;i++){if(!opts[i].dataset.value){opts[i].closest('.item').classList.add('err');msg.textContent=(i+1)+'번 항목을 체크해 주세요.';opts[i].scrollIntoView({behavior:'smooth',block:'center'});return;}
 if(opts[i].dataset.value==='예방 조치'){var a=opts[i].closest('.item').querySelector('.action input');if(!a.value.trim()){a.style.borderColor='#c81e12';msg.textContent=(i+1)+'번 예방 조치 내용을 적어 주세요.';a.focus();a.scrollIntoView({behavior:'smooth',block:'center'});return;}}}
 var fd=new FormData();var E={factory:1688197782,dept:1648598079,title:71760621,name:1114031988,kind:1154110490,action:439003946,note:1220084922};
-fd.append('entry.'+E.factory,factory.value.trim());fd.append('entry.'+E.dept,dept.value.trim());
-fd.append('entry.'+E.title,title.value.trim());fd.append('entry.'+E.name,document.getElementById('name').value.trim());
+var F=document.getElementById('factory'),D=document.getElementById('dept'),T=document.getElementById('title'),N=document.getElementById('name'),NT=document.getElementById('note');
+fd.append('entry.'+E.factory,F.value.trim());fd.append('entry.'+E.dept,D.value.trim());
+fd.append('entry.'+E.title,T.value.trim());fd.append('entry.'+E.name,N.value.trim());
 fd.append('entry.'+E.kind,kind);var actions=[];
 opts.forEach((o,i)=>{fd.append('entry.'+o.dataset.entry,o.dataset.value);
 if(o.dataset.value==='예방 조치')actions.push((i+1)+'번: '+o.closest('.item').querySelector('.action input').value.trim());});
-fd.append('entry.'+E.action,actions.join('\n'));fd.append('entry.'+E.note,note.value.trim());
+fd.append('entry.'+E.action,actions.join('\n'));fd.append('entry.'+E.note,NT.value.trim());
 msg.textContent='제출 중입니다…';
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSdyRwav7rAJhUaYys4j4ehr7Qn4V8yFMaWJGrazEa0-JZnOjA/formResponse',{method:'POST',mode:'no-cors',body:fd})
 .then(()=>{document.getElementById('f').style.display='none';success.style.display='block';
-successText.textContent=factory.value+' · '+title.value+' '+document.getElementById('name').value+' · '+kind+' 보고가 접수됐습니다. 종합 현황에는 자동 종합 후 반영됩니다.';
+successText.textContent=F.value+' · '+T.value+' '+N.value+' · '+kind+' 보고가 접수됐습니다. 종합 현황에는 자동 종합 후 반영됩니다.';
 window.scrollTo(0,0);}).catch(()=>msg.textContent='제출이 안 됐습니다. 다시 눌러 주세요.');});
 refresh();
 fetch('status.json?t='+Date.now()).then(r=>r.json()).then(d=>{var it=d.items||[];var warn=it.filter(x=>(x.items||[]).includes('예방 조치')).length;var wait=it.filter(x=>x.confirm!=='확인 완료').length;

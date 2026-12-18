@@ -79,6 +79,7 @@ input:focus,textarea:focus{outline:3px solid rgba(75,28,201,.25);border-color:#4
 <div class="sum warn"><b id="sWarn">0<small>건</small></b><small>예방 조치 보고</small></div>
 <div class="sum waitc"><b id="sWait">0<small>건</small></b><small>확인 대기</small></div>
 <div class="sum done"><b id="sDone">0<small>건</small></b><small>확인 완료</small></div></div>
+<section class="card"><h2>분야별 예방 조치 현황</h2><div id="groups"></div></section>
 <section class="card"><h2>공장별 현황</h2><div id="factories"><p class="hint">아직 제출된 점검 보고가 없습니다.</p></div></section>
 <div class="filters" id="filters"><button class="on" data-f="all">전체</button><button data-f="warn">예방 조치</button><button data-f="wait">확인 대기</button><button data-f="done">확인 완료</button></div>
 <div class="search"><input id="q" placeholder="공장·부서·이름으로 찾기"></div>
@@ -94,6 +95,9 @@ sAll.innerHTML=it.length+'<small>건</small>';sWarn.innerHTML=it.filter(isWarn).
 sWait.innerHTML=it.filter(r=>r.confirm!=='확인 완료').length+'<small>건</small>';
 sDone.innerHTML=it.filter(r=>r.confirm==='확인 완료').length+'<small>건</small>';
 updated.textContent=d.updated?('마지막 종합: '+d.updated+' · 10분마다 자동 종합됩니다.'):'보고가 들어오면 10분마다 자동 종합됩니다.';
+var G=[['동파·배관',0,5,'#dbeafe','#1d4ed8'],['휴일 순찰',5,8,'#e9e1ff','#4b1cc9'],['화재 예방',8,14,'#ffe4d6','#c2410c'],['안전수칙·보고',14,17,'#d3f6e8','#067a52']];
+groups.innerHTML=G.map(g=>{var c=0;it.forEach(r=>{for(var i=g[1];i<g[2];i++)if((r.items||[])[i]==='예방 조치')c++;});
+return '<div class="frow"><span class="tag" style="background:'+g[3]+';color:'+g[4]+'">'+g[0]+'</span>'+(c?'<span class="tag hot">예방 조치 '+c+'건</span>':'<span class="tag done">예방 조치 없음</span>')+'</div>';}).join('');
 var by={};it.forEach(r=>{var f=r.factory||'공장 미기재';by[f]=by[f]||{n:0,w:0,wait:0,last:''};by[f].n++;if(isWarn(r))by[f].w++;if(r.confirm!=='확인 완료')by[f].wait++;if(r.time>by[f].last)by[f].last=r.time;});
 factories.innerHTML=Object.keys(by).length?Object.keys(by).sort().map(f=>'<div class="frow"><b>'+esc(f)+'</b><span class="tag">보고 '+by[f].n+'건</span>'+(by[f].w?'<span class="tag hot">예방 조치 '+by[f].w+'</span>':'')+(by[f].wait?'<span class="tag hot">확인 대기 '+by[f].wait+'</span>':'')+'<span class="meta" style="margin-left:auto">최근 '+esc(by[f].last)+'</span></div>').join(''):'<p class="hint">아직 제출된 점검 보고가 없습니다.</p>';
 renderReports();}
