@@ -520,9 +520,13 @@
       margin-top: .875rem; color: var(--muted); text-align: center;
       font-size: clamp(12.5px, 3.8vw, 13.5px); line-height: 1.6; font-weight: 500;
     }
+    .status-stat.wide { grid-column: span 2; }
     @media (min-width: 640px) {
       .status-card { padding-inline: 2rem; }
-      .status-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .status-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .status-stat.wide { grid-column: span 1; }
+      .status-stat { padding-inline: .375rem; }
+      .status-stat-value { font-size: clamp(24px, 4.6vw, 34px); }
     }
     @media (prefers-reduced-motion: reduce) {
       .class-bar-fill { transition: none; }
@@ -680,6 +684,11 @@
             <p class="status-stat-value"><span id="stat-classes">0</span><span class="unit">개 기수</span></p>
             <p class="status-stat-sub">함께하는 동문들</p>
           </div>
+          <div class="status-stat mint-stat wide">
+            <p class="status-stat-label">기수 회비 합계</p>
+            <p class="status-stat-value" id="stat-class-fee-sum">0원</p>
+            <p class="status-stat-sub" id="stat-class-fee-sub">기수 회비 0건</p>
+          </div>
         </div>
 
         <div class="status-empty" id="status-empty" hidden>
@@ -786,15 +795,15 @@
               <label class="choice"><input type="radio" name="entry.57179276" value="30만원" data-amount="300000" /><span>30만원</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="50만원" data-amount="500000" /><span>50만원</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="100만원" data-amount="1000000" /><span>100만원</span></label>
-              <label class="choice"><input type="radio" name="entry.57179276" value="기타" /><span>기타</span></label>
+              <label class="choice"><input type="radio" name="entry.57179276" value="기수 회비" /><span>기수 회비</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="물품 찬조" /><span>물품 찬조</span></label>
               <label class="choice"><input type="radio" name="entry.57179276" value="직접 입력" /><span>직접 입력</span></label>
             </div>
             <div class="direct-amount" id="direct-amount" hidden>
-              <label class="field-label" for="direct-amount-input">보낼 금액 <span class="req">*</span></label>
+              <label class="field-label" for="direct-amount-input"><span id="direct-amount-label">보낼 금액</span> <span class="req">*</span></label>
               <input class="text-input" id="direct-amount-input" type="text" inputmode="numeric"
                      placeholder="예: 150,000" autocomplete="off" />
-              <p class="direct-amount-note">원하시는 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다.</p>
+              <p class="direct-amount-note" id="direct-amount-note">원하시는 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다.</p>
             </div>
           </fieldset>
 
@@ -949,6 +958,8 @@
         var amountField = document.getElementById("amount-field");
         var directAmountBox = document.getElementById("direct-amount");
         var directAmountInput = document.getElementById("direct-amount-input");
+        var directAmountLabel = document.getElementById("direct-amount-label");
+        var directAmountNote = document.getElementById("direct-amount-note");
         var applyError = document.getElementById("apply-error");
         var applySubmit = document.getElementById("apply-submit");
         var applySuccess = document.getElementById("apply-success");
@@ -971,6 +982,17 @@
             radio.checked = false;
           });
         }
+        /* '직접 입력'과 '기수 회비'는 금액을 직접 적는 칸이 열립니다. */
+        function needsDirectAmount(value) {
+          return value === "직접 입력" || value === "기수 회비";
+        }
+        function updateDirectAmountLabel(value) {
+          var isClassFee = value === "기수 회비";
+          directAmountLabel.textContent = isClassFee ? "기수 회비 금액" : "보낼 금액";
+          directAmountNote.textContent = isClassFee
+            ? "기수 회비 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다."
+            : "원하시는 금액을 적어 주세요. 아래 송금 안내에도 같은 금액이 들어갑니다.";
+        }
         function updateApplyFields() {
           var type = applyType();
           var showCompanion = type === "참석 신청" || type === "참석+후원·찬조";
@@ -983,7 +1005,8 @@
           }
           if (!showAmount) clearGroup("entry.57179276");
           var selectedAmount = checkedRadio("entry.57179276");
-          directAmountBox.hidden = !(showAmount && selectedAmount && selectedAmount.value === "직접 입력");
+          directAmountBox.hidden = !(showAmount && selectedAmount && needsDirectAmount(selectedAmount.value));
+          if (selectedAmount) updateDirectAmountLabel(selectedAmount.value);
           applySubmit.textContent = SUBMIT_LABELS[type] || "접수하기";
           applyError.textContent = "";
         }
@@ -996,7 +1019,7 @@
         });
 
         /* 후원 금액을 고르면 아래 송금 금액칸에도 같은 금액을 넣어 드립니다.
-           '직접 입력'을 고르면 바로 아래 보낼 금액 입력칸이 열리고 포커스가 갑니다. */
+           '직접 입력'·'기수 회비'를 고르면 바로 아래 금액 입력칸이 열리고 포커스가 갑니다. */
         function syncPayAmount(value) {
           var payAmount = document.getElementById("payAmount");
           if (!payAmount) return;
@@ -1005,8 +1028,9 @@
         }
         applyForm.querySelectorAll('input[name="entry.57179276"]').forEach(function (radio) {
           radio.addEventListener("change", function () {
-            if (radio.value === "직접 입력") {
+            if (needsDirectAmount(radio.value)) {
               directAmountBox.hidden = false;
+              updateDirectAmountLabel(radio.value);
               syncPayAmount(directAmountInput.value.replace(/[^0-9]/g, ""));
               directAmountInput.focus();
               return;
@@ -1066,8 +1090,10 @@
             return;
           }
           var directDigits = directAmountInput.value.replace(/[^0-9]/g, "");
-          if (amount && amount.value === "직접 입력" && !directDigits) {
-            fail("보낼 금액을 직접 입력해 주세요.", directAmountInput);
+          if (amount && needsDirectAmount(amount.value) && !directDigits) {
+            fail(amount.value === "기수 회비"
+              ? "기수 회비 금액을 입력해 주세요."
+              : "보낼 금액을 직접 입력해 주세요.", directAmountInput);
             return;
           }
           var consent = document.getElementById("apply-consent");
@@ -1077,8 +1103,11 @@
           }
 
           var message = document.getElementById("apply-message").value.trim();
-          if (amount && amount.value === "직접 입력" && directDigits) {
-            var directLabel = "[직접 입력 금액: " + Number(directDigits).toLocaleString("ko-KR") + "원]";
+          if (amount && needsDirectAmount(amount.value) && directDigits) {
+            /* 금액 항목에는 '기수 회비'·'직접 입력'으로 보내고,
+               실제 금액은 남기실 말씀에 붙여 구글 폼·현황에 함께 남깁니다. */
+            var directLabel = "[" + amount.value + " 금액: " +
+              Number(directDigits).toLocaleString("ko-KR") + "원]";
             message = message ? message + " " + directLabel : directLabel;
           }
 
@@ -1102,6 +1131,10 @@
                 type + " 접수가 완료되었습니다.";
               if (amount && amount.value === "직접 입력" && directDigits) {
                 summary += " 후원·찬조 금액은 " + Number(directDigits).toLocaleString("ko-KR") + "원입니다.";
+              } else if (amount && amount.value === "기수 회비") {
+                summary += " 기수 회비 " +
+                  (directDigits ? Number(directDigits).toLocaleString("ko-KR") + "원으로 " : "") +
+                  "접수되었습니다.";
               } else if (amount) {
                 summary += " 후원·찬조 금액은 " + amount.value + "입니다.";
               }
@@ -1271,23 +1304,52 @@
 
         function text(value) { return value == null ? "" : String(value).trim(); }
         function isAttend(item) { return text(item.type).indexOf("참석") !== -1; }
-        function isDonate(item) { return text(item.type).indexOf("후원") !== -1; }
+        /* '기수 회비'(예전 '기타'로 접수된 건 포함)도 참여로 봅니다.
+           구분에 '후원'이 없어도 기수별 목록과 참여 기수 수에 반영됩니다. */
+        function isClassFee(item) {
+          var amount = text(item.amount);
+          return amount.indexOf("기수 회비") !== -1 ||
+            amount.indexOf("기수회비") !== -1 || amount === "기타";
+        }
+        /* 기수 회비는 후원·찬조와 따로 셉니다. 합계도 따로 보여 드립니다. */
+        function isDonate(item) {
+          if (isClassFee(item)) return false;
+          return text(item.type).indexOf("후원") !== -1 ||
+            text(item.amount) === "물품 찬조";
+        }
         function guestCount(item) {
           var match = text(item.guests).match(/\d+/);
           return match ? parseInt(match[0], 10) : 0;
         }
-        function amountValue(item) {
-          var raw = text(item.amount);
+        function parseWon(raw) {
+          raw = text(raw);
           if (!raw) return 0;
           var man = raw.match(/([\d,.]+)\s*만/);
           if (man) return Math.round(parseFloat(man[1].replace(/,/g, "")) * 10000);
           var digits = raw.replace(/[^0-9]/g, "");
           return digits ? parseInt(digits, 10) : 0;
         }
+        function amountValue(item) {
+          var value = parseWon(item.amount);
+          if (value) return value;
+          /* '직접 입력' 금액은 남기실 말씀에 붙어 옵니다. */
+          var direct = text(item.message).match(/\[직접 입력 금액:\s*([^\]]+)\]/);
+          return direct ? parseWon(direct[1]) : 0;
+        }
+        function classFeeValue(item) {
+          if (!isClassFee(item)) return 0;
+          var value = parseWon(item.amount);
+          if (value) return value;
+          /* 기수 회비 금액은 남기실 말씀에 붙어 옵니다. */
+          var fee = text(item.message).match(/\[기수 회비 금액:\s*([^\]]+)\]/);
+          return fee ? parseWon(fee[1]) : 0;
+        }
         function amountLabel(item) {
-          var raw = text(item.amount);
-          if (raw) return raw;
-          return "";
+          if (isClassFee(item)) {
+            var fee = classFeeValue(item);
+            return fee ? "기수 회비 " + formatWon(fee) : "기수 회비";
+          }
+          return text(item.amount);
         }
         function formatWon(value) {
           if (value >= 10000 && value % 10000 === 0) {
@@ -1298,6 +1360,7 @@
         /* 남기실 말씀에 연락처가 섞여 있어도 보이지 않게 가립니다. */
         function safeMessage(value) {
           return text(value)
+            .replace(/\[(?:직접 입력|기수 회비) 금액:[^\]]*\]/g, "")
             .replace(/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/g, "")
             .replace(/\d{2,3}[-\s.]\d{3,4}[-\s.]\d{4}/g, "")
             .replace(/\s{2,}/g, " ")
@@ -1323,10 +1386,15 @@
 
         function render(data) {
           var items = (data && Array.isArray(data.items) ? data.items : [])
-            .filter(function (item) { return item && text(item.name) && text(item.type) !== "불참"; });
+            .filter(function (item) {
+              /* 불참이어도 기수 회비·후원·찬조가 있으면 참여 현황에 넣습니다. */
+              return item && text(item.name) &&
+                (text(item.type) !== "불참" || isDonate(item) || isClassFee(item));
+            });
 
           var attendItems = items.filter(isAttend);
           var donateItems = items.filter(isDonate);
+          var classFeeItems = items.filter(isClassFee);
           var attendPeople = attendItems.reduce(function (sum, item) {
             return sum + 1 + guestCount(item);
           }, 0);
@@ -1336,24 +1404,28 @@
           var donateSum = donateItems.reduce(function (sum, item) {
             return sum + amountValue(item);
           }, 0);
+          var classFeeSum = classFeeItems.reduce(function (sum, item) {
+            return sum + classFeeValue(item);
+          }, 0);
 
           /* 기수별로 묶습니다. */
           var byClass = {};
           items.forEach(function (item) {
             var className = text(item["class"]) || "기수 미입력";
             if (!byClass[className]) {
-              byClass[className] = { name: className, people: 0, attend: 0, donateCount: 0, donateSum: 0, members: [] };
+              byClass[className] = { name: className, people: 0, attend: 0, donateCount: 0, donateSum: 0, classFeeCount: 0, classFeeSum: 0, members: [] };
             }
             var group = byClass[className];
             group.members.push(item);
             if (isAttend(item)) { group.attend += 1; group.people += 1 + guestCount(item); }
             if (isDonate(item)) { group.donateCount += 1; group.donateSum += amountValue(item); }
+            if (isClassFee(item)) { group.classFeeCount += 1; group.classFeeSum += classFeeValue(item); }
           });
           var groups = Object.keys(byClass).map(function (key) { return byClass[key]; });
           /* 참여가 많은 기수부터 보여 드려 동참을 북돋웁니다. */
           groups.sort(function (a, b) {
-            var scoreA = a.people + a.donateCount;
-            var scoreB = b.people + b.donateCount;
+            var scoreA = a.people + a.donateCount + a.classFeeCount;
+            var scoreB = b.people + b.donateCount + b.classFeeCount;
             if (scoreB !== scoreA) return scoreB - scoreA;
             return (parseInt(a.name, 10) || 999) - (parseInt(b.name, 10) || 999);
           });
@@ -1364,6 +1436,9 @@
           animateNumber(document.getElementById("stat-donate-count"), donateItems.length);
           document.getElementById("stat-donate-sum").textContent = formatWon(donateSum);
           animateNumber(document.getElementById("stat-classes"), groups.length);
+          document.getElementById("stat-class-fee-sum").textContent = formatWon(classFeeSum);
+          document.getElementById("stat-class-fee-sub").textContent =
+            "기수 회비 " + classFeeItems.length + "건";
 
           var updated = text(data && data.updated);
           updatedEl.textContent = updated
@@ -1377,7 +1452,7 @@
           /* 기수별 목록 */
           groupsEl.textContent = "";
           var maxScore = Math.max.apply(null, groups.map(function (group) {
-            return group.people + group.donateCount;
+            return group.people + group.donateCount + group.classFeeCount;
           }).concat([1]));
           groups.forEach(function (group, index) {
             var box = el("div", "class-group");
@@ -1391,10 +1466,15 @@
             var parts = [];
             if (group.people) parts.push("참석 " + group.people + "명");
             if (group.donateCount) parts.push("후원·찬조 " + group.donateCount + "건");
+            if (group.classFeeCount) parts.push("기수 회비 " + group.classFeeCount + "건");
             summary.appendChild(document.createTextNode(parts.join(" · ")));
             if (group.donateSum) {
               summary.appendChild(document.createElement("br"));
               summary.appendChild(el("strong", null, "후원 합계 " + formatWon(group.donateSum)));
+            }
+            if (group.classFeeSum) {
+              summary.appendChild(document.createElement("br"));
+              summary.appendChild(el("strong", null, "기수 회비 합계 " + formatWon(group.classFeeSum)));
             }
             head.appendChild(summary);
             box.appendChild(head);
@@ -1405,7 +1485,7 @@
             bar.appendChild(fill);
             box.appendChild(bar);
             window.requestAnimationFrame(function () {
-              fill.style.width = Math.round(((group.people + group.donateCount) / maxScore) * 100) + "%";
+              fill.style.width = Math.round(((group.people + group.donateCount + group.classFeeCount) / maxScore) * 100) + "%";
             });
 
             var names = el("ul", "class-names");
@@ -1414,7 +1494,8 @@
               li.appendChild(document.createTextNode(text(item.name)));
               var tags = [];
               if (isAttend(item)) tags.push(guestCount(item) ? "참석·동반 " + guestCount(item) + "명" : "참석");
-              if (isDonate(item)) tags.push(amountLabel(item) ? "후원 " + amountLabel(item) : "후원·찬조");
+              if (isClassFee(item)) tags.push(amountLabel(item));
+              else if (isDonate(item)) tags.push(amountLabel(item) ? "후원 " + amountLabel(item) : "후원·찬조");
               if (tags.length) {
                 li.appendChild(document.createTextNode(" "));
                 li.appendChild(el("span", "name-tag", tags.join(" · ")));
@@ -1429,17 +1510,17 @@
           recentEl.textContent = "";
           items.slice().reverse().slice(0, 10).forEach(function (item) {
             var li = el("li", "recent-item");
-            var donateOnly = isDonate(item) && !isAttend(item);
+            var donateOnly = (isDonate(item) || isClassFee(item)) && !isAttend(item);
             li.appendChild(el("span",
               "recent-badge " + (donateOnly ? "donate" : "attend"),
-              text(item.type) || "참여"));
+              isClassFee(item) && !isAttend(item) ? "기수 회비" : (text(item.type) || "참여")));
             var body = el("div", "recent-body");
             var main = el("p", "recent-main");
             main.appendChild(document.createTextNode(
               text(item.name) + (text(item["class"]) ? "(" + text(item["class"]) + ")" : "")));
             var details = [];
             if (isAttend(item) && guestCount(item)) details.push("동반 " + guestCount(item) + "명");
-            if (isDonate(item) && amountLabel(item)) details.push(amountLabel(item));
+            if ((isDonate(item) || isClassFee(item)) && amountLabel(item)) details.push(amountLabel(item));
             if (details.length) {
               main.appendChild(document.createTextNode(" "));
               main.appendChild(el("span", "recent-detail", details.join(" · ")));
