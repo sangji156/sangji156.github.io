@@ -1959,5 +1959,26 @@
       }
     })();
   </script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(function(){
+  var KEY='64157b53acad9c62c7e37d72cc456eec';
+  var URL_='https://sangji156.github.io/icwiimsig/';
+  try{ if(window.Kakao && !Kakao.isInitialized()) Kakao.init(KEY); }catch(e){}
+  var btn=document.getElementById('shareBtn');
+  if(!btn) return;
+  var nb=btn.cloneNode(true); btn.parentNode.replaceChild(nb,btn);
+  nb.addEventListener('click',function(){
+    if(window.Kakao && Kakao.isInitialized()){
+      Kakao.Share.sendScrap({ requestUrl: URL_ });
+    } else if(navigator.share){
+      navigator.share({title:'9·10대 총동문회 회장 이·취임식 안내',url:URL_}).catch(function(){});
+    } else if(navigator.clipboard){
+      navigator.clipboard.writeText(URL_);
+      alert('링크를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요.');
+    }
+  });
+})();
+</script>
 </body>
 </html>
