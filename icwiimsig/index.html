@@ -297,13 +297,7 @@
       box-shadow: 0 10px 24px rgba(10,0,40,.35);
     }
     .share-btn:active { transform: translateY(1px); }
-    .share-copy {
-      min-height: 2.75rem; margin-top: .625rem; border: 0; background: none;
-      color: #e4dcfa; padding: .5rem .75rem;
-      font-size: clamp(14px, 4.3vw, 15px); line-height: 1.35; font-weight: 700;
-      text-decoration: underline; text-underline-offset: .25rem;
-    }
-    .share-btn:focus-visible, .share-copy:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+    .share-btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
     .share-toast {
       position: fixed; left: 50%;
       bottom: calc(6rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -525,9 +519,8 @@
            data-url="https://sangji156.github.io/icwiimsig/"
            data-title="9·10대 총동문회 회장 이·취임식 안내"
            data-desc="2027년 2월 13일(토) 오후 4시 · 상지대학교 본관 5층 강당">
-        <p class="share-text">이·취임식 소식을 함께 나눠 주세요.<br />버튼을 누르고 카카오톡 대화방을 고르면<br />동문·동기에게 바로 보낼 수 있어요.</p>
-        <button type="button" class="share-btn" id="shareBtn">카카오톡 동문·동기에게 공유하기</button>
-        <button type="button" class="share-copy" id="shareCopy">링크만 복사하기</button>
+        <p class="share-text">이·취임식 소식을 함께 나눠 주세요.<br />카카오톡 대화방을 고르면 바로 보낼 수 있어요.</p>
+        <button type="button" class="share-btn" id="shareBtn">카카오톡 공유하기</button>
         <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
       </div>
     </section>
@@ -708,11 +701,6 @@
             return;
           }
           copyShareMessage();
-        });
-        document.getElementById("shareCopy").addEventListener("click", function () {
-          showShareToast(copyTextNow(shareUrl)
-            ? "링크를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요."
-            : "링크 " + shareUrl + " 를 직접 복사해 주세요.");
         });
       }
     })();
