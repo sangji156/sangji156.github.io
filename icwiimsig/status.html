@@ -25,6 +25,7 @@
   .t-fee{background:#fff1cf;color:#8a5a00}
   .t-class{background:#e9e2ff;color:#3b0a8c}
   .t-annual{background:#dbeafe;color:#1e40af}
+  .t-attend{background:#d9fff2;color:#065f46;border:2px solid #2ee6a6}
   section{border-radius:32px;padding:4px 14px 16px;margin-top:22px}
   section h2{margin-top:16px}
   .sec-class{background:#f1ebff}.sec-class th{background:#4b12c9}
@@ -32,7 +33,11 @@
   .sec-person{background:#fff0f7}.sec-person th{background:#db2777}.sec-person h2{color:#9d174d}.sec-person h2 .sum{color:#db2777}
   .sec-fee{background:#fff7e0}.sec-fee th{background:#d97706}.sec-fee h2{color:#92400e}.sec-fee h2 .sum{color:#d97706}
   .sec-annual{background:#eff6ff}.sec-annual th{background:#2563eb}.sec-annual h2{color:#1e40af}.sec-annual h2 .sum{color:#2563eb}
-  .sec-class .table-wrap,.sec-fund .table-wrap,.sec-person .table-wrap,.sec-fee .table-wrap,.sec-annual .table-wrap{background:#fff}
+  .sec-attend{background:#e6fff6;border:2px solid #2ee6a6}.sec-attend th{background:#0a8f6a}.sec-attend h2{color:#065f46}.sec-attend h2 .sum{color:#0a8f6a}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+  .pill{display:inline-block;border-radius:999px;padding:8px 14px;font-size:clamp(13px,3.6vw,15px);font-weight:800;white-space:nowrap}
+  .pill-mint{background:#0a8f6a;color:#fff}.pill-soft{background:#fff;color:#065f46;border:1px solid #2ee6a6}
+  .sec-class .table-wrap,.sec-fund .table-wrap,.sec-person .table-wrap,.sec-fee .table-wrap,.sec-annual .table-wrap,.sec-attend .table-wrap{background:#fff}
   p{margin:0;color:#5b5470}
   .table-wrap{width:100%;overflow-x:auto;border:1px solid #e8e2f5;border-radius:16px}
   table{width:100%;border-collapse:collapse;font-size:15px;min-width:0}
@@ -54,8 +59,19 @@
     <div class="total t-person"><div class="label">개인 후원</div><div class="value" id="total-person">-</div><div class="sub" id="total-person-sub"></div></div>
     <div class="total t-fee"><div class="label">2027년 기수회비</div><div class="value" id="total-fee">-</div><div class="sub" id="total-fee-sub"></div></div>
     <div class="total t-annual"><div class="label">2027년 연회비</div><div class="value" id="total-annual">-</div><div class="sub" id="total-annual-sub"></div></div>
+    <div class="total t-attend"><div class="label">참석 인원</div><div class="value" id="total-attend">-</div><div class="sub" id="total-attend-sub"></div></div>
     <div class="total t-class"><div class="label">참여 기수</div><div class="value" id="total-class">-</div><div class="sub" id="total-class-sub"></div></div>
   </div>
+
+  <section class="sec-attend"><h2>🟢 참석자 현황 <span class="sum" id="att-sum"></span></h2>
+  <div class="pills" id="att-pills"></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>기수</th><th>이름</th><th class="r">동반</th><th class="r">인원</th></tr></thead>
+    <tbody id="att"></tbody>
+  </table></div>
+  <h2 style="font-size:clamp(16px,4.4vw,20px)">기수별 참석 현황</h2>
+  <div class="pills" id="att-by-class"></div>
+  </section>
 
   <section class="sec-class"><h2>🟣 기수 후원</h2>
   <div class="table-wrap"><table>
@@ -139,6 +155,26 @@ fetch("status.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.
     .sort(function(a,b){return (parseInt(a,10)||999)-(parseInt(b,10)||999)})
     .map(function(k){return "<tr><td>"+esc(k)+'</td><td class="r">'+Object.keys(by[k].names).length+'명</td><td class="r">'+formatWon(by[k].s)+"</td></tr>"}).join("")
     || '<tr class="empty"><td colspan="3">아직 입력된 현황이 없습니다.</td></tr>';
+
+  var attendees=items.filter(function(i){return /참석/.test(text(i.type))});
+  function guestCount(i){var m=text(i.guests).match(/\d+/);return m?parseInt(m[0],10):0}
+  var attPeople=attendees.reduce(function(s,i){return s+1+guestCount(i)},0);
+  var attBy={};
+  attendees.forEach(function(i){var k=text(i.class)||"기수 미입력";attBy[k]=attBy[k]||{n:0,people:0};attBy[k].n+=1;attBy[k].people+=1+guestCount(i)});
+  document.getElementById("att").innerHTML=attendees.slice().sort(function(a,b){return (parseInt(a.class,10)||999)-(parseInt(b.class,10)||999)})
+    .map(function(i){var g=guestCount(i);return "<tr><td>"+esc(i.class)+"</td><td>"+esc(i.name)+'</td><td class="r">'+(g?g+"명":"없음")+'</td><td class="r">'+(1+g)+"명</td></tr>"}).join("")
+    || '<tr class="empty"><td colspan="4">아직 참석 신청이 없습니다. 첫 참석자가 되어 주세요.</td></tr>';
+  document.getElementById("att-sum").textContent=attendees.length?attendees.length+"건 · 총 "+attPeople+"명":"";
+  document.getElementById("att-pills").innerHTML=
+    '<span class="pill pill-mint">참석 신청 '+attendees.length+'건</span>'+
+    '<span class="pill pill-soft">참석 인원 합계 '+attPeople+'명 (본인+동반)</span>'+
+    '<span class="pill pill-soft">참여 기수 '+Object.keys(attBy).length+'개 기수</span>';
+  document.getElementById("att-by-class").innerHTML=Object.keys(attBy)
+    .sort(function(a,b){return (parseInt(a,10)||999)-(parseInt(b,10)||999)})
+    .map(function(k){return '<span class="pill pill-soft">'+esc(k)+" · 신청 "+attBy[k].n+"건 · "+attBy[k].people+"명</span>"}).join("")
+    || '<span class="pill pill-soft">아직 참석 신청이 없습니다.</span>';
+  document.getElementById("total-attend").textContent=attPeople+"명";
+  document.getElementById("total-attend-sub").textContent="신청 "+attendees.length+"건 · 본인+동반";
 
   var annual=items.filter(isAnnual);
   var funds=items.filter(function(i){return !isAnnual(i)&&!isClassFee(i)&&isFund(i)});
